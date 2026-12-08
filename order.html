@@ -7,7 +7,7 @@
   <meta name="page-type" content="place">
   <meta name="page-kind" content="place">
   <link rel="icon" type="image/svg+xml" href="assets/logos/Logo 1.svg">
-  <title>Order Online — Franbella Bakehouse</title>
+  <title>Checkout — Franbella Bakehouse</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
@@ -17,13 +17,13 @@
   <header id="main-nav" class="nav">
     <div class="wrap nav-bar">
       <a class="skip-link" href="#top">Skip to content</a>
-      <a href="index.html#hero" class="nav-logo" aria-label="Home">
+      <a href="menu.html" class="nav-logo" aria-label="Home">
         <img src="assets/logos/Logo 1.svg" alt="Franbella Bakehouse logo" width="40" height="40">
         <span class="logotype">Franbella Bakehouse</span>
       </a>
       <nav class="nav-links" aria-label="Main">
+        <a class="nav-link" href="menu.html">Menu</a>
         <a class="nav-link" href="index.html#hero">Home</a>
-        <a class="nav-link" href="index.html#shop">Menu</a>
         <a class="nav-link" href="index.html#visit">Visit</a>
       </nav>
       <div class="nav-actions">
@@ -39,36 +39,22 @@
   </header>
 
   <main id="top">
-    <!-- Order page header — screen 1 -->
-    <section id="order-page-header" class="section order-page-header-section" style="--h: 1;" aria-labelledby="order-page-h">
+    <!-- Checkout header — screen 1 -->
+    <section id="checkout-header" class="section checkout-header-section" style="--h: 1;" aria-labelledby="checkout-header-h">
       <div class="wrap">
-        <div class="order-page-header-content">
-          <span class="order-kicker">Order Online</span>
-          <h1 id="order-page-h">Cookies &amp; Brownies — Order Now</h1>
-          <p class="order-page-sub">Choose self-pickup at the bakery or delivery across Noida &amp; Delhi. Delivery charges are extra.</p>
+        <div class="checkout-header-content">
+          <span class="checkout-kicker">Checkout</span>
+          <h1 id="checkout-header-h">Complete Your Order</h1>
+          <p class="checkout-sub">Choose self-pickup at the bakery or delivery across Noida &amp; Delhi. Delivery charges are extra.</p>
         </div>
       </div>
     </section>
 
-    <!-- Menu — screen 2 -->
-    <section id="shop" class="section menu-section" style="--h: 1;" aria-labelledby="shop-h">
+    <!-- Checkout form — screen 2 -->
+    <section id="checkout-form" class="section checkout-section" style="--h: 1;" aria-labelledby="checkout-form-h">
       <div class="wrap">
-        <div class="section-head">
-          <h2 id="shop-h">Menu</h2>
-          <p>Baked fresh to order, 100% eggless.</p>
-        </div>
-        <div class="product-grid" id="shop-grid"></div>
-        <div style="text-align:center; margin-top:48px;">
-          <a href="#order-form" class="btn btn-primary">Go to Checkout</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Checkout form — screen 3 -->
-    <section id="order-form" class="section checkout-section" style="--h: 1;" aria-labelledby="order-form-h">
-      <div class="wrap">
-        <div class="order-page-grid">
-          <div class="order-page-left">
+        <div class="checkout-grid">
+          <div class="checkout-left">
             <div class="order-mode">
               <h3>How would you like your order?</h3>
               <div class="mode-buttons">
@@ -97,7 +83,7 @@
             </div>
 
             <div class="order-details-form">
-              <h3 id="order-form-h">Your Details</h3>
+              <h3 id="checkout-form-h">Your Details</h3>
               <form id="order-details-form">
                 <label>Name</label>
                 <input type="text" id="order-name" placeholder="Your name" required>
@@ -120,8 +106,8 @@
             </div>
           </div>
 
-          <div class="order-page-right">
-            <figure class="order-page-figure">
+          <div class="checkout-right">
+            <figure class="checkout-figure">
               <img src="assets/products/4.jpg" alt="Packed cookie and brownie boxes ready for order" width="500" height="300" loading="lazy">
             </figure>
           </div>
@@ -130,34 +116,6 @@
     </section>
   </main>
 
-  <!-- Cart Drawer -->
-  <div id="cart-drawer" class="cart-drawer" role="dialog" aria-modal="true" aria-hidden="true">
-    <div class="drawer-backdrop" data-action="close-cart"></div>
-    <div class="drawer-panel">
-      <button class="drawer-close" data-action="close-cart" aria-label="Close cart">&times;</button>
-      <div class="cart-header">
-        <h3>Your Cart</h3>
-        <span class="cart-item-count" id="drawer-item-count">0 items</span>
-      </div>
-      <div class="cart-items" id="cart-items"></div>
-      <div class="cart-footer">
-        <div class="cart-subtotal">
-          <span>Subtotal</span>
-          <span id="cart-subtotal">₹0</span>
-        </div>
-        <div class="cart-mode">
-          <label class="mode-label">How would you like your order?</label>
-          <select class="mode-select" id="cart-mode">
-            <option value="pickup">Self Pickup — free</option>
-            <option value="delivery">Delivery — ₹50 extra</option>
-          </select>
-        </div>
-        <button class="btn btn-primary cart-whatsapp-btn" data-action="whatsapp-order">Order on WhatsApp</button>
-        <p class="cart-note">Delivery charges are extra.</p>
-      </div>
-    </div>
-  </div>
-
   <!-- Order Confirmation -->
   <div id="order-confirmation" class="order-confirmation" aria-hidden="true">
     <div class="confirmation-backdrop" data-action="hide-confirmation"></div>
@@ -165,7 +123,7 @@
       <div class="confirmation-icon">&#10003;</div>
       <h3>Order Sent</h3>
       <p>Your order has been sent to WhatsApp. A team member will contact you to confirm address and details.</p>
-      <a href="index.html#shop" class="btn btn-primary">Shop More</a>
+      <a href="menu.html" class="btn btn-primary">Shop More</a>
     </div>
   </div>
 
