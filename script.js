@@ -7,8 +7,20 @@
   'use strict';
 
   // ----------------------------------------------------------------
-  // Menu data
+  // Festival flag — change this to switch festivals (normal, christmas, diwali, newyear)
   // ----------------------------------------------------------------
+  const FESTIVAL_FLAG = 'normal';
+
+  function applyFestival() {
+    document.querySelectorAll('.festival').forEach(section => {
+      section.style.display = 'none';
+    });
+    if (FESTIVAL_FLAG !== 'normal') {
+      const fest = document.getElementById('festival-' + FESTIVAL_FLAG);
+      if (fest) fest.style.display = 'block';
+    }
+    document.body.classList.add('festive-' + FESTIVAL_FLAG);
+  }
   const MENU = [
     { id: 'cookie-classic-choc-chip', name: 'Classic Chocolate Chip', category: 'cookies', pricePerPiece: 125, boxPrices: { '4': 469, '6': 679 }, bestseller: false, description: 'Buttery cookie loaded with semi-sweet chocolate chips.' },
     { id: 'cookie-golden-walnut', name: 'Golden Walnut', category: 'cookies', pricePerPiece: 125, boxPrices: { '4': 469, '6': 679 }, bestseller: false, description: 'Toasted walnuts folded into a golden-brown butter cookie.' },
