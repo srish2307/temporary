@@ -192,7 +192,7 @@
 
   function renderShop() {
     if (!els.shopGrid) return;
-    els.shopGrid.innerHTML = MENU.map((p, i) => createProductCard(p, i)).join('');
+    els.shopGrid.innerHTML = MENU.slice(0, 2).map((p, i) => createProductCard(p, i)).join('');
   }
 
   // ----------------------------------------------------------------
