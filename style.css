@@ -1003,7 +1003,7 @@ em { font-weight: 400; }
   gap: 8px;
   margin: 12px 0;
 }
-.checkout-field { min-width: 0; display: grid; gap: 4px; }
+.checkout-field { min-width: 0; display: grid; align-content: start; gap: 4px; }
 .checkout-field[hidden] { display: none; }
 .checkout-field.delivery-address-field { grid-column: 1 / -1; }
 .checkout-field label { font-size: 0.72rem; font-weight: 600; }
@@ -1018,6 +1018,9 @@ em { font-weight: 400; }
   resize: vertical;
 }
 .checkout-field-hint { color: var(--charcoal); font-size: 0.68rem; line-height: 1.35; }
+.checkout-field-hint.is-error { color: #A12622; }
+.checkout-field-hint.is-valid { color: #2C6A3F; }
+.checkout-field input[aria-invalid="true"] { border-color: #A12622; }
 .cart-whatsapp-btn { width: 100%; }
 .cart-note { margin: 8px 0 0; text-align: center; font-size: 0.72rem; }
 .toast {
@@ -1441,6 +1444,8 @@ em { font-weight: 400; }
   line-height: 1.4;
 }
 .cart-minimum-note strong { display: block; margin-bottom: 4px; }
+.cart-minimum-warning { display: block; margin-top: 4px; white-space: pre-line; }
+.cart-minimum-warning[hidden] { display: none; }
 .cart-minimum-note.is-warning {
   background: #FFF0DC;
   color: #8A3B1B;

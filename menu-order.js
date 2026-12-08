@@ -242,6 +242,7 @@
     checkoutForm: document.getElementById('checkout-details'),
     orderName: document.getElementById('order-name'),
     orderPhone: document.getElementById('order-phone'),
+    orderPhoneHint: document.getElementById('order-phone-hint'),
     orderAddress: document.getElementById('order-address'),
     orderAddressField: document.querySelector('.delivery-address-field'),
     deliveryRadiusNote: document.getElementById('delivery-radius-note'),
@@ -367,15 +368,49 @@
       });
   }
 
-  function updateMinimumNote() {
-    const minimumNote = document.getElementById('cart-minimum-note');
-    if (!minimumNote) return;
-    const messages = getMinimumOrderMessages();
-    minimumNote.hidden = messages.length === 0;
-    minimumNote.classList.toggle('is-warning', messages.length > 0);
-    if (messages.length) {
-      minimumNote.innerHTML = `<strong>Fresh, small-batch bakes—made just for you.</strong> ${messages.map(esc).join(' ')}`;
+  function validatePhoneNumber() {
+    const phone = els.orderPhone;
+    const hint = els.orderPhoneHint;
+    if (!phone || !hint) return true;
+
+    const value = phone.value.trim();
+    const digits = value.replace(/\D/g, '');
+    const isValid = /^(?:[6-9]\d{9}|91[6-9]\d{9}|0[6-9]\d{9})$/.test(digits);
+
+    if (!value) {
+      phone.setCustomValidity('');
+      phone.setAttribute('aria-invalid', 'false');
+      hint.textContent = 'Enter a 10-digit Indian mobile number.';
+      hint.classList.remove('is-error', 'is-valid');
+      return false;
     }
+
+    if (!isValid) {
+      const message = 'Enter a valid 10-digit Indian mobile number.';
+      phone.setCustomValidity(message);
+      phone.setAttribute('aria-invalid', 'true');
+      hint.textContent = message;
+      hint.classList.add('is-error');
+      hint.classList.remove('is-valid');
+      return false;
+    }
+
+    phone.setCustomValidity('');
+    phone.setAttribute('aria-invalid', 'false');
+    hint.textContent = 'Mobile number looks good.';
+    hint.classList.remove('is-error');
+    hint.classList.add('is-valid');
+    return true;
+  }
+
+  function updateMinimumNote() {
+    const minimumWarning = document.getElementById('cart-minimum-warning');
+    const minimumNote = document.getElementById('cart-minimum-note');
+    if (!minimumWarning || !minimumNote) return;
+    const messages = getMinimumOrderMessages();
+    minimumWarning.hidden = messages.length === 0;
+    minimumNote.classList.toggle('is-warning', messages.length > 0);
+    minimumWarning.textContent = messages.join('\n');
   }
 
   function cartSubtotalVal() {
@@ -494,6 +529,7 @@
       if (minimumNote) minimumNote.focus();
       return;
     }
+    validatePhoneNumber();
     if (els.checkoutForm && !els.checkoutForm.reportValidity()) return;
 
     const name = els.orderName ? els.orderName.value.trim() : '';
@@ -505,7 +541,9 @@
       ? new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium' }).format(new Date(`${preferredDate}T00:00:00`))
       : '';
     const notes = els.orderNotes ? els.orderNotes.value.trim() : '';
-    const items = cart.map(i => `${i.name} x ${i.qty} pieces — ${fmtMoney(i.lineTotal)}`).join(' | ');
+    const items = cart
+      .map(i => `• ${i.name} × ${i.qty} ${i.qty === 1 ? 'piece' : 'pieces'} — ${fmtMoney(i.lineTotal)}`)
+      .join('\n');
     const subtotal = cartSubtotalVal();
     const delivery = orderMode === 'delivery' && cart.length > 0 ? deliveryCharge : 0;
     const total = subtotal + delivery;
@@ -513,30 +551,41 @@
       ? 'Delivery (₹' + deliveryCharge + ' up to 5 km)'
       : 'Self Pickup';
 
-    const lines = [
-      'New Order — ' + (CONFIG.site.name || 'Franbella Bakehouse'),
-      'Mode: ' + modeLabel,
-      'Items: ' + items,
-      'Subtotal: ' + fmtMoney(subtotal),
-      delivery > 0 ? 'Delivery charge (up to 5 km): ₹' + deliveryCharge : '',
+    const orderSection = [
+      '*ORDER DETAILS*',
+      `Fulfilment: ${modeLabel}`,
+      items
+    ];
+    const totalSection = [
+      '*BILL SUMMARY*',
+      `Subtotal: ${fmtMoney(subtotal)}`,
+      delivery > 0 ? `Delivery: ${fmtMoney(delivery)}` : '',
+      `*Total: ${fmtMoney(total)}*`,
       orderMode === 'delivery'
-        ? 'For addresses beyond 5 km, delivery availability and any additional fee will be confirmed.'
-        : '',
-      'Total: ' + fmtMoney(total),
-      '',
-      'Customer Details:',
-      'Name: ' + name,
-      'Phone: ' + phone,
-      orderMode === 'delivery' ? 'Address: ' + address : '',
-      'Preferred Date: ' + dateLabel,
-      'Preferred Time: ' + preferredTime,
-      'Notes: ' + (notes || 'None'),
+        ? '_For addresses beyond 5 km, we’ll confirm delivery availability and any additional fee._'
+        : ''
     ].filter(Boolean);
+    const customerSection = [
+      '*CUSTOMER DETAILS*',
+      `Name: ${name}`,
+      `Phone: ${phone}`,
+      orderMode === 'delivery' ? `Address: ${address}` : '',
+      `Preferred date: ${dateLabel}`,
+      `Preferred time: ${preferredTime}`,
+      `Notes: ${notes || 'None'}`
+    ].filter(Boolean);
+    const message = [
+      `*NEW ORDER — ${CONFIG.site.name || 'Franbella Bakehouse'}*`,
+      orderSection.join('\n'),
+      totalSection.join('\n'),
+      customerSection.join('\n'),
+      '_Please confirm availability for my preferred date and time._'
+    ].join('\n\n');
 
     const whatsappNumber = CONFIG.contact && CONFIG.contact.whatsapp
       ? CONFIG.contact.whatsapp
       : MENU_DATA.whatsappNumber || '918826105137';
-    const url = 'https://wa.me/' + whatsappNumber + '?text=' + encodeURIComponent(lines.join('\n'));
+    const url = 'https://wa.me/' + whatsappNumber + '?text=' + encodeURIComponent(message);
     location.href = url;
     showOrderConfirmation();
   }
@@ -601,6 +650,11 @@
   // Init
   // ----------------------------------------------------------------
   function initCart() {
+    if (els.orderPhone) {
+      els.orderPhone.addEventListener('input', validatePhoneNumber);
+      els.orderPhone.addEventListener('blur', validatePhoneNumber);
+    }
+
     if (els.orderDate) {
       const earliestOrderDate = new Date();
       earliestOrderDate.setDate(earliestOrderDate.getDate() + 1);

@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=48">
+  <link rel="stylesheet" href="style.css?v=52">
 </head>
 <body>
   <a class="skip-link" href="#menu-main">Skip to content</a>
@@ -108,8 +108,9 @@
           <span>Subtotal</span>
           <span id="cart-subtotal">₹0</span>
         </div>
-        <p class="cart-minimum-note" id="cart-minimum-note" role="status" tabindex="-1" hidden>
-          <strong>Fresh, small-batch bakes—made just for you.</strong> If you order cookies, please choose at least 4; if you order brownies, please choose at least 4. Mix flavours within each category. We’ll check your totals at checkout.
+        <p class="cart-minimum-note" id="cart-minimum-note" tabindex="-1">
+          <strong>Fresh, small-batch bakes—made just for you.</strong>
+          <span class="cart-minimum-warning" id="cart-minimum-warning" role="status" aria-live="polite" hidden></span>
         </p>
         <div class="cart-mode">
           <label class="mode-label">How would you like your order?</label>
@@ -128,7 +129,8 @@
           </div>
           <div class="checkout-field">
             <label for="order-phone">Phone</label>
-            <input id="order-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required>
+            <input id="order-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="order-phone-hint" required>
+            <span class="checkout-field-hint" id="order-phone-hint" aria-live="polite">Enter a 10-digit Indian mobile number.</span>
           </div>
           <div class="checkout-field delivery-address-field" hidden>
             <label for="order-address">Delivery address</label>
@@ -186,7 +188,7 @@
     <span class="cursor-main"></span>
   </div>
 
-  <script src="menu-order.js?v=47"></script>
+  <script src="menu-order.js?v=51"></script>
   <script src="cursor.js?v=2"></script>
 </body>
 </html>
