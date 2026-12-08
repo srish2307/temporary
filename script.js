@@ -1,495 +1,451 @@
 /* ================================================================
-   Bakery Website — script.js
-   Cart logic, pickup/delivery mode, WhatsApp deep link, mobile nav
+   Bakery Home Page — script.js
+   Loads config.json, renders all sections, cart logic
    ================================================================ */
 
 (function () {
   'use strict';
 
   // ----------------------------------------------------------------
-  // Festival flag — change this to switch festivals (normal, christmas, diwali, newyear)
+  // Config (loaded from config.json)
   // ----------------------------------------------------------------
-  const FESTIVAL_FLAG = 'normal';
+  let CONFIG = null;
 
+  async function loadConfig() {
+    try {
+      const res = await fetch('config.json');
+      CONFIG = await res.json();
+    } catch (e) {
+      console.error('Failed to load config.json', e);
+      CONFIG = {};
+    }
+    applyFestival();
+    renderHome();
+    initCart();
+  }
+
+  // ----------------------------------------------------------------
+  // Festival (from config)
+  // ----------------------------------------------------------------
   function applyFestival() {
+    if (!CONFIG || !CONFIG.festival) return;
+    const flag = CONFIG.festival.enabled || 'normal';
     document.querySelectorAll('.festival').forEach(section => {
       section.style.display = 'none';
     });
-    if (FESTIVAL_FLAG !== 'normal') {
-      const fest = document.getElementById('festival-' + FESTIVAL_FLAG);
+    if (flag !== 'normal') {
+      const fest = document.getElementById('festival-' + flag);
       if (fest) fest.style.display = 'block';
     }
-    document.body.classList.add('festive-' + FESTIVAL_FLAG);
+    document.body.classList.add('festive-' + flag);
   }
-  const MENU = [
-    { id: 'cookie-classic-choc-chip', name: 'Classic Chocolate Chip', category: 'cookies', pricePerPiece: 125, boxPrices: { '4': 469, '6': 679 }, bestseller: false, description: 'Buttery cookie loaded with semi-sweet chocolate chips.' },
-    { id: 'cookie-golden-walnut', name: 'Golden Walnut', category: 'cookies', pricePerPiece: 125, boxPrices: { '4': 469, '6': 679 }, bestseller: false, description: 'Toasted walnuts folded into a golden-brown butter cookie.' },
-    { id: 'cookie-double-choc-chip', name: 'Double Chocolate Chip', category: 'cookies', pricePerPiece: 135, boxPrices: { '4': 519, '6': 749 }, bestseller: true, description: 'Double cocoa dough with dark and milk chocolate chunks.' },
-    { id: 'cookie-molten-nutella-lava', name: 'Molten Nutella Lava', category: 'cookies', pricePerPiece: 140, boxPrices: { '4': 539, '6': 779 }, bestseller: true, description: 'A Nutella-filled centre that oozes with every bite.' },
-    { id: 'brownie-classic', name: 'Classic Brownie', category: 'brownies-classics', pricePerPiece: 120, boxPrices: { '4': 459, '6': 679, '9': 979 }, bestseller: false, description: 'Fudgy, crackle-top brownie with rich dark chocolate.' },
-    { id: 'brownie-walnut', name: 'Walnut Brownie', category: 'brownies-classics', pricePerPiece: 140, boxPrices: { '4': 539, '6': 799, '9': 1149 }, bestseller: false, description: 'Classic brownie topped with crunchy walnut halves.' },
-    { id: 'brownie-nutella', name: 'Nutella Brownie', category: 'brownies-specials', pricePerPiece: 135, boxPrices: { '4': 519, '6': 739, '9': 1069 }, bestseller: false, description: 'Swirled with creamy Nutella throughout.' },
-    { id: 'brownie-biscoff', name: 'Biscoff Brownie', category: 'brownies-specials', pricePerPiece: 135, boxPrices: { '4': 519, '6': 769, '9': 1119 }, bestseller: true, description: 'Lotus Biscoff spread swirled into a fudgy brownie.' },
-    { id: 'brownie-pistachio-kunafa', name: 'Pistachio Kunafa Brownie', category: 'brownies-specials', pricePerPiece: 140, boxPrices: { '4': 539, '6': 799, '9': 1169 }, bestseller: true, description: 'Pistachio cream and kunafa crumble on a chocolate brownie.' },
-  ];
-
-  const PRODUCT_PHOTOS = [
-    'assets/products/1.jpg', 'assets/products/2.jpg', 'assets/products/3.jpg',
-    'assets/products/4.jpg', 'assets/products/5.jpg', 'assets/products/6.jpg',
-    'assets/products/7.jpg', 'assets/products/8.jpg', 'assets/products/9.jpg',
-  ];
 
   // ----------------------------------------------------------------
-  // Cart state
+  // Helpers
   // ----------------------------------------------------------------
-  let cart = JSON.parse(localStorage.getItem('bakery_cart')) || [];
-  let orderMode = localStorage.getItem('bakery_order_mode') || 'pickup';
-  const DELIVERY_CHARGE = 50;
-
-  const CART_KEY = 'bakery_cart';
-  const MODE_KEY = 'bakery_order_mode';
-  const WHATSAPP_NUMBER = '918826105137';
-
-  // ----------------------------------------------------------------
-  // DOM refs
-  // ----------------------------------------------------------------
-  const els = {
-    cartBadge: document.getElementById('cart-badge'),
-    drawerCartCount: document.getElementById('drawer-cart-count'),
-    cartDrawer: document.getElementById('cart-drawer'),
-    cartItems: document.getElementById('cart-items'),
-    cartSubtotal: document.getElementById('cart-subtotal'),
-    drawerItemCount: document.getElementById('drawer-item-count'),
-    shopGrid: document.getElementById('shop-grid'),
-    mobileDrawer: document.getElementById('mobile-drawer'),
-    orderConfirmation: document.getElementById('order-confirmation'),
-    hamburger: document.querySelector('.mobile-menu-toggle'),
-    drawerClose: document.querySelector('.drawer-close'),
-    cartModeSelect: document.getElementById('cart-mode'),
-    optPickup: document.getElementById('opt-pickup'),
-    optDelivery: document.getElementById('opt-delivery'),
-    actionbar: document.querySelector('.actionbar'),
-    hero: document.getElementById('hero'),
-  };
-
-  // ----------------------------------------------------------------
-  // Cart helpers
-  // ----------------------------------------------------------------
-  function saveCart() {
-    localStorage.setItem(CART_KEY, JSON.stringify(cart));
-    updateCartBadge();
+  function esc(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
   }
 
-  function saveMode() {
-    localStorage.setItem(MODE_KEY, orderMode);
-  }
-
-  function updateCartBadge() {
-    const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
-    if (els.cartBadge) els.cartBadge.textContent = totalQty;
-    if (els.drawerCartCount) els.drawerCartCount.textContent = totalQty;
-    if (els.drawerItemCount) els.drawerItemCount.textContent = totalQty + ' item' + (totalQty !== 1 ? 's' : '');
-  }
-
-  function addToCart(product) {
-    const card = document.querySelector(`[data-product-id="${product.id}"]`);
-    const boxSelect = card ? card.querySelector('.box-select') : null;
-    const boxSize = boxSelect ? boxSelect.value : '1';
-    const qtyInput = card ? card.querySelector('.qty-input') : null;
-    const qty = qtyInput ? parseInt(qtyInput.value, 10) || 1 : 1;
-
-    const { boxPrices, pricePerPiece } = product;
-    let unitPrice, lineTotal;
-    if (boxPrices && boxPrices[boxSize]) {
-      unitPrice = boxPrices[boxSize];
-      lineTotal = unitPrice * qty;
-    } else {
-      unitPrice = pricePerPiece;
-      lineTotal = pricePerPiece * qty;
-    }
-
-    const cartKey = product.id + '|' + boxSize;
-    const existing = cart.find(i => i.id + '|' + i.boxSize === cartKey);
-    const productImage = product.image || photo || '';
-
-    if (existing) {
-      existing.qty += qty;
-      existing.lineTotal = existing.qty * unitPrice;
-    } else {
-      cart.push({
-        id: product.id, name: product.name, category: product.category,
-        price: unitPrice, boxSize, qty,
-        image: productImage, lineTotal,
-      });
-    }
-
-    saveCart();
-    renderCartDrawer();
-    updateCartBadge();
-    showToast(`${product.name} added to cart`);
-  }
-
-  function removeFromCart(cartKey) {
-    cart = cart.filter(i => (i.id + '|' + i.boxSize) !== cartKey);
-    saveCart();
-    renderCartDrawer();
-  }
-
-  function updateQty(cartKey, delta) {
-    const item = cart.find(i => (i.id + '|' + i.boxSize) === cartKey);
-    if (!item) return;
-    item.qty += delta;
-    if (item.qty <= 0) {
-      removeFromCart(cartKey);
-      return;
-    }
-    item.lineTotal = item.qty * item.price;
-    saveCart();
-    renderCartDrawer();
-  }
-
-  function cartSubtotal() {
-    return cart.reduce((sum, item) => sum + item.lineTotal, 0);
-  }
-
-  function cartTotal() {
-    const subtotal = cartSubtotal();
-    if (orderMode === 'delivery' && cart.length > 0) {
-      return subtotal + DELIVERY_CHARGE;
-    }
-    return subtotal;
-  }
-
-  function formatMoney(n) {
+  function fmtMoney(n) {
     return '₹' + n.toLocaleString('en-IN');
   }
 
   // ----------------------------------------------------------------
-  // Render product cards (shop only)
+  // Render home page from config
   // ----------------------------------------------------------------
-  function createProductCard(product, index) {
-    const photo = PRODUCT_PHOTOS[index % PRODUCT_PHOTOS.length];
-    const hasBoxes = Object.keys(product.boxPrices).length > 0;
-    const boxSizes = hasBoxes ? Object.keys(product.boxPrices) : ['1'];
-    const defaultBox = boxSizes[0];
-    const unitPrice = product.boxPrices[defaultBox] || product.pricePerPiece;
+  function renderHome() {
+    if (!CONFIG) return;
 
-    const boxId = 'box-' + product.id;
-    const qtyId = 'qty-' + product.id;
+    const home = CONFIG.home || {};
+    const contact = CONFIG.contact || {};
+    const nav = CONFIG.navigation || {};
+    const footer = CONFIG.footer || {};
+    const buttons = CONFIG.buttons || {};
+    const site = CONFIG.site || {};
 
-    const boxSelect = hasBoxes
-      ? `<label class="box-label" for="${boxId}">Box size</label><select class="box-select" id="${boxId}">${boxSizes.map(b => `<option value="${b}" ${b === defaultBox ? 'selected' : ''}>Box of ${b}</option>`).join('')}</select>`
-      : '';
+    // Document title
+    const titleEl = document.querySelector('title');
+    if (titleEl && site.title) titleEl.textContent = site.title;
 
-    const bestsellerBadge = product.bestseller
-      ? `<span class="product-card-badge">Bestseller</span>`
-      : '';
+    // Header nav
+    const navLinks = document.querySelectorAll('.nav-link');
+    navLinks.forEach(link => {
+      const label = link.textContent.trim().toLowerCase();
+      if (label === 'home' && nav.home) link.href = nav.home;
+      if (label === 'menu' && nav.menu) link.href = nav.menu;
+      if (label === 'visit' && nav.visit) link.href = nav.visit;
+      if (label === 'contact' && nav.contact) link.href = nav.contact;
+    });
 
-    return `
-      <article class="product-card" data-product-id="${product.id}">
-        <img src="${photo}" alt="${product.name}" class="product-card-image" width="300" height="220" loading="lazy" decoding="async">
-        ${bestsellerBadge}
-        <div class="product-card-body">
-          <div class="product-card-name">${product.name}</div>
-          <div class="product-card-price">${formatMoney(unitPrice)} ${hasBoxes ? '(box)' : '(pc)'}</div>
-          <div class="product-card-actions">
-            ${boxSelect}
-            <label class="qty-label" for="${qtyId}">Quantity</label>
-            <input type="number" class="qty-input" id="${qtyId}" value="1" min="1" aria-label="Quantity for ${product.name}">
-            <button class="btn-add" data-product-id="${product.id}">Add</button>
-          </div>
-        </div>
-      </article>
-    `;
-  }
+    // Hero section
+    const hero = home.hero || {};
+    const heroKicker = document.querySelector('.hero-kicker');
+    const heroTitle = document.querySelector('.hero-title');
+    const heroSub = document.querySelector('.hero-sub');
+    const heroDetail = document.querySelector('.hero-detail');
+    const heroBadge = document.querySelector('.badge-text');
+    const heroImg = document.querySelector('.hero-figure img');
+    const orderBtn = document.querySelector('.hero-ctas .btn-primary');
+    const visitBtn = document.querySelector('.hero-ctas .btn-outline');
 
-  function renderShop() {
-    if (!els.shopGrid) return;
-    els.shopGrid.innerHTML = MENU.slice(0, 4).map((p, i) => createProductCard(p, i)).join('');
-  }
+    if (heroKicker) heroKicker.textContent = esc(hero.kicker || '');
+    if (heroTitle) heroTitle.innerHTML = esc(hero.title || '');
+    if (heroSub) heroSub.textContent = esc(hero.subtitle || '');
+    if (heroDetail) heroDetail.textContent = esc(hero.detail || '');
+    if (heroBadge) heroBadge.textContent = esc(hero.badge || '');
+    if (heroImg && hero.image) {
+      heroImg.src = hero.image;
+      heroImg.alt = hero.imageAlt || '';
+    }
+    if (orderBtn && buttons.orderOnline) orderBtn.textContent = esc(buttons.orderOnline);
+    if (orderBtn && nav.menu) orderBtn.href = nav.menu;
+    if (visitBtn && buttons.visitBakery) visitBtn.textContent = esc(buttons.visitBakery);
+    if (visitBtn && nav.visit) visitBtn.href = nav.visit;
 
-  // ----------------------------------------------------------------
-  // Cart drawer render
-  // ----------------------------------------------------------------
-  function renderCartDrawer() {
-    if (!els.cartItems) return;
-    if (cart.length === 0) {
-      els.cartItems.innerHTML = `
-        <div class="cart-empty">
-          <p>Your cart is empty</p>
-          <p style="font-size:0.9rem;color:#888;">Add some treats to get started.</p>
-        </div>
-      `;
-      if (els.cartSubtotal) els.cartSubtotal.textContent = formatMoney(0);
-      return;
+    // About section
+    const about = home.about || {};
+    const aboutKicker = document.querySelector('.about-kicker');
+    const aboutTitle = document.querySelector('.about-title');
+    const aboutSub = document.querySelector('.about-sub');
+    const aboutImg = document.querySelector('.about-figure img');
+
+    if (aboutKicker) aboutKicker.textContent = esc(about.kicker || '');
+    if (aboutTitle) aboutTitle.textContent = esc(about.title || '');
+    if (aboutSub) aboutSub.textContent = esc(about.subtitle || '');
+    if (aboutImg && about.image) {
+      aboutImg.src = about.image;
+      aboutImg.alt = about.imageAlt || '';
     }
 
-    els.cartItems.innerHTML = cart.map(item => {
-      const cartKey = item.id + '|' + item.boxSize;
-      return `
-        <div class="cart-item">
-          <img src="${item.image || 'assets/products/hero.jpg'}" alt="${item.name}" class="cart-item-image" width="64" height="64" loading="lazy">
-          <div class="cart-item-info">
-            <div class="cart-item-name">${item.name}</div>
-            <div class="cart-item-variant">Box of ${item.boxSize} &middot; ${formatMoney(item.price)} each</div>
-          </div>
-          <div class="cart-item-controls">
-            <button class="qty-btn" data-action="update-qty" data-cartkey="${cartKey}" data-delta="-1">&#8722;</button>
-            <span class="qty-value">${item.qty}</span>
-            <button class="qty-btn" data-action="update-qty" data-cartkey="${cartKey}" data-delta="1">&#43;</button>
-          </div>
-          <div class="cart-item-line">${formatMoney(item.lineTotal)}</div>
-          <button class="cart-item-remove" data-action="remove-item" data-cartkey="${cartKey}">Remove</button>
-        </div>
-      `;
-    }).join('');
+    // About list items
+    const aboutList = document.querySelector('.about-list');
+    if (aboutList && about.items) {
+      aboutList.innerHTML = about.items.map(item =>
+        `<li><strong>${esc(item.label)}</strong> — ${esc(item.text)}</li>`
+      ).join('');
+    }
 
-    if (els.cartSubtotal) els.cartSubtotal.textContent = formatMoney(cartSubtotal());
-    const delivery = orderMode === 'delivery' && cart.length > 0 ? DELIVERY_CHARGE : 0;
-    const total = cartSubtotal() + delivery;
+    // Visit section
+    const visit = home.visit || {};
+    const visitKicker = document.querySelector('.visit-kicker');
+    const visitTitle = document.querySelector('.visit-title');
+    const visitSub = document.querySelector('.visit-sub');
+    const visitImg = document.querySelector('.visit-figure img');
 
-    const footer = els.cartDrawer.querySelector('.cart-footer');
-    let existingNote = footer.querySelector('.cart-delivery-line');
-    if (delivery > 0) {
-      if (!existingNote) {
-        const line = document.createElement('div');
-        line.className = 'cart-delivery-line';
-        line.style.display = 'flex';
-        line.style.justifyContent = 'space-between';
-        line.style.fontSize = '0.9rem';
-        line.style.color = 'var(--color-dark-gray)';
-        line.innerHTML = '<span>Delivery charge</span><span>₹50</span>';
-        footer.insertBefore(line, footer.querySelector('.cart-whatsapp-btn'));
-      } else {
-        existingNote.querySelector('span:last-child').textContent = '₹50';
+    if (visitKicker) visitKicker.textContent = esc(visit.kicker || '');
+    if (visitTitle) visitTitle.textContent = esc(visit.title || '');
+    if (visitSub) visitSub.textContent = esc(visit.subtitle || '');
+    if (visitImg && visit.image) {
+      visitImg.src = visit.image;
+      visitImg.alt = visit.imageAlt || '';
+    }
+
+    // Visit address
+    const visitAddress = document.querySelector('.visit-address');
+    if (visitAddress && visit.address) {
+      const addrHtml = `<strong>Location:</strong> ${esc(visit.address)}<br>` +
+        `<a href="${esc(contact.mapLink)}" target="_blank" rel="noopener">See on map</a>`;
+      visitAddress.innerHTML = addrHtml;
+    }
+
+    // WhatsApp link in visit section
+    const visitWhatsapp = document.querySelector('.visit-address p:nth-of-type(2) a');
+    if (visitWhatsapp && contact.whatsapp) {
+      visitWhatsapp.href = `https://wa.me/${contact.whatsapp}`;
+      visitWhatsapp.textContent = `WhatsApp: ${contact.whatsapp}`;
+    }
+
+    // Festival sections
+    const fest = CONFIG.festival || {};
+    ['christmas', 'diwali', 'newyear'].forEach(key => {
+      const f = fest[key];
+      if (!f) return;
+      const section = document.getElementById('festival-' + key);
+      if (!section) return;
+      const kicker = section.querySelector('.festival-kicker');
+      const title = section.querySelector('.festival-title');
+      const subtitle = section.querySelector('.festival-sub');
+      const btn = section.querySelector('.festival-figure ~ .btn, .btn.btn-primary');
+      const img = section.querySelector('.festival-figure img');
+
+      if (kicker) kicker.textContent = esc(f.kicker || '');
+      if (title) title.textContent = esc(f.title || '');
+      if (subtitle) subtitle.textContent = esc(f.subtitle || '');
+      if (btn) btn.textContent = esc(f.button || '');
+      if (btn && nav.menu) btn.href = nav.menu;
+      if (img && f.image) {
+        img.src = f.image;
+        img.alt = f.imageAlt || '';
       }
-    } else if (existingNote) {
-      existingNote.remove();
-    }
-
-    let existingTotal = footer.querySelector('.cart-total-line');
-    if (!existingTotal) {
-      const line = document.createElement('div');
-      line.className = 'cart-total-line';
-      line.style.display = 'flex';
-      line.style.justifyContent = 'space-between';
-      line.style.fontSize = '1.1rem';
-      line.style.fontWeight = '700';
-      line.style.color = 'var(--color-ink)';
-      line.style.marginTop = '8px';
-      line.innerHTML = '<span>Total</span><span id="cart-total-display">' + formatMoney(total) + '</span>';
-      footer.insertBefore(line, footer.querySelector('.cart-whatsapp-btn'));
-    } else {
-      existingTotal.querySelector('#cart-total-display').textContent = formatMoney(total);
-    }
-  }
-
-  // ----------------------------------------------------------------
-  // Cart drawer open/close
-  // ----------------------------------------------------------------
-  function toggleCartDrawer(show) {
-    if (!els.cartDrawer) return;
-    const isOpen = els.cartDrawer.classList.contains('open');
-    if (show === undefined) show = !isOpen;
-    if (show) {
-      els.cartDrawer.classList.add('open');
-      els.cartDrawer.setAttribute('aria-hidden', 'false');
-      renderCartDrawer();
-      document.body.style.overflow = 'hidden';
-      const focusable = els.cartDrawer.querySelector('button, [href], input, select');
-      if (focusable) focusable.focus();
-    } else {
-      els.cartDrawer.classList.remove('open');
-      els.cartDrawer.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
-    }
-  }
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      if (els.cartDrawer && els.cartDrawer.classList.contains('open')) toggleCartDrawer(false);
-      if (els.mobileDrawer && els.mobileDrawer.classList.contains('open')) toggleMobileDrawer(false);
-      if (els.orderConfirmation && els.orderConfirmation.getAttribute('aria-hidden') === 'false') hideOrderConfirmation();
-    }
-  });
-
-  // ----------------------------------------------------------------
-  // Order mode (pickup / delivery)
-  // ----------------------------------------------------------------
-  function setOrderMode(mode) {
-    orderMode = mode;
-    saveMode();
-    if (els.optPickup) els.optPickup.classList.toggle('btn-active', mode === 'pickup');
-    if (els.optDelivery) els.optDelivery.classList.toggle('btn-active', mode === 'delivery');
-    if (els.cartModeSelect) els.cartModeSelect.value = mode;
-    renderCartDrawer();
-  }
-
-  function initOrderMode() {
-    if (els.optPickup && els.optDelivery) {
-      els.optPickup.addEventListener('click', () => setOrderMode('pickup'));
-      els.optDelivery.addEventListener('click', () => setOrderMode('delivery'));
-    }
-    if (els.cartModeSelect) {
-      els.cartModeSelect.addEventListener('change', (e) => setOrderMode(e.target.value));
-    }
-    setOrderMode(orderMode);
-  }
-
-  // ----------------------------------------------------------------
-  // WhatsApp deep link — asks for name, phone, address, details
-  // ----------------------------------------------------------------
-  function generateWhatsAppText() {
-    if (cart.length === 0) return 'Your cart is empty.';
-    const items = cart.map(i => `${i.name} x ${i.qty} (Box of ${i.boxSize}) — ${formatMoney(i.lineTotal)}`).join(' | ');
-    const subtotal = cartSubtotal();
-    const delivery = orderMode === 'delivery' && cart.length > 0 ? DELIVERY_CHARGE : 0;
-    const total = subtotal + delivery;
-    const modeLabel = orderMode === 'delivery' ? 'Delivery (₹50 extra)' : 'Self Pickup';
-    const lines = [
-      'New Order — Franbella Bakehouse',
-      'Mode: ' + modeLabel,
-      'Items: ' + items,
-      'Subtotal: ' + formatMoney(subtotal),
-      delivery > 0 ? 'Delivery charge: ₹50' : '',
-      'Total: ' + formatMoney(total),
-      '',
-      'Please share your details:',
-      'Name: ____',
-      'Phone: ____',
-      orderMode === 'delivery' ? 'Address: ____' : '',
-      'Delivery Date/Time: ____',
-      'Any notes: ____',
-    ].filter(Boolean);
-    return lines.join('\n');
-  }
-
-  function openWhatsAppOrder() {
-    if (cart.length === 0) {
-      alert('Your cart is empty. Add some items before ordering.');
-      return;
-    }
-    const text = generateWhatsAppText();
-    const url = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(text);
-    location.href = url;
-    showOrderConfirmation();
-  }
-
-  // ----------------------------------------------------------------
-  // Order confirmation overlay
-  // ----------------------------------------------------------------
-  function showOrderConfirmation() {
-    if (!els.orderConfirmation) return;
-    els.orderConfirmation.setAttribute('aria-hidden', 'false');
-    els.orderConfirmation.style.display = 'flex';
-    document.body.style.overflow = 'hidden';
-    toggleCartDrawer(false);
-  }
-
-  function hideOrderConfirmation() {
-    if (!els.orderConfirmation) return;
-    els.orderConfirmation.setAttribute('aria-hidden', 'true');
-    els.orderConfirmation.style.display = 'none';
-    document.body.style.overflow = '';
-  }
-
-  // ----------------------------------------------------------------
-  // Mobile nav drawer
-  // ----------------------------------------------------------------
-  function toggleMobileDrawer(show) {
-    if (!els.mobileDrawer) return;
-    const isOpen = els.mobileDrawer.classList.contains('open');
-    if (show === undefined) show = !isOpen;
-    if (show) {
-      els.mobileDrawer.classList.add('open');
-      els.mobileDrawer.setAttribute('aria-hidden', 'false');
-      if (els.hamburger) els.hamburger.setAttribute('aria-expanded', 'true');
-      document.body.style.overflow = 'hidden';
-      const focusable = els.mobileDrawer.querySelector('a, button');
-      if (focusable) focusable.focus();
-    } else {
-      els.mobileDrawer.classList.remove('open');
-      els.mobileDrawer.setAttribute('aria-hidden', 'true');
-      if (els.hamburger) els.hamburger.setAttribute('aria-expanded', 'false');
-      document.body.style.overflow = '';
-    }
-  }
-
-  function setupMobileDrawer() {
-    if (!els.hamburger || !els.mobileDrawer) return;
-    els.hamburger.addEventListener('click', () => toggleMobileDrawer());
-    els.drawerClose.addEventListener('click', () => toggleMobileDrawer(false));
-    document.querySelectorAll('.drawer-links a').forEach(link => {
-      link.addEventListener('click', () => toggleMobileDrawer(false));
     });
-    els.mobileDrawer.addEventListener('click', (e) => {
-      if (e.target === els.mobileDrawer) toggleMobileDrawer(false);
+
+    // Contact section
+    const contactSec = home.contact || {};
+    const contactKicker = document.querySelector('.contact-kicker');
+    const contactTitle = document.querySelector('.contact-title');
+    const contactSub = document.querySelector('.contact-sub');
+
+    if (contactKicker) contactKicker.textContent = esc(contactSec.kicker || '');
+    if (contactTitle) contactTitle.textContent = esc(contactSec.title || '');
+    if (contactSub) contactSub.textContent = esc(contactSec.subtitle || '');
+
+    // Contact list items
+    const contactList = document.querySelector('.contact-list');
+    if (contactList && contact) {
+      contactList.innerHTML = `
+        <li><a href="mailto:${contact.email}" target="_blank" rel="noopener">${esc(contact.email)}</a></li>
+        <li><a href="https://wa.me/${contact.whatsapp}" target="_blank" rel="noopener">WhatsApp: ${contact.whatsapp}</a></li>
+        <li><a href="${contact.mapLink}" target="_blank" rel="noopener">See on map</a></li>
+      `;
+    }
+
+    // Footer
+    const footerBrand = document.querySelector('.footer-brand img');
+    if (footerBrand && site.footerLogo) {
+      footerBrand.src = site.footerLogo;
+    }
+    const footerDesc = document.querySelector('.footer-desc');
+    if (footerDesc && footer.brandDesc) footerDesc.textContent = esc(footer.brandDesc);
+    const footerDisclaimer = document.querySelector('.footer-disclaimer');
+    if (footerDisclaimer && contact.disclaimer) footerDisclaimer.textContent = esc(contact.disclaimer);
+
+    const footerLinks = document.querySelectorAll('.footer-links a');
+    footerLinks.forEach(link => {
+      const label = link.textContent.trim().toLowerCase();
+      if (label === 'home' && nav.home) link.href = nav.home;
+      if (label === 'menu' && nav.menu) link.href = nav.menu;
+      if (label === 'visit' && nav.visit) link.href = nav.visit;
+      if (label === 'contact' && nav.contact) link.href = nav.contact;
+    });
+
+    const footerContactLinks = document.querySelectorAll('.footer-contact a');
+    footerContactLinks.forEach(link => {
+      const label = link.textContent.trim().toLowerCase();
+      if (label.includes('hello') && contact.email) {
+        link.href = `mailto:${contact.email}`;
+        link.textContent = esc(contact.email);
+      }
+      if (label.includes('whatsapp') && contact.whatsapp) {
+        link.href = `https://wa.me/${contact.whatsapp}`;
+        link.textContent = `WhatsApp: ${contact.whatsapp}`;
+      }
+      if (label.includes('map') && contact.mapLink) {
+        link.href = contact.mapLink;
+        link.textContent = 'See on map';
+      }
     });
   }
 
   // ----------------------------------------------------------------
-  // Actionbar visibility — hide on first screen (hero), show after scroll
+  // Cart (shared with menu-order page via localStorage)
   // ----------------------------------------------------------------
-  function updateActionbarVisibility() {
-    if (!els.actionbar || !els.hero) return;
-    const heroBottom = els.hero.offsetTop + els.hero.offsetHeight;
-    if (window.scrollY > heroBottom - 40) {
-      els.actionbar.style.display = 'flex';
-      document.body.classList.add('scrolled-past-hero');
-    } else {
-      els.actionbar.style.display = 'none';
-      document.body.classList.remove('scrolled-past-hero');
+  function initCart() {
+    const cartBadge = document.getElementById('cart-badge');
+    const cartDrawer = document.getElementById('cart-drawer');
+    const cartItems = document.getElementById('cart-items');
+    const cartSubtotal = document.getElementById('cart-subtotal');
+    const cartModeSelect = document.getElementById('cart-mode');
+    const drawerClose = document.querySelector('.drawer-close');
+    const cartTrigger = document.querySelector('.cart-trigger');
+    const cartBackdrop = document.querySelector('.drawer-backdrop');
+    const whatsappBtn = document.querySelector('.cart-whatsapp-btn');
+
+    let cart = JSON.parse(localStorage.getItem('bakery_cart')) || [];
+    let orderMode = localStorage.getItem('bakery_order_mode') || 'pickup';
+    const deliveryCharge = (CONFIG && CONFIG.deliveryCharge) || 50;
+    const whatsappNumber = (CONFIG && CONFIG.whatsappNumber) || '918826105137';
+
+    function saveCart() {
+      localStorage.setItem('bakery_cart', JSON.stringify(cart));
+      updateBadge();
+      renderCart();
     }
-  }
 
-  // ----------------------------------------------------------------
-  // Toast Notification
-  // ----------------------------------------------------------------
-  function showToast(message) {
-    const toast = document.getElementById('toast');
-    if (!toast) return;
-    toast.textContent = message;
-    toast.classList.add('show');
-    setTimeout(() => {
-      toast.classList.remove('show');
-    }, 2500);
-  }
+    function updateBadge() {
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      if (cartBadge) cartBadge.textContent = totalQty;
+    }
 
-  // ----------------------------------------------------------------
-  // Cart event delegation
-  // ----------------------------------------------------------------
-  function initCartDelegation() {
-    document.body.addEventListener('click', (e) => {
-      const addBtn = e.target.closest('.btn-add');
-      if (addBtn) {
-        const card = addBtn.closest('.product-card');
-        if (card) {
-          const id = card.dataset.productId;
-          const product = MENU.find(p => p.id === id);
-          if (product) addToCart(product);
-        }
+    function addToCart(product) {
+      const boxSize = Object.keys(product.boxPrices)[0] || '1';
+      const { boxPrices } = product;
+      let unitPrice = boxPrices && boxPrices[boxSize] ? boxPrices[boxSize] : 0;
+      const lineTotal = unitPrice;
+
+      const cartKey = product.id + '|' + boxSize;
+      const existing = cart.find(i => i.id + '|' + i.boxSize === cartKey);
+
+      if (existing) {
+        existing.qty += 1;
+        existing.lineTotal = existing.qty * unitPrice;
+      } else {
+        cart.push({
+          id: product.id, name: product.name, category: product.category,
+          price: unitPrice, boxSize, qty: 1, lineTotal,
+        });
+      }
+      saveCart();
+    }
+
+    function removeFromCart(cartKey) {
+      cart = cart.filter(i => (i.id + '|' + i.boxSize) !== cartKey);
+      saveCart();
+    }
+
+    function updateQty(cartKey, delta) {
+      const item = cart.find(i => (i.id + '|' + i.boxSize) === cartKey);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        removeFromCart(cartKey);
+        return;
+      }
+      item.lineTotal = item.qty * item.price;
+      saveCart();
+    }
+
+    function cartSubtotalVal() {
+      return cart.reduce((sum, item) => sum + item.lineTotal, 0);
+    }
+
+    function cartTotalVal() {
+      const subtotal = cartSubtotalVal();
+      if (orderMode === 'delivery' && cart.length > 0) {
+        return subtotal + deliveryCharge;
+      }
+      return subtotal;
+    }
+
+    function renderCart() {
+      if (!cartItems) return;
+      if (cart.length === 0) {
+        cartItems.innerHTML = '<div class="cart-empty"><p>Your cart is empty</p></div>';
+        if (cartSubtotal) cartSubtotal.textContent = fmtMoney(0);
         return;
       }
 
+      cartItems.innerHTML = cart.map(item => {
+        const cartKey = item.id + '|' + item.boxSize;
+        return `
+          <div class="cart-item">
+            <div class="cart-item-info">
+              <div class="cart-item-name">${esc(item.name)}</div>
+              <div class="cart-item-variant">Box of ${item.boxSize} · ${fmtMoney(item.price)} each</div>
+            </div>
+            <div class="cart-item-controls">
+              <button class="qty-btn" data-action="update-qty" data-cartkey="${esc(cartKey)}" data-delta="-1">&#8722;</button>
+              <span class="qty-value">${item.qty}</span>
+              <button class="qty-btn" data-action="update-qty" data-cartkey="${esc(cartKey)}" data-delta="1">&#43;</button>
+            </div>
+            <div class="cart-item-line">${fmtMoney(item.lineTotal)}</div>
+            <button class="cart-item-remove" data-action="remove-item" data-cartkey="${esc(cartKey)}">Remove</button>
+          </div>
+        `;
+      }).join('');
+
+      const subtotal = cartSubtotalVal();
+      const delivery = orderMode === 'delivery' && cart.length > 0 ? deliveryCharge : 0;
+      const total = subtotal + delivery;
+
+      if (cartSubtotal) cartSubtotal.textContent = fmtMoney(subtotal);
+
+      const deliveryLine = document.querySelector('.cart-delivery-line');
+      if (delivery > 0) {
+        if (!deliveryLine) {
+          const line = document.createElement('div');
+          line.className = 'cart-delivery-line';
+          line.style.display = 'flex';
+          line.style.justifyContent = 'space-between';
+          line.style.fontSize = '0.9rem';
+          line.style.color = 'var(--color-dark-gray)';
+          line.innerHTML = '<span>Delivery charge</span><span>₹' + deliveryCharge + '</span>';
+          const footer = cartDrawer.querySelector('.cart-footer');
+          footer.insertBefore(line, footer.querySelector('.cart-whatsapp-btn'));
+        } else {
+          deliveryLine.querySelector('span:last-child').textContent = '₹' + deliveryCharge;
+        }
+      } else if (deliveryLine) {
+        deliveryLine.remove();
+      }
+
+      let existingTotal = document.querySelector('.cart-total-line');
+      if (!existingTotal) {
+        const line = document.createElement('div');
+        line.className = 'cart-total-line';
+        line.style.display = 'flex';
+        line.style.justifyContent = 'space-between';
+        line.style.fontSize = '1.1rem';
+        line.style.fontWeight = '700';
+        line.style.color = 'var(--color-ink)';
+        line.style.marginTop = '8px';
+        line.innerHTML = '<span>Total</span><span id="cart-total-display">' + fmtMoney(total) + '</span>';
+        const footer = cartDrawer.querySelector('.cart-footer');
+        footer.insertBefore(line, footer.querySelector('.cart-whatsapp-btn'));
+      } else {
+        existingTotal.querySelector('#cart-total-display').textContent = fmtMoney(total);
+      }
+    }
+
+    function toggleCartDrawer(show) {
+      if (!cartDrawer) return;
+      const isOpen = cartDrawer.classList.contains('open');
+      if (show === undefined) show = !isOpen;
+      if (show) {
+        cartDrawer.classList.add('open');
+        cartDrawer.setAttribute('aria-hidden', 'false');
+        renderCart();
+        document.body.style.overflow = 'hidden';
+      } else {
+        cartDrawer.classList.remove('open');
+        cartDrawer.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+    }
+
+    function checkoutWhatsApp() {
+      if (cart.length === 0) {
+        alert('Your cart is empty. Add some items before ordering.');
+        return;
+      }
+      const items = cart.map(i => `${i.name} x ${i.qty} (Box of ${item.boxSize}) — ${fmtMoney(i.lineTotal)}`).join(' | ');
+      const subtotal = cartSubtotalVal();
+      const delivery = orderMode === 'delivery' && cart.length > 0 ? deliveryCharge : 0;
+      const total = subtotal + delivery;
+      const modeLabel = orderMode === 'delivery' ? 'Delivery (₹' + deliveryCharge + ' extra)' : 'Self Pickup';
+
+      const lines = [
+        'New Order — ' + (CONFIG.site.name || 'Franbella Bakehouse'),
+        'Mode: ' + modeLabel,
+        'Items: ' + items,
+        'Subtotal: ' + fmtMoney(subtotal),
+        delivery > 0 ? 'Delivery charge: ₹' + deliveryCharge : '',
+        'Total: ' + fmtMoney(total),
+        '',
+        'Please share your details:',
+        'Name: ____',
+        'Phone: ____',
+        orderMode === 'delivery' ? 'Address: ____' : '',
+        'Delivery Date/Time: ____',
+        'Any notes: ____',
+      ].filter(Boolean);
+
+      const url = 'https://wa.me/' + whatsappNumber + '?text=' + encodeURIComponent(lines.join('\n'));
+      location.href = url;
+    }
+
+    // Event delegation
+    document.body.addEventListener('click', (e) => {
       const actionBtn = e.target.closest('[data-action]');
       if (!actionBtn) return;
       const action = actionBtn.dataset.action;
 
-      if (action === 'open-cart') {
-        toggleCartDrawer(true);
-        if (els.mobileDrawer && els.mobileDrawer.classList.contains('open')) {
-          toggleMobileDrawer(false);
-        }
-      } else if (action === 'close-cart') {
+      if (action === 'close-cart') {
         toggleCartDrawer(false);
-      } else if (action === 'whatsapp-order') {
-        openWhatsAppOrder();
-      } else if (action === 'hide-confirmation') {
-        hideOrderConfirmation();
-      } else if (action === 'shop-more') {
-        hideOrderConfirmation();
-        const el = document.getElementById('shop');
-        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      } else if (action === 'checkout') {
+        checkoutWhatsApp();
       } else if (action === 'update-qty') {
         const cartKey = actionBtn.dataset.cartkey;
         const delta = parseInt(actionBtn.dataset.delta, 10);
@@ -499,33 +455,45 @@
         removeFromCart(cartKey);
       }
     });
+
+    if (cartTrigger) {
+      cartTrigger.addEventListener('click', (e) => {
+        e.preventDefault();
+        toggleCartDrawer(true);
+      });
+    }
+
+    if (cartBackdrop) {
+      cartBackdrop.addEventListener('click', () => toggleCartDrawer(false));
+    }
+
+    if (drawerClose) {
+      drawerClose.addEventListener('click', () => toggleCartDrawer(false));
+    }
+
+    if (cartModeSelect) {
+      cartModeSelect.addEventListener('change', (e) => {
+        orderMode = e.target.value;
+        localStorage.setItem('bakery_order_mode', orderMode);
+        renderCart();
+      });
+    }
+
+    if (whatsappBtn) {
+      whatsappBtn.addEventListener('click', checkoutWhatsApp);
+    }
+
+    // Init badge
+    updateBadge();
   }
 
   // ----------------------------------------------------------------
   // Init
   // ----------------------------------------------------------------
-  function init() {
-    updateCartBadge();
-    renderShop();
-    initOrderMode();
-    setupMobileDrawer();
-    initCartDelegation();
-    updateActionbarVisibility();
-    window.addEventListener('scroll', updateActionbarVisibility);
-
-    // Animate sections on load
-    document.querySelectorAll('section').forEach((section, i) => {
-      section.classList.add('section-entering');
-    });
-
-    const yearEl = document.getElementById('footer-year');
-    if (yearEl) yearEl.textContent = new Date().getFullYear();
-  }
-
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
+    document.addEventListener('DOMContentLoaded', loadConfig);
   } else {
-    init();
+    loadConfig();
   }
 
 })();
