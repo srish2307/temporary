@@ -7,15 +7,15 @@
   'use strict';
 
   const MENU = [
-    { id: 'cookie-classic-choc-chip', name: 'Classic Chocolate Chip', category: 'cookies', description: 'Buttery cookie loaded with semi-sweet chocolate chips.', pricePerPiece: 125, boxPrices: { '4': 469, '6': 679 }, bestseller: false },
-    { id: 'cookie-golden-walnut', name: 'Golden Walnut', category: 'cookies', description: 'Toasted walnuts folded into a golden-brown butter cookie.', pricePerPiece: 125, boxPrices: { '4': 469, '6': 679 }, bestseller: false },
-    { id: 'cookie-double-choc-chip', name: 'Double Chocolate Chip', category: 'cookies', description: 'Double cocoa dough with dark and milk chocolate chunks.', pricePerPiece: 135, boxPrices: { '4': 519, '6': 749 }, bestseller: true },
-    { id: 'cookie-molten-nutella-lava', name: 'Molten Nutella Lava', category: 'cookies', description: 'A Nutella-filled centre that oozes with every bite.', pricePerPiece: 140, boxPrices: { '4': 539, '6': 779 }, bestseller: true },
-    { id: 'brownie-classic', name: 'Classic Brownie', category: 'brownies-classics', description: 'Fudgy, crackle-top brownie with rich dark chocolate.', pricePerPiece: 120, boxPrices: { '4': 459, '6': 679, '9': 979 }, bestseller: false },
-    { id: 'brownie-walnut', name: 'Walnut Brownie', category: 'brownies-classics', description: 'Classic brownie topped with crunchy walnut halves.', pricePerPiece: 140, boxPrices: { '4': 539, '6': 799, '9': 1149 }, bestseller: false },
-    { id: 'brownie-nutella', name: 'Nutella Brownie', category: 'brownies-specials', description: 'Swirled with creamy Nutella throughout.', pricePerPiece: 135, boxPrices: { '4': 519, '6': 739, '9': 1069 }, bestseller: false },
-    { id: 'brownie-biscoff', name: 'Biscoff Brownie', category: 'brownies-specials', description: 'Lotus Biscoff spread swirled into a fudgy brownie.', pricePerPiece: 135, boxPrices: { '4': 519, '6': 769, '9': 1119 }, bestseller: true },
-    { id: 'brownie-pistachio-kunafa', name: 'Pistachio Kunafa Brownie', category: 'brownies-specials', description: 'Pistachio cream and kunafa crumble on a chocolate brownie.', pricePerPiece: 140, boxPrices: { '4': 539, '6': 799, '9': 1169 }, bestseller: true },
+    { id: 'cookie-classic-choc-chip', name: 'Classic Chocolate Chip', category: 'cookies', description: 'Buttery cookie loaded with semi-sweet chocolate chips.', boxPrices: { '4': 469, '6': 679, '9': 949 }, bestseller: false },
+    { id: 'cookie-golden-walnut', name: 'Golden Walnut', category: 'cookies', description: 'Toasted walnuts folded into a golden-brown butter cookie.', boxPrices: { '4': 469, '6': 679, '9': 949 }, bestseller: false },
+    { id: 'cookie-double-choc-chip', name: 'Double Chocolate Chip', category: 'cookies', description: 'Double cocoa dough with dark and milk chocolate chunks.', boxPrices: { '4': 519, '6': 749, '9': 999 }, bestseller: true },
+    { id: 'cookie-molten-nutella-lava', name: 'Molten Nutella Lava', category: 'cookies', description: 'A Nutella-filled centre that oozes with every bite.', boxPrices: { '4': 539, '6': 779, '9': 1049 }, bestseller: true },
+    { id: 'brownie-classic', name: 'Classic Brownie', category: 'brownies-classics', description: 'Fudgy, crackle-top brownie with rich dark chocolate.', boxPrices: { '4': 459, '6': 679, '9': 979 }, bestseller: false },
+    { id: 'brownie-walnut', name: 'Walnut Brownie', category: 'brownies-classics', description: 'Classic brownie topped with crunchy walnut halves.', boxPrices: { '4': 539, '6': 799, '9': 1149 }, bestseller: false },
+    { id: 'brownie-nutella', name: 'Nutella Brownie', category: 'brownies-specials', description: 'Swirled with creamy Nutella throughout.', boxPrices: { '4': 519, '6': 739, '9': 1069 }, bestseller: false },
+    { id: 'brownie-biscoff', name: 'Biscoff Brownie', category: 'brownies-specials', description: 'Lotus Biscoff spread swirled into a fudgy brownie.', boxPrices: { '4': 519, '6': 769, '9': 1119 }, bestseller: true },
+    { id: 'brownie-pistachio-kunafa', name: 'Pistachio Kunafa Brownie', category: 'brownies-specials', description: 'Pistachio cream and kunafa crumble on a chocolate brownie.', boxPrices: { '4': 539, '6': 799, '9': 1169 }, bestseller: true },
   ];
 
   const PRODUCT_PHOTOS = [
@@ -80,8 +80,8 @@
 
   function addToCart(product) {
     const boxSize = Object.keys(product.boxPrices)[0] || '1';
-    const { boxPrices, pricePerPiece } = product;
-    let unitPrice = boxPrices && boxPrices[boxSize] ? boxPrices[boxSize] : pricePerPiece;
+    const { boxPrices } = product;
+    let unitPrice = boxPrices && boxPrices[boxSize] ? boxPrices[boxSize] : 0;
     const lineTotal = unitPrice;
 
     const cartKey = product.id + '|' + boxSize;
@@ -135,43 +135,58 @@
   }
 
   // ----------------------------------------------------------------
-  // Render product grid
+  // Render product grid — separated into Cookies & Brownies sections
   // ----------------------------------------------------------------
   function renderProducts() {
     if (!els.productGrid) return;
-    els.productGrid.innerHTML = MENU.map((p, i) => {
-      const photo = PRODUCT_PHOTOS[i % PRODUCT_PHOTOS.length];
-      const hasBoxes = Object.keys(p.boxPrices).length > 0;
-      const boxSizes = hasBoxes ? Object.keys(p.boxPrices) : ['1'];
-      const defaultBox = boxSizes[0];
-      const unitPrice = p.boxPrices[defaultBox] || p.pricePerPiece;
 
-      const bestsellerBadge = p.bestseller
-        ? `<span class="product-card-badge">Bestseller</span>`
-        : '';
+    const cookies = MENU.filter(p => p.category === 'cookies');
+    const brownies = MENU.filter(p => p.category === 'brownies-classics' || p.category === 'brownies-specials');
 
-      const boxSelect = hasBoxes
-        ? `<label class="box-label" for="box-${p.id}">Box size</label><select class="box-select" id="box-${p.id}">${boxSizes.map(b => `<option value="${b}" ${b === defaultBox ? 'selected' : ''}>Box of ${b}</option>`).join('')}</select>`
-        : '';
+    const renderSection = (title, items) => `
+      <section class="product-section-group">
+        <h3 class="section-title">${title}</h3>
+        <div class="product-grid-inner">
+          ${items.map((p, i) => {
+            const photo = PRODUCT_PHOTOS[(i % PRODUCT_PHOTOS.length)];
+            const boxSizes = Object.keys(p.boxPrices);
+            const defaultBox = boxSizes[0];
+            const unitPrice = p.boxPrices[defaultBox] || 0;
 
-      return `
-        <article class="product-card" data-product-id="${p.id}">
-          <img src="${photo}" alt="${p.name}" class="product-card-image" width="300" height="220" loading="lazy" decoding="async">
-          ${bestsellerBadge}
-          <div class="product-card-body">
-            <div class="product-card-name">${p.name}</div>
-            <div class="product-card-description">${p.description}</div>
-            <div class="product-card-price">${formatMoney(unitPrice)} ${hasBoxes ? '(box)' : '(pc)'}</div>
-            <div class="product-card-actions">
-              ${boxSelect}
-              <label class="qty-label" for="qty-${p.id}">Qty</label>
-              <input type="number" class="qty-input" id="qty-${p.id}" value="1" min="1" aria-label="Quantity for ${p.name}">
-              <button class="btn-add" data-product-id="${p.id}">Add to Cart</button>
-            </div>
-          </div>
-        </article>
-      `;
-    }).join('');
+            const bestsellerBadge = p.bestseller
+              ? `<span class="product-card-badge">Bestseller</span>`
+              : '';
+
+            const boxSelect = boxSizes.length > 1
+              ? `<label class="box-label" for="box-${p.id}">Box size</label><select class="box-select" id="box-${p.id}">${boxSizes.map(b => `<option value="${b}" ${b === defaultBox ? 'selected' : ''}>Box of ${b}</option>`).join('')}</select>`
+              : '';
+
+            return `
+              <article class="product-card" data-product-id="${p.id}">
+                <img src="${photo}" alt="${p.name}" class="product-card-image" width="300" height="220" loading="lazy" decoding="async">
+                ${bestsellerBadge}
+                <div class="product-card-body">
+                  <div class="product-card-name">${p.name}</div>
+                  <div class="product-card-description">${p.description}</div>
+                  <div class="product-card-price">${formatMoney(unitPrice)} / box</div>
+                  <div class="product-card-actions">
+                    ${boxSelect}
+                    <label class="qty-label" for="qty-${p.id}">Qty</label>
+                    <input type="number" class="qty-input" id="qty-${p.id}" value="1" min="1" aria-label="Quantity for ${p.name}">
+                    <button class="btn-add" data-product-id="${p.id}">Add to Cart</button>
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join('')}
+        </div>
+      </section>
+    `;
+
+    els.productGrid.innerHTML = `
+      ${cookies.length ? renderSection('Cookies', cookies) : ''}
+      ${brownies.length ? renderSection('Brownies', brownies) : ''}
+    `;
   }
 
   // ----------------------------------------------------------------
