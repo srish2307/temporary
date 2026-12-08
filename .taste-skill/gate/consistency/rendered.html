@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en" data-type="place" data-radius="square" data-buttons="solid" class="mo-js mo-safe" data-moments-ready="1"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Franbella Bakehouse — Handcrafted cookies &amp; brownies, 100% eggless, baked fresh to order, Noida &amp; Delhi.">
+  <meta name="site-kind" content="other">
+  <meta name="page-type" content="place">
+  <meta name="page-kind" content="place">
+  <link rel="icon" type="image/svg+xml" href="assets/logos/Logo 1.svg">
+  <link rel="apple-touch-icon" href="assets/logos/Logo 1.svg">
+  <title>Franbella Bakehouse — Cookies &amp; Brownies, Noida &amp; Delhi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&amp;family=Jost:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="assets/moments/photo-chapters/moment.css">
+  <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+  <link rel="modulepreload" href="assets/moments/moments.js"><link rel="modulepreload" href="assets/moments/lib.js">
+  <link rel="modulepreload" href="assets/moments/photo-chapters/moment.js">
+</head>
+<body class="">
+  <header id="main-nav" class="nav">
+    <div class="wrap nav-bar">
+      <a class="skip-link" href="#top">Skip to content</a>
+      <a href="#hero" class="nav-logo" aria-label="Home">
+        <img src="assets/logos/Logo 1.svg" alt="Franbella Bakehouse logo" width="40" height="40">
+        <span class="logotype">Franbella Bakehouse</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a class="nav-link" href="#hero">Home</a>
+        <a class="nav-link" href="#shop">Menu</a>
+        <a class="nav-link" href="#visit">Visit</a>
+        <a class="nav-link" href="#order">Order</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="nav-icon cart-trigger" aria-label="Cart" aria-haspopup="dialog">
+          <span class="sr-only">Cart</span>
+          <span class="cart-badge" id="cart-badge">0</span>
+        </button>
+        <button class="mobile-menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero — screen 1 -->
+    <section id="hero" class="section hero-section" style="--h: 1;" aria-labelledby="hero-h">
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <span class="hero-kicker">Handcrafted with Love</span>
+          <h1 id="hero-h" class="hero-title">Cookies &amp; Brownies in Noida &amp; Delhi</h1>
+          <p class="hero-sub">100% eggless · No added preservatives · Baked fresh to order</p>
+          <p class="hero-detail">We bake every batch fresh in our Noida kitchen using real butter, real chocolate, and time-honoured technique. Pre-order 24 hours in advance for pickup or delivery across Noida &amp; Delhi.</p>
+          <a href="#order" class="btn btn-primary">Order Now</a>
+        </div>
+        <figure class="hero-figure">
+          <img src="assets/products/hero.jpg" alt="Freshly baked cookies and brownies at Franbella Bakehouse" width="200" height="200" loading="eager" fetchpriority="high" style="border-radius:50%; width:200px; height:200px; object-fit:cover;">
+        </figure>
+      </div>
+    </section>
+
+    <!-- Visit — screen 2 -->
+    <section id="visit" class="section split-section" style="--h: 1;" aria-labelledby="visit-h">
+      <div class="wrap split-grid">
+        <div class="split-panel visit-panel">
+          <h2 id="visit-h">Visit Our Bakery</h2>
+          <p>We bake fresh to order and deliver across Noida &amp; Delhi. Pre-order 24 hours in advance.</p>
+          <address class="visit-address">
+            <strong>Location:</strong> Noida &amp; Delhi, India<br>
+            <a href="https://www.openstreetmap.org/search?query=Noida%20Delhi%20India" target="_blank" rel="noopener">See on map</a>
+          </address>
+          <p><strong>WhatsApp:</strong> <a href="https://wa.me/918826105137" target="_blank" rel="noopener">918826105137</a></p>
+        </div>
+        <figure class="split-figure">
+          <img src="assets/products/5.jpg" alt="Franbella Bakehouse storefront" width="600" height="600" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <!-- Menu — screens 3-4 -->
+    <section id="shop" class="section g2" style="--h: 2;" aria-labelledby="shop-h">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="shop-h">Our Cookie &amp; Brownie Menu</h2>
+          <p>Baked fresh to order, 100% eggless.</p>
+        </div>
+        <div class="product-grid" id="shop-grid">
+      <article class="product-card" data-product-id="cookie-classic-choc-chip">
+        <div class="product-card-image" aria-label="Classic Chocolate Chip photo"></div>
+        
+        <div class="product-card-body">
+          <div class="product-card-name">Classic Chocolate Chip</div>
+          <div class="product-card-price">₹469 (box)</div>
+          <div class="product-card-actions">
+            <label class="box-label" for="box-cookie-classic-choc-chip">Box size</label><select class="box-select" id="box-cookie-classic-choc-chip"><option value="4" selected="">Box of 4</option><option value="6">Box of 6</option></select>
+            <label class="qty-label" for="qty-cookie-classic-choc-chip">Quantity</label>
+            <input type="number" class="qty-input" id="qty-cookie-classic-choc-chip" value="1" min="1" aria-label="Quantity for Classic Chocolate Chip">
+            <button class="btn-add" data-product-id="cookie-classic-choc-chip">Add</button>
+          </div>
+        </div>
+      </article>
+    
+      <article class="product-card" data-product-id="cookie-golden-walnut">
+        <div class="product-card-image" aria-label="Golden Walnut photo"></div>
+        
+        <div class="product-card-body">
+          <div class="product-card-name">Golden Walnut</div>
+          <div class="product-card-price">₹469 (box)</div>
+          <div class="product-card-actions">
+            <label class="box-label" for="box-cookie-golden-walnut">Box size</label><select class="box-select" id="box-cookie-golden-walnut"><option value="4" selected="">Box of 4</option><option value="6">Box of 6</option></select>
+            <label class="qty-label" for="qty-cookie-golden-walnut">Quantity</label>
+            <input type="number" class="qty-input" id="qty-cookie-golden-walnut" value="1" min="1" aria-label="Quantity for Golden Walnut">
+            <button class="btn-add" data-product-id="cookie-golden-walnut">Add</button>
+          </div>
+        </div>
+      </article>
+    
+      <article class="product-card" data-product-id="cookie-double-choc-chip">
+        <div class="product-card-image" aria-label="Double Chocolate Chip photo"></div>
+        <span class="product-card-badge">Bestseller</span>
+        <div class="product-card-body">
+          <div class="product-card-name">Double Chocolate Chip</div>
+          <div class="product-card-price">₹519 (box)</div>
+          <div class="product-card-actions">
+            <label class="box-label" for="box-cookie-double-choc-chip">Box size</label><select class="box-select" id="box-cookie-double-choc-chip"><option value="4" selected="">Box of 4</option><option value="6">Box of 6</option></select>
+            <label class="qty-label" for="qty-cookie-double-choc-chip">Quantity</label>
+            <input type="number" class="qty-input" id="qty-cookie-double-choc-chip" value="1" min="1" aria-label="Quantity for Double Chocolate Chip">
+            <button class="btn-add" data-product-id="cookie-double-choc-chip">Add</button>
+          </div>
+        </div>
+      </article>
+    
+      <article class="product-card" data-product-id="cookie-molten-nutella-lava">
+        <div class="product-card-image" aria-label="Molten Nutella Lava photo"></div>
+        <span class="product-card-badge">Bestseller</span>
+        <div class="product-card-body">
+          <div class="product-card-name">Molten Nutella Lava</div>
+          <div class="product-card-price">₹539 (box)</div>
+          <div class="product-card-actions">
+            <label class="box-label" for="box-cookie-molten-nutella-lava">Box size</label><select class="box-select" id="box-cookie-molten-nutella-lava"><option value="4" selected="">Box of 4</option><option value="6">Box of 6</option></select>
+            <label class="qty-label" for="qty-cookie-molten-nutella-lava">Quantity</label>
+            <input type="number" class="qty-input" id="qty-cookie-molten-nutella-lava" value="1" min="1" aria-label="Quantity for Molten Nutella Lava">
+            <button class="btn-add" data-product-id="cookie-molten-nutella-lava">Add</button>
+          </div>
+        </div>
+      </article>
+    
+      <article class="product-card" data-product-id="brownie-classic">
+        <div class="product-card-image" aria-label="Classic Brownie photo"></div>
+        
+        <div class="product-card-body">
+          <div class="product-card-name">Classic Brownie</div>
+          <div class="product-card-price">₹459 (box)</div>
+          <div class="product-card-actions">
+            <label class="box-label" for="box-brownie-classic">Box size</label><select class="box-select" id="box-brownie-classic"><option value="4" selected="">Box of 4</option><option value="6">Box of 6</option><option value="9">Box of 9</option></select>
+            <label class="qty-label" for="qty-brownie-classic">Quantity</label>
+            <input type="number" class="qty-input" id="qty-brownie-classic" value="1" min="1" aria-label="Quantity for Classic Brownie">
+            <button class="btn-add" data-product-id="brownie-classic">Add</button>
+          </div>
+        </div>
+      </article>
+    
+      <article class="product-card" data-product-id="brownie-walnut">
+        <div class="product-card-image" aria-label="Walnut Brownie photo"></div>
+        
+        <div class="product-card-body">
+          <div class="product-card-name">Walnut Brownie</div>
+          <div class="product-card-price">₹539 (box)</div>
+          <div class="product-card-actions">
+            <label class="box-label" for="box-brownie-walnut">Box size</label><select class="box-select" id="box-brownie-walnut"><option value="4" selected="">Box of 4</option><option value="6">Box of 6</option><option value="9">Box of 9</option></select>
+            <label class="qty-label" for="qty-brownie-walnut">Quantity</label>
+            <input type="number" class="qty-input" id="qty-brownie-walnut" value="1" min="1" aria-label="Quantity for Walnut Brownie">
+            <button class="btn-add" data-product-id="brownie-walnut">Add</button>
+          </div>
+        </div>
+      </article>
+    
+      <article class="product-card" data-product-id="brownie-nutella">
+        <div class="product-card-image" aria-label="Nutella Brownie photo"></div>
+        
+        <div class="product-card-body">
+          <div class="product-card-name">Nutella Brownie</div>
+          <div class="product-card-price">₹519 (box)</div>
+          <div class="product-card-actions">
+            <label class="box-label" for="box-brownie-nutella">Box size</label><select class="box-select" id="box-brownie-nutella"><option value="4" selected="">Box of 4</option><option value="6">Box of 6</option><option value="9">Box of 9</option></select>
+            <label class="qty-label" for="qty-brownie-nutella">Quantity</label>
+            <input type="number" class="qty-input" id="qty-brownie-nutella" value="1" min="1" aria-label="Quantity for Nutella Brownie">
+            <button class="btn-add" data-product-id="brownie-nutella">Add</button>
+          </div>
+        </div>
+      </article>
+    
+      <article class="product-card" data-product-id="brownie-biscoff">
+        <div class="product-card-image" aria-label="Biscoff Brownie photo"></div>
+        <span class="product-card-badge">Bestseller</span>
+        <div class="product-card-body">
+          <div class="product-card-name">Biscoff Brownie</div>
+          <div class="product-card-price">₹519 (box)</div>
+          <div class="product-card-actions">
+            <label class="box-label" for="box-brownie-biscoff">Box size</label><select class="box-select" id="box-brownie-biscoff"><option value="4" selected="">Box of 4</option><option value="6">Box of 6</option><option value="9">Box of 9</option></select>
+            <label class="qty-label" for="qty-brownie-biscoff">Quantity</label>
+            <input type="number" class="qty-input" id="qty-brownie-biscoff" value="1" min="1" aria-label="Quantity for Biscoff Brownie">
+            <button class="btn-add" data-product-id="brownie-biscoff">Add</button>
+          </div>
+        </div>
+      </article>
+    
+      <article class="product-card" data-product-id="brownie-pistachio-kunafa">
+        <div class="product-card-image" aria-label="Pistachio Kunafa Brownie photo"></div>
+        <span class="product-card-badge">Bestseller</span>
+        <div class="product-card-body">
+          <div class="product-card-name">Pistachio Kunafa Brownie</div>
+          <div class="product-card-price">₹539 (box)</div>
+          <div class="product-card-actions">
+            <label class="box-label" for="box-brownie-pistachio-kunafa">Box size</label><select class="box-select" id="box-brownie-pistachio-kunafa"><option value="4" selected="">Box of 4</option><option value="6">Box of 6</option><option value="9">Box of 9</option></select>
+            <label class="qty-label" for="qty-brownie-pistachio-kunafa">Quantity</label>
+            <input type="number" class="qty-input" id="qty-brownie-pistachio-kunafa" value="1" min="1" aria-label="Quantity for Pistachio Kunafa Brownie">
+            <button class="btn-add" data-product-id="brownie-pistachio-kunafa">Add</button>
+          </div>
+        </div>
+      </article>
+    </div>
+      </div>
+    </section>
+
+    <!-- Process — photo-chapters moment — screen 4 -->
+    <section id="process" class="section is-live" data-moment="photo-chapters" aria-labelledby="process-h" data-moment-mounted="1" style="--mo-hold: 2;">
+      <div class="wrap mo-ph" data-edge-free="">
+        <div class="mo-ph__head">
+          <h2 id="process-h">Our Baking Process</h2>
+          <p>From mixing to the oven, every batch is made fresh to order in our Noida kitchen.</p>
+        </div>
+        
+      <div class="mo-ph__stage"><figure class="mo-ph__pic" style="--mo-c: 0.00%; --mo-z: 1.0000;"><img src="assets/products/6.jpg" alt="Mixing cookie dough by hand" width="1200" height="800" loading="lazy"></figure><figure class="mo-ph__pic" style="--mo-c: 0.00%; --mo-z: 1.0000;"><img src="assets/products/7.jpg" alt="Fresh brownies coming out of the oven" width="1200" height="800" loading="lazy"></figure><figure class="mo-ph__pic" style="--mo-c: 0.00%; --mo-z: 1.0000;"><img src="assets/products/8.jpg" alt="Packed cookie and brownie boxes" width="1200" height="800" loading="lazy"></figure><div class="mo-ph__panel"><p class="mo-ph__count" aria-hidden="true">03 / 03</p><ol class="mo-ph__list">
+          <li class="mo-ph__ch">
+            
+            
+            
+          <div class="mo-ph__words"><h3>Mixing the Dough</h3><p>Real butter, real chocolate, no shortcuts.</p></div></li>
+          <li class="mo-ph__ch">
+            
+            
+            
+          <div class="mo-ph__words"><h3>Baking in the Oven</h3><p>Slow baked in small batches, every day.</p></div></li>
+          <li class="mo-ph__ch is-on">
+            
+            
+            
+          <div class="mo-ph__words"><h3>Packing Your Order</h3><p>Packed fresh and ready for pickup or delivery.</p></div></li>
+        </ol></div></div></div>
+    </section>
+
+    <!-- Orders — screen 5 -->
+    <section id="order" class="section order-section" style="--h: 1;" aria-labelledby="order-h">
+      <div class="wrap order-grid">
+        <div class="order-text">
+          <h2 id="order-h">Order — Pickup or Delivery</h2>
+          <p>Choose self-pickup at the bakery or delivery across Noida &amp; Delhi. Delivery charges are extra.</p>
+          <div class="order-options">
+            <button class="btn btn-primary btn-active" id="opt-pickup" data-mode="pickup">Self Pickup</button>
+            <button class="btn btn-primary" id="opt-delivery" data-mode="delivery">Delivery (₹50 extra)</button>
+          </div>
+          <p class="order-note">Pre-order 24 hours in advance. We’ll confirm your order via WhatsApp.</p>
+          <div class="order-details">
+            <p><strong>Pickup:</strong> Franbella Bakehouse, Noida &amp; Delhi</p>
+            <p><strong>Delivery:</strong> Across Noida &amp; Delhi — ₹50 extra</p>
+            <p><strong>Hours:</strong> Tuesday — Sunday, 8:00 to 18:00</p>
+            <p><strong>Contact:</strong> WhatsApp 918826105137 for order updates</p>
+          </div>
+        </div>
+        <figure class="order-figure">
+          <img src="assets/products/4.jpg" alt="Packed cookie and brownie boxes ready for order" width="600" height="400" loading="lazy">
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer.closing — screen 6 -->
+  <footer id="footer" class="section closing" style="--h: 1;" aria-labelledby="close-h">
+    <div class="wrap footer-grid">
+      <div class="footer-call">
+        <figure class="footer-figure">
+          <img src="assets/products/9.jpg" alt="Franbella Bakehouse packed treats" width="400" height="400" loading="eager">
+        </figure>
+        <div class="footer-brand">
+          <img src="assets/logos/Logo 2.svg" alt="Footer logo" width="120" height="40" class="footer-logo">
+          <p class="footer-desc">Handcrafted cookies &amp; brownies, baked fresh to order across Noida &amp; Delhi.</p>
+          <p class="footer-disclaimer">100% eggless · no added preservatives · Pre-order 24 hours in advance.</p>
+        </div>
+        <div class="footer-contact">
+          <h3>Contact</h3>
+          <ul>
+            <li><a href="mailto:hello@franbella.example">hello@franbella.example</a></li>
+            <li><a href="https://wa.me/918826105137" target="_blank" rel="noopener">WhatsApp: 918826105137</a></li>
+            <li><a href="https://www.openstreetmap.org/search?query=Noida%20Delhi%20India" target="_blank" rel="noopener">See on map</a></li>
+          </ul>
+        </div>
+        <div class="footer-nav">
+          <h3>Visit Us</h3>
+          <ul>
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#shop">Menu</a></li>
+            <li><a href="#visit">Visit</a></li>
+            <li><a href="#order">Order</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-legal">
+        <p>© <span id="footer-year">2026</span> Franbella Bakehouse. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="actionbar" aria-label="Quick actions" style="display: none;">
+    <a class="btn btn-primary" href="https://www.openstreetmap.org/search?query=Noida%20Delhi%20India" target="_blank" rel="noopener">See on map</a>
+    <a class="btn btn-primary" href="#order">Order Now</a>
+  </nav>
+
+  <!-- Mobile Drawer -->
+  <div id="mobile-drawer" class="mobile-drawer" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="drawer-inner">
+      <button class="drawer-close" aria-label="Close menu">×</button>
+      <ul class="drawer-links">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#shop">Menu</a></li>
+        <li><a href="#visit">Visit</a></li>
+        <li><a href="#order">Order</a></li>
+      </ul>
+      <div class="drawer-footer">
+        <a href="#order" class="drawer-order-btn">Order Now</a>
+        <p class="drawer-cart-count">Cart: <span id="drawer-cart-count">0</span> item(s)</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div id="cart-drawer" class="cart-drawer" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="drawer-backdrop" data-action="close-cart"></div>
+    <div class="drawer-panel">
+      <button class="drawer-close" data-action="close-cart" aria-label="Close cart">×</button>
+      <div class="cart-header">
+        <h3>Your Cart</h3>
+        <span class="cart-item-count" id="drawer-item-count">0 items</span>
+      </div>
+      <div class="cart-items" id="cart-items">
+        <div class="cart-empty">
+          <p>Your cart is empty</p>
+          <p style="font-size:0.9rem;color:#888;">Add some treats to get started.</p>
+        </div>
+      </div>
+      <div class="cart-footer">
+        <div class="cart-subtotal">
+          <span>Subtotal</span>
+          <span id="cart-subtotal">₹0</span>
+        </div>
+        <div class="cart-mode">
+          <label class="mode-label">How would you like your order?</label>
+          <select class="mode-select" id="cart-mode">
+            <option value="pickup">Self Pickup — free</option>
+            <option value="delivery">Delivery — ₹50 extra</option>
+          </select>
+        </div>
+        <button class="btn btn-primary cart-whatsapp-btn" data-action="whatsapp-order">Order on WhatsApp</button>
+        <p class="cart-note">Delivery charges are extra. We’ll ask for your address and details on WhatsApp.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Confirmation -->
+  <div id="order-confirmation" class="order-confirmation" aria-hidden="true">
+    <div class="confirmation-backdrop" data-action="hide-confirmation"></div>
+    <div class="confirmation-panel">
+      <div class="confirmation-icon">✓</div>
+      <h3>Order Sent</h3>
+      <p>Your order has been sent to WhatsApp. A team member will contact you to confirm address and details.</p>
+      <button class="btn btn-primary" data-action="shop-more">Shop More</button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="assets/moments/moments.js"></script>
+  <script src="script.js?v=4"></script>
+
+
+</body></html>

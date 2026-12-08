@@ -1,0 +1,1094 @@
+{
+ "start": "2026-12-08T08:19:05.531Z",
+ "round": 1,
+ "idle": 0,
+ "errors": 0,
+ "status": "fail",
+ "history": [
+  {
+   "at": "2026-12-08T08:22:43.347Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 20,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "index.html",
+  "url": null,
+  "root": null,
+  "kind": "place",
+  "category": "handcrafted cookies & brownies",
+  "primary": "Order Now",
+  "rounds": 3,
+  "start": "2026-12-08T08:19:05.531Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "roundKey": "821968a268af2ec1:3be8029c",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "821968a268af2ec1",
+ "page": "index.html",
+ "found": {
+  "fails": [
+   {
+    "check": "row-gap",
+    "where": "div#shop-grid > article.product-card:nth-of-type(9) \"Bestseller Pistachio Kunafa Brownie ₹539\"",
+    "msg": "fills 24% of its grid row and leaves 77% of it empty on the right",
+    "fix": "fill the row at this width: span the columns, or stack the split",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "row-gap"
+    ],
+    "wheres": [
+     "div#shop-grid > article.product-card:nth-of-type(9) \"Bestseller Pistachio Kunafa Brownie ₹539\""
+    ]
+   },
+   {
+    "check": "no-visual",
+    "where": "section#hero \"Cookies & Brownies in Noida & Delhi\"",
+    "msg": "pictures, effects and mocks cover 8% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "no-visual"
+    ],
+    "wheres": [
+     "section#hero \"Cookies & Brownies in Noida & Delhi\""
+    ]
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#shop / section#process",
+    "msg": "167px between these sections, -66% against the median 488px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-gaps"
+    ],
+    "wheres": [
+     "section#shop / section#process"
+    ]
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#process / section#order",
+    "msg": "1912px between these sections (never on one screen), +292% against the median 488px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-gaps"
+    ],
+    "wheres": [
+     "section#process / section#order"
+    ]
+   },
+   {
+    "check": "phone-number",
+    "where": "section#visit > div.wrap.split-grid > div.split-panel.visit-panel > p:nth-of-type(2) \"918826105137\"",
+    "msg": "a phone number after its label: \"918826105137\"; a visitor can dial it and reach a stranger (and 4 more like it: div.wrap.order-grid > div.order-text > div.order-details > p:nth-of-type(4), div.footer-call > div.footer-contact > ul > li:nth-of-type(2), div.wrap.split-grid > div.split-panel.visit-panel > p:nth-of-type(2) > a, ...)",
+    "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "phone-number"
+    ],
+    "wheres": [
+     "section#visit > div.wrap.split-grid > div.split-panel.visit-panel > p:nth-of-type(2) \"918826105137\""
+    ]
+   },
+   {
+    "check": "empty-area",
+    "where": "footer#footer \"Contact\"",
+    "msg": "71% of the section is empty: 16px above its first content, 32px under its last (div.footer-legal), 68% beside content that covers under half the container, in its 1186px of rows (WARN over 35%, FAIL over 50%)",
+    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "empty-area"
+    ],
+    "wheres": [
+     "footer#footer \"Contact\""
+    ]
+   },
+   {
+    "check": "focus-visible",
+    "where": "header#main-nav > div.wrap.nav-bar > a.nav-logo:nth-of-type(2) \"Home\"",
+    "msg": "Tab stop 2, a \"Home\": its focus change is faint: 1.47:1 against the ground, 3:1 needed",
+    "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "focus-visible"
+    ],
+    "wheres": [
+     "header#main-nav > div.wrap.nav-bar > a.nav-logo:nth-of-type(2) \"Home\""
+    ]
+   },
+   {
+    "check": "focus-visible",
+    "where": "header#main-nav > div.wrap.nav-bar > nav.nav-links > a.nav-link:nth-of-type(1) \"Home\"",
+    "msg": "Tab stop 3, a \"Home\": its focus change is faint: 1.47:1 against the ground, 3:1 needed",
+    "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "focus-visible"
+    ],
+    "wheres": [
+     "header#main-nav > div.wrap.nav-bar > nav.nav-links > a.nav-link:nth-of-type(1) \"Home\""
+    ]
+   },
+   {
+    "check": "focus-visible",
+    "where": "header#main-nav > div.wrap.nav-bar > nav.nav-links > a.nav-link:nth-of-type(2) \"Menu\"",
+    "msg": "Tab stop 4, a \"Menu\": its focus change is faint: 1.47:1 against the ground, 3:1 needed",
+    "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "focus-visible"
+    ],
+    "wheres": [
+     "header#main-nav > div.wrap.nav-bar > nav.nav-links > a.nav-link:nth-of-type(2) \"Menu\""
+    ]
+   },
+   {
+    "check": "focus-visible",
+    "where": "header#main-nav > div.wrap.nav-bar > nav.nav-links > a.nav-link:nth-of-type(3) \"Visit\"",
+    "msg": "Tab stop 5, a \"Visit\": its focus change is faint: 1.47:1 against the ground, 3:1 needed",
+    "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "focus-visible"
+    ],
+    "wheres": [
+     "header#main-nav > div.wrap.nav-bar > nav.nav-links > a.nav-link:nth-of-type(3) \"Visit\""
+    ]
+   },
+   {
+    "check": "hero-screen",
+    "where": "section#hero > div.wrap.hero-grid > figure.hero-figure",
+    "msg": "a strip docked in the hero is 200px tall: at most 96px on a desktop (SR-1)",
+    "fix": "keep the hero's content between the nav and 24px above the fold (and the action bar): shorten the picture or the text; a docked strip 96px at most",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "hero-screen"
+    ],
+    "wheres": [
+     "section#hero > div.wrap.hero-grid > figure.hero-figure"
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "footer#footer \"Handcrafted cookies & brownies, baked fr\"",
+    "msg": "the section is 1186px tall (1.3 screens), 286px over one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "footer#footer \"Handcrafted cookies & brownies, baked fr\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "section#shop \"Our Cookie & Brownie Menu Baked fresh to\"",
+    "msg": "the section is 1907px tall (2.1 screens), 107px over two screens (1800px): every section after the hero is one screen or two, 2px either way (SR-2)",
+    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height",
+     "screen-height"
+    ],
+    "wheres": [
+     "section#shop \"Our Cookie & Brownie Menu Baked fresh to\"",
+     "#shop section.section.g2 \"Our Cookie & Brownie Menu Baked \""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "section#order \"Order — Pickup or Delivery Choose self-p\"",
+    "msg": "the section starts at 6663px, 363px below the screen grid (7 x 900px): sections start on whole screens (SR-2)",
+    "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "section#order \"Order — Pickup or Delivery Choose self-p\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "section#process \"Our Baking Process From mixing to the ov\"",
+    "msg": "the section starts at 3899px, 299px below the screen grid (4 x 900px): sections start on whole screens (and 2 more like it: \"Our Cookie & Brownie Men\", \"Visit Our Bakery We bake\") (SR-2)",
+    "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "section#process \"Our Baking Process From mixing to the ov\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "main#top",
+    "msg": "the page is 9.8 screens long (8813px on a 900px screen): a place page runs 3 to 6 screens (over 7 FAIL) (SR-2)",
+    "fix": "keep a place page at 3 to 6 screens: merge a short block into the section above, or cut a section",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "main#top"
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "section#order \"Order — Pickup or Delivery Choose self-p\"",
+    "msg": "the screen at scroll 7200px (stride 8) shows 290px of section 5 beside section 6: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "section#order \"Order — Pickup or Delivery Choose self-p\""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "section#shop \"Our Cookie & Brownie Menu Baked fresh to\"",
+    "msg": "the screen at scroll 3600px (stride 4) shows 162px of section 3 and the content of 2 sections, over 24px each beside section 4: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "section#shop \"Our Cookie & Brownie Menu Baked fresh to\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div#mobile-drawer \"× Home Menu Visit Order Order Now Cart: \"",
+    "msg": "a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div#mobile-drawer \"× Home Menu Visit Order Order Now Cart: \""
+    ]
+   },
+   {
+    "check": "off-viewport",
+    "where": "div#mobile-drawer \"× Home Menu Visit Order Order Now Cart: \"",
+    "msg": "at 320px wide it runs 320px past the screen's right edge (cut there: the page clips what runs past it)",
+    "fix": "keep it inside the screen at this width: let it shrink, wrap or stack",
+    "widths": [
+     320
+    ],
+    "from": "consistency",
+    "ids": [
+     "off-viewport"
+    ],
+    "wheres": [
+     "div#mobile-drawer \"× Home Menu Visit Order Order Now Cart: \""
+    ]
+   },
+   {
+    "check": "sparse",
+    "where": "#order section.section.order-section \"Order — Pickup or Delivery Choos\"",
+    "msg": "its content fills 45% of its screen; merge it or give it its visual (0.55 is the aim)",
+    "fix": "fill the section or make it a screen shorter",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "sparse"
+    ],
+    "wheres": [
+     "#order section.section.order-section \"Order — Pickup or Delivery Choos\""
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "nav",
+    "where": "header#main-nav > div.wrap.nav-bar > div.nav-actions > button.nav-icon.cart-trigger \"Cart 0\"",
+    "msg": "the nav is lopsided: its last item ends 12px inside the content's edge (1320px), while its first starts on the other edge",
+    "fix": "start the nav's first item and end its last on the content's two edges",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "section#process \"Our Baking Process From mixing to the ov\"",
+    "msg": "starts \"opacity\" (0.4 s) the moment it is scrolled into view (an IntersectionObserver) on div.mo-ph__words (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "pinned",
+    "where": "section#process > div.wrap.mo-ph \"Our Baking Process From mixing to the ov\"",
+    "msg": "held on screen for 2 screens of scroll (position: sticky) while the page moves on (inside a dealt moment's section, [data-moment]: expected on every kind, two moments at most, house rule; its still is judged under reduced motion)",
+    "fix": "let the section scroll with the page",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "no-visual",
+    "where": "section#shop \"Our Cookie & Brownie Menu\"",
+    "msg": "pictures, effects and mocks cover 20% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#process \"Our Baking Process\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-buttons",
+    "where": "button#opt-pickup \"Self Pickup\"",
+    "msg": "\"Self Pickup\" does not start with a verb (book, buy, try, start, get, see...) (and 1 more like it: \"Delivery (₹50 extra)\")",
+    "fix": "label buttons with a verb and what the visitor gets (\"Book a room\", \"Start free trial\")",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-actions",
+    "where": "(the page)",
+    "msg": "the main action \"Order Now\" does not read word for word the same in the closing section",
+    "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "contrast",
+    "where": "ol.mo-ph__list > li.mo-ph__ch:nth-of-type(1) > div.mo-ph__words > h3 \"Mixing the Dough\"",
+    "msg": "large text over a picture reads at 1.3:1 at its worst tenth (needs 3:1), on a busy ground (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "put the text on a calm part of the picture, or on a solid panel",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "contrast",
+    "where": "ol.mo-ph__list > li.mo-ph__ch:nth-of-type(1) > div.mo-ph__words > p \"Real butter, real chocolate, no shortcut\"",
+    "msg": "body text over a picture reads at 1.2:1 at its worst tenth (needs 4.5:1), on a busy ground (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "put the text on a calm part of the picture, or on a solid panel",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#order / footer#footer",
+    "msg": "uneven space at the edge of a band: 49px outside its edge, 449px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "proximity",
+    "where": "div#shop-grid > article.product-card:nth-of-type(3) > span.product-card-badge \"Bestseller\"",
+    "msg": "touches the picture or panel above it (1px) (and 3 more like it: \"Bestseller\", \"Bestseller\", \"Bestseller\")",
+    "fix": "leave 8px or more between a picture and its caption, and more between rows than inside a row",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "header#main-nav > div.wrap.nav-bar > nav.nav-links > a.nav-link:nth-of-type(4) \"Order\"",
+    "msg": "\"Order\" only scrolls to #order, where nothing completes it",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "section#hero > div.wrap.hero-grid > div.hero-text > a.btn.btn-primary \"Order Now\"",
+    "msg": "\"Order Now\" only scrolls to #order, where nothing completes it",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.footer-nav > ul > li:nth-of-type(4) > a \"Order\"",
+    "msg": "\"Order\" only scrolls to #order, where nothing completes it",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "nav.actionbar > a.btn.btn-primary:nth-of-type(2) \"Order Now\"",
+    "msg": "\"Order Now\" only scrolls to #order, where nothing completes it",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-family",
+    "where": "header#main-nav",
+    "msg": "the nav's links come in 2 sizes (15, 13px)",
+    "fix": "keep one nav on every screen: the same bar, fill, links and type",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "header#main-nav > div.wrap.nav-bar > a.nav-logo \"Franbella Bakehouse\"",
+    "msg": "\"Franbella Bakehouse\" opens a section headed \"Cookies & Brownies in Noida & Delhi\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "header#main-nav > div.wrap.nav-bar > nav.nav-links > a.nav-link:nth-of-type(1) \"Home\"",
+    "msg": "\"Home\" opens a section headed \"Cookies & Brownies in Noida & Delhi\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fade-cut",
+    "where": "article.product-card:nth-of-type(5) > div.product-card-body > div.product-card-actions > button.btn-add \"Add\"",
+    "msg": "a line of div.product-card-actions fades out under its edge (\"Add\"): drawn at a fraction of #ffffff on #710d38, half-erased",
+    "fix": "fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fade-cut",
+    "where": "article.product-card:nth-of-type(6) > div.product-card-body > div.product-card-actions > button.btn-add \"Add\"",
+    "msg": "a line of div.product-card-actions fades out under its edge (\"Add\"): drawn at a fraction of #ffffff on #710d38, half-erased",
+    "fix": "fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fade-cut",
+    "where": "article.product-card:nth-of-type(7) > div.product-card-body > div.product-card-actions > button.btn-add \"Add\"",
+    "msg": "a line of div.product-card-actions fades out under its edge (\"Add\"): drawn at a fraction of #ffffff on #710d38, half-erased",
+    "fix": "fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fade-cut",
+    "where": "article.product-card:nth-of-type(8) > div.product-card-body > div.product-card-actions > button.btn-add \"Add\"",
+    "msg": "a line of div.product-card-actions fades out under its edge (\"Add\"): drawn at a fraction of #ffffff on #710d38, half-erased",
+    "fix": "fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-current",
+    "where": "header#main-nav",
+    "msg": "the nav stays on screen with 4 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)",
+    "fix": "mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "empty-area",
+    "where": "section#hero \"Cookies & Brownies in Noida & Delhi\"",
+    "msg": "48% of the section is empty: 16px above its first content, 384px under its last (a.btn.btn-primary), in its 827px of rows (WARN over 35%, FAIL over 50%)",
+    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "empty-area",
+    "where": "section#visit \"Visit Our Bakery\"",
+    "msg": "37% of the section is empty: 16px above its first content, 320px under its last (img), in its 900px of rows (WARN over 35%, FAIL over 50%)",
+    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "empty-area",
+    "where": "section#order \"Order — Pickup or Delivery\"",
+    "msg": "49% of the section is empty: 16px above its first content, 432px under its last (div.order-details), in its 900px of rows (WARN over 35%, FAIL over 50%)",
+    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "share-meta",
+    "where": "head",
+    "msg": "the head lacks og:title, og:description, og:image, twitter:card, theme-color: a shared link shows no picture or title of its own",
+    "fix": "copy the head block of starter.html: og tags, twitter:card, the icon and theme-color (references/system.md, Head)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-air",
+    "where": "section#order \"Order — Pickup or Delivery Choose self-p\"",
+    "msg": "the content fills 44.7% of the section's height (403 of 900px): 55% or more (40% WARN) (SR-3)",
+    "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "one-section",
+    "where": "section#process \"Our Baking Process From mixing to the ov\"",
+    "msg": "the screen at scroll 6300px (stride 7) shows 226px of section 4 beside section 5: a screen shows one section (another may peek 8px, 24px WARN) (it is in a scroll scene: told as a WARN) (SR-4)",
+    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "header#main-nav > div.wrap.nav-bar > a.nav-logo \"Franbella Bakehouse\"",
+    "msg": "a 245x38px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "header#main-nav > div.wrap.nav-bar > div.nav-actions > button.mobile-menu-toggle",
+    "msg": "a 32x24px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "no-visual",
+    "where": "section#hero \"Cookies & Brownies in Noida & Delhi\"",
+    "msg": "pictures, effects and mocks cover 18% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#shop / section#process",
+    "msg": "101px between these sections, -46% against the median 189px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-weight",
+    "where": "div.wrap.mo-ph > div.mo-ph__stage > figure.mo-ph__pic:nth-of-type(3) > img \"8.jpg\"",
+    "msg": "7 photographs are 3x or more wider than drawn on the phone, with no srcset: 8.jpg is 4320px (12301 KB, lazy) for a 358px frame; on a phone it arrives late and its frame shows only its ground until then",
+    "fix": "give each photograph srcset and sizes (a 800px and a 1600px file), or a smaller file: the frame never shows empty",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-em-dash",
+    "msg": "3 em dashes in the body (budget 2)",
+    "fix": "use a comma, a colon, parentheses or a full stop where each is natural (references/copy-tells.md)",
+    "widths": [],
+    "from": "copy",
+    "where": "(the copy)",
+    "exact": false
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 168,
+   "layout": 16
+  }
+ },
+ "open": [
+  {
+   "check": "row-gap",
+   "where": "div#shop-grid > article.product-card:nth-of-type(9) \"Bestseller Pistachio Kunafa Brownie ₹539\"",
+   "msg": "fills 24% of its grid row and leaves 77% of it empty on the right",
+   "fix": "fill the row at this width: span the columns, or stack the split",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "row-gap"
+   ],
+   "wheres": [
+    "div#shop-grid > article.product-card:nth-of-type(9) \"Bestseller Pistachio Kunafa Brownie ₹539\""
+   ]
+  },
+  {
+   "check": "no-visual",
+   "where": "section#hero \"Cookies & Brownies in Noida & Delhi\"",
+   "msg": "pictures, effects and mocks cover 8% of this section; a feature section needs a visual (about 25% or more)",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "section#hero \"Cookies & Brownies in Noida & Delhi\""
+   ]
+  },
+  {
+   "check": "section-gaps",
+   "where": "section#shop / section#process",
+   "msg": "167px between these sections, -66% against the median 488px",
+   "fix": "use one gap between sections (all within 25% of each other)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-gaps"
+   ],
+   "wheres": [
+    "section#shop / section#process"
+   ]
+  },
+  {
+   "check": "section-gaps",
+   "where": "section#process / section#order",
+   "msg": "1912px between these sections (never on one screen), +292% against the median 488px",
+   "fix": "use one gap between sections (all within 25% of each other)",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-gaps"
+   ],
+   "wheres": [
+    "section#process / section#order"
+   ]
+  },
+  {
+   "check": "empty-area",
+   "where": "footer#footer \"Contact\"",
+   "msg": "71% of the section is empty: 16px above its first content, 32px under its last (div.footer-legal), 68% beside content that covers under half the container, in its 1186px of rows (WARN over 35%, FAIL over 50%)",
+   "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "empty-area"
+   ],
+   "wheres": [
+    "footer#footer \"Contact\""
+   ]
+  },
+  {
+   "check": "focus-visible",
+   "where": "header#main-nav > div.wrap.nav-bar > a.nav-logo:nth-of-type(2) \"Home\"",
+   "msg": "Tab stop 2, a \"Home\": its focus change is faint: 1.47:1 against the ground, 3:1 needed",
+   "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "focus-visible"
+   ],
+   "wheres": [
+    "header#main-nav > div.wrap.nav-bar > a.nav-logo:nth-of-type(2) \"Home\""
+   ]
+  },
+  {
+   "check": "focus-visible",
+   "where": "header#main-nav > div.wrap.nav-bar > nav.nav-links > a.nav-link:nth-of-type(1) \"Home\"",
+   "msg": "Tab stop 3, a \"Home\": its focus change is faint: 1.47:1 against the ground, 3:1 needed",
+   "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "focus-visible"
+   ],
+   "wheres": [
+    "header#main-nav > div.wrap.nav-bar > nav.nav-links > a.nav-link:nth-of-type(1) \"Home\""
+   ]
+  },
+  {
+   "check": "focus-visible",
+   "where": "header#main-nav > div.wrap.nav-bar > nav.nav-links > a.nav-link:nth-of-type(2) \"Menu\"",
+   "msg": "Tab stop 4, a \"Menu\": its focus change is faint: 1.47:1 against the ground, 3:1 needed",
+   "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "focus-visible"
+   ],
+   "wheres": [
+    "header#main-nav > div.wrap.nav-bar > nav.nav-links > a.nav-link:nth-of-type(2) \"Menu\""
+   ]
+  },
+  {
+   "check": "focus-visible",
+   "where": "header#main-nav > div.wrap.nav-bar > nav.nav-links > a.nav-link:nth-of-type(3) \"Visit\"",
+   "msg": "Tab stop 5, a \"Visit\": its focus change is faint: 1.47:1 against the ground, 3:1 needed",
+   "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "focus-visible"
+   ],
+   "wheres": [
+    "header#main-nav > div.wrap.nav-bar > nav.nav-links > a.nav-link:nth-of-type(3) \"Visit\""
+   ]
+  },
+  {
+   "check": "hero-screen",
+   "where": "section#hero > div.wrap.hero-grid > figure.hero-figure",
+   "msg": "a strip docked in the hero is 200px tall: at most 96px on a desktop (SR-1)",
+   "fix": "keep the hero's content between the nav and 24px above the fold (and the action bar): shorten the picture or the text; a docked strip 96px at most",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "hero-screen"
+   ],
+   "wheres": [
+    "section#hero > div.wrap.hero-grid > figure.hero-figure"
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "footer#footer \"Handcrafted cookies & brownies, baked fr\"",
+   "msg": "the section is 1186px tall (1.3 screens), 286px over one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+   "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "footer#footer \"Handcrafted cookies & brownies, baked fr\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "section#shop \"Our Cookie & Brownie Menu Baked fresh to\"",
+   "msg": "the section is 1907px tall (2.1 screens), 107px over two screens (1800px): every section after the hero is one screen or two, 2px either way (SR-2)",
+   "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height",
+    "screen-height"
+   ],
+   "wheres": [
+    "section#shop \"Our Cookie & Brownie Menu Baked fresh to\"",
+    "#shop section.section.g2 \"Our Cookie & Brownie Menu Baked \""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "section#order \"Order — Pickup or Delivery Choose self-p\"",
+   "msg": "the section starts at 6663px, 363px below the screen grid (7 x 900px): sections start on whole screens (SR-2)",
+   "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "section#order \"Order — Pickup or Delivery Choose self-p\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "section#process \"Our Baking Process From mixing to the ov\"",
+   "msg": "the section starts at 3899px, 299px below the screen grid (4 x 900px): sections start on whole screens (and 2 more like it: \"Our Cookie & Brownie Men\", \"Visit Our Bakery We bake\") (SR-2)",
+   "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "section#process \"Our Baking Process From mixing to the ov\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "main#top",
+   "msg": "the page is 9.8 screens long (8813px on a 900px screen): a place page runs 3 to 6 screens (over 7 FAIL) (SR-2)",
+   "fix": "keep a place page at 3 to 6 screens: merge a short block into the section above, or cut a section",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "main#top"
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "section#order \"Order — Pickup or Delivery Choose self-p\"",
+   "msg": "the screen at scroll 7200px (stride 8) shows 290px of section 5 beside section 6: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+   "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "section#order \"Order — Pickup or Delivery Choose self-p\""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "section#shop \"Our Cookie & Brownie Menu Baked fresh to\"",
+   "msg": "the screen at scroll 3600px (stride 4) shows 162px of section 3 and the content of 2 sections, over 24px each beside section 4: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+   "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "section#shop \"Our Cookie & Brownie Menu Baked fresh to\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "div#mobile-drawer \"× Home Menu Visit Order Order Now Cart: \"",
+   "msg": "a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div#mobile-drawer \"× Home Menu Visit Order Order Now Cart: \""
+   ]
+  },
+  {
+   "check": "off-viewport",
+   "where": "div#mobile-drawer \"× Home Menu Visit Order Order Now Cart: \"",
+   "msg": "at 320px wide it runs 320px past the screen's right edge (cut there: the page clips what runs past it)",
+   "fix": "keep it inside the screen at this width: let it shrink, wrap or stack",
+   "widths": [
+    320
+   ],
+   "from": "consistency",
+   "ids": [
+    "off-viewport"
+   ],
+   "wheres": [
+    "div#mobile-drawer \"× Home Menu Visit Order Order Now Cart: \""
+   ]
+  },
+  {
+   "check": "sparse",
+   "where": "#order section.section.order-section \"Order — Pickup or Delivery Choos\"",
+   "msg": "its content fills 45% of its screen; merge it or give it its visual (0.55 is the aim)",
+   "fix": "fill the section or make it a screen shorter",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "sparse"
+   ],
+   "wheres": [
+    "#order section.section.order-section \"Order — Pickup or Delivery Choos\""
+   ]
+  }
+ ],
+ "waived": [
+  {
+   "check": "phone-number",
+   "where": "section#visit > div.wrap.split-grid > div.split-panel.visit-panel > p:nth-of-type(2) \"918826105137\"",
+   "msg": "a phone number after its label: \"918826105137\"; a visitor can dial it and reach a stranger (and 4 more like it: div.wrap.order-grid > div.order-text > div.order-details > p:nth-of-type(4), div.footer-call > div.footer-contact > ul > li:nth-of-type(2), div.wrap.split-grid > div.split-panel.visit-panel > p:nth-of-type(2) > a, ...)",
+   "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "phone-number"
+   ],
+   "wheres": [
+    "section#visit > div.wrap.split-grid > div.split-panel.visit-panel > p:nth-of-type(2) \"918826105137\""
+   ],
+   "reason": "User requested actual WhatsApp contact number displayed on the place page."
+  }
+ ],
+ "warnCount": 35,
+ "at": "2026-12-08T08:22:43.349Z"
+}

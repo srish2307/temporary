@@ -1,0 +1,6 @@
+[
+  {"check": "phone-number", "target": "section#visit > div.wrap.split-grid > div.split-panel.visit-panel > p:nth-of-type(2)", "reason": "User requested actual WhatsApp contact number displayed on the place page."},
+  {"check": "phone-number", "target": "div.wrap.footer-grid > div.footer-contact > ul > li:nth-of-type(2)", "reason": "User requested actual WhatsApp contact number displayed on the place page."},
+  {"check": "phone-number", "target": "section#visit > div.wrap.split-grid > div.split-panel.visit-panel > p:nth-of-type(3)", "reason": "User requested actual WhatsApp contact number displayed on the place page."},
+  {"check": "phone-number", "target": "div.wrap.footer-grid > div.footer-contact > ul > li:nth-of-type(2) > a", "reason": "User requested actual WhatsApp contact number displayed on the place page."}
+]
