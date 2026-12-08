@@ -1,77 +1,64 @@
-/* ================================================================
-   Bakery Home Page — script.js
-   Cart logic only (home page is static HTML)
-   ================================================================ */
-
+/* Franbella homepage interactions */
 (function () {
   'use strict';
 
-  // ----------------------------------------------------------------
-  // Cart (shared with menu-order page via localStorage)
-  // ----------------------------------------------------------------
-  let cart = JSON.parse(localStorage.getItem('bakery_cart')) || [];
+  const footerYear = document.getElementById('footer-year');
+  if (footerYear) footerYear.textContent = new Date().getFullYear();
 
-  const els = {
-    cartBadge: document.getElementById('cart-badge'),
-    cartTrigger: document.querySelector('.cart-trigger'),
-    cartDrawer: document.getElementById('cart-drawer'),
-    cartBackdrop: document.querySelector('.drawer-backdrop'),
-    drawerClose: document.querySelector('.drawer-close'),
-    whatsappBtn: document.querySelector('.cart-whatsapp-btn'),
-  };
-
-  function saveCart() {
-    localStorage.setItem('bakery_cart', JSON.stringify(cart));
-    updateBadge();
-  }
-
-  function updateBadge() {
-    const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
-    if (els.cartBadge) els.cartBadge.textContent = totalQty;
-  }
-
-  function toggleCartDrawer(show) {
-    if (!els.cartDrawer) return;
-    const isOpen = els.cartDrawer.classList.contains('open');
-    if (show === undefined) show = !isOpen;
-    if (show) {
-      els.cartDrawer.classList.add('open');
-      els.cartDrawer.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
-    } else {
-      els.cartDrawer.classList.remove('open');
-      els.cartDrawer.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
-    }
-  }
-
-  // Event delegation
-  document.body.addEventListener('click', (e) => {
-    const actionBtn = e.target.closest('[data-action]');
-    if (!actionBtn) return;
-    const action = actionBtn.dataset.action;
-
-    if (action === 'close-cart') {
-      toggleCartDrawer(false);
-    }
-  });
-
-  if (els.cartTrigger) {
-    els.cartTrigger.addEventListener('click', (e) => {
-      e.preventDefault();
-      toggleCartDrawer(true);
+  const menuToggle = document.querySelector('.menu-toggle');
+  const mainNav = document.querySelector('.main-nav');
+  if (menuToggle && mainNav) {
+    menuToggle.addEventListener('click', () => {
+      const open = menuToggle.getAttribute('aria-expanded') === 'true';
+      menuToggle.setAttribute('aria-expanded', String(!open));
+      mainNav.classList.toggle('open', !open);
+      document.body.classList.toggle('menu-open', !open);
+      const label = menuToggle.querySelector('.sr-only');
+      if (label) label.textContent = open ? 'Open menu' : 'Close menu';
+    });
+    mainNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        menuToggle.setAttribute('aria-expanded', 'false');
+        mainNav.classList.remove('open');
+        document.body.classList.remove('menu-open');
+      });
     });
   }
 
-  if (els.cartBackdrop) {
-    els.cartBackdrop.addEventListener('click', () => toggleCartDrawer(false));
-  }
+  document.querySelectorAll('.category-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      const filter = tab.dataset.filter;
+      document.querySelectorAll('.category-tab').forEach(item => {
+        item.classList.toggle('active', item === tab);
+        item.setAttribute('aria-selected', item === tab ? 'true' : 'false');
+      });
+      document.querySelectorAll('.product-feature').forEach(card => {
+        card.classList.toggle('is-hidden', filter !== 'all' && card.dataset.category !== filter);
+      });
+    });
+  });
 
-  if (els.drawerClose) {
-    els.drawerClose.addEventListener('click', () => toggleCartDrawer(false));
-  }
+  document.querySelectorAll('.faq-list details').forEach(detail => {
+    detail.addEventListener('toggle', () => {
+      if (!detail.open) return;
+      document.querySelectorAll('.faq-list details').forEach(other => {
+        if (other !== detail) other.open = false;
+      });
+    });
+  });
 
-  // Init badge
-  updateBadge();
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const marquee = document.querySelector('.hero-marquee');
+  if (marquee && finePointer.matches && !reduceMotion.matches) {
+    const track = marquee.querySelector('.marquee-track');
+    const setMarqueeSpeed = playbackRate => {
+      const animation = track.getAnimations().find(item => item.animationName === 'marquee');
+      if (animation) animation.updatePlaybackRate(playbackRate);
+    };
+
+    marquee.addEventListener('pointerenter', () => setMarqueeSpeed(0.5));
+    marquee.addEventListener('pointerleave', () => setMarqueeSpeed(1));
+  }
 
 })();
