@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" data-type="place" data-radius="square" data-buttons="solid">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Order cookies & brownies from Franbella Bakehouse — pickup or delivery across Noida & Delhi.">
+  <meta name="page-type" content="place">
+  <meta name="page-kind" content="place">
+  <link rel="icon" type="image/svg+xml" href="assets/logos/Logo 1.svg">
+  <title>Order Online — Franbella Bakehouse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=8">
+</head>
+<body>
+  <header id="main-nav" class="nav">
+    <div class="wrap nav-bar">
+      <a class="skip-link" href="#top">Skip to content</a>
+      <a href="index.html#hero" class="nav-logo" aria-label="Home">
+        <img src="assets/logos/Logo 1.svg" alt="Franbella Bakehouse logo" width="40" height="40">
+        <span class="logotype">Franbella Bakehouse</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a class="nav-link" href="index.html#hero">Home</a>
+        <a class="nav-link" href="index.html#shop">Menu</a>
+        <a class="nav-link" href="index.html#visit">Visit</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="nav-icon cart-trigger" aria-label="Cart" aria-haspopup="dialog">
+          <span class="sr-only">Cart</span>
+          <span class="cart-badge" id="cart-badge">0</span>
+        </button>
+        <button class="mobile-menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section id="order-page" class="section order-page-section" style="--h: 1;" aria-labelledby="order-page-h">
+      <div class="wrap">
+        <div class="order-page-header">
+          <h1 id="order-page-h">Order Online</h1>
+          <p>Choose self-pickup at the bakery or delivery across Noida &amp; Delhi. Delivery charges are extra.</p>
+        </div>
+
+        <div class="order-page-grid">
+          <div class="order-page-left">
+            <div class="order-mode">
+              <h3>How would you like your order?</h3>
+              <div class="mode-buttons">
+                <button class="btn btn-primary mode-btn" id="opt-pickup" data-mode="pickup">Self Pickup</button>
+                <button class="btn btn-primary mode-btn" id="opt-delivery" data-mode="delivery">Delivery (₹50 extra)</button>
+              </div>
+            </div>
+
+            <div class="order-cart">
+              <h3>Your Cart</h3>
+              <div class="cart-items" id="order-cart-items"></div>
+              <div class="order-summary">
+                <div class="summary-line">
+                  <span>Subtotal</span>
+                  <span id="order-subtotal">₹0</span>
+                </div>
+                <div class="summary-line delivery-line" style="display:none;">
+                  <span>Delivery charge</span>
+                  <span id="order-delivery-charge">₹50</span>
+                </div>
+                <div class="summary-line total">
+                  <span>Total</span>
+                  <span id="order-total">₹0</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="order-details-form">
+              <h3>Your Details</h3>
+              <form id="order-details-form">
+                <label>Name</label>
+                <input type="text" id="order-name" placeholder="Your name" required>
+
+                <label>Phone</label>
+                <input type="tel" id="order-phone" placeholder="Your phone number" required>
+
+                <label class="delivery-only" id="order-address-label">Delivery Address</label>
+                <input type="text" id="order-address" placeholder="Your delivery address" class="delivery-only" id="order-address-input" style="display:none;">
+
+                <label>Delivery Date / Time</label>
+                <input type="text" id="order-datetime" placeholder="Preferred date & time" required>
+
+                <label>Any notes</label>
+                <textarea id="order-notes" placeholder="Any special instructions?"></textarea>
+
+                <button type="submit" class="btn btn-primary" id="order-submit-btn">Order on WhatsApp</button>
+              </form>
+              <p class="order-note">Delivery charges are extra. We&rsquo;ll ask for your address and details on WhatsApp.</p>
+            </div>
+          </div>
+
+          <div class="order-page-right">
+            <figure class="order-page-figure">
+              <img src="assets/products/4.jpg" alt="Packed cookie and brownie boxes ready for order" width="500" height="300" loading="lazy">
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Overlays -->
+  <div id="order-confirmation" class="order-confirmation" aria-hidden="true">
+    <div class="confirmation-backdrop" data-action="hide-confirmation"></div>
+    <div class="confirmation-panel">
+      <div class="confirmation-icon">&#10003;</div>
+      <h3>Order Sent</h3>
+      <p>Your order has been sent to WhatsApp. A team member will contact you to confirm address and details.</p>
+      <a href="index.html#shop" class="btn btn-primary">Shop More</a>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js?v=8"></script>
+  <script src="order.js?v=8"></script>
+</body>
+</html>

@@ -98,6 +98,7 @@
 
     const cartKey = product.id + '|' + boxSize;
     const existing = cart.find(i => i.id + '|' + i.boxSize === cartKey);
+    const productImage = product.image || photo || '';
 
     if (existing) {
       existing.qty += qty;
@@ -106,7 +107,7 @@
       cart.push({
         id: product.id, name: product.name, category: product.category,
         price: unitPrice, boxSize, qty,
-        image: product.image || '', lineTotal,
+        image: productImage, lineTotal,
       });
     }
 
@@ -174,7 +175,7 @@
 
     return `
       <article class="product-card" data-product-id="${product.id}">
-        <div class="product-card-image" aria-label="${product.name} photo"></div>
+        <img src="${photo}" alt="${product.name}" class="product-card-image" width="300" height="220" loading="lazy" decoding="async">
         ${bestsellerBadge}
         <div class="product-card-body">
           <div class="product-card-name">${product.name}</div>
@@ -192,7 +193,7 @@
 
   function renderShop() {
     if (!els.shopGrid) return;
-    els.shopGrid.innerHTML = MENU.slice(0, 2).map((p, i) => createProductCard(p, i)).join('');
+    els.shopGrid.innerHTML = MENU.slice(0, 4).map((p, i) => createProductCard(p, i)).join('');
   }
 
   // ----------------------------------------------------------------
@@ -215,7 +216,7 @@
       const cartKey = item.id + '|' + item.boxSize;
       return `
         <div class="cart-item">
-          <div class="cart-item-image" aria-label="${item.name} photo"></div>
+          <img src="${item.image || 'assets/products/hero.jpg'}" alt="${item.name}" class="cart-item-image" width="64" height="64" loading="lazy">
           <div class="cart-item-info">
             <div class="cart-item-name">${item.name}</div>
             <div class="cart-item-variant">Box of ${item.boxSize} &middot; ${formatMoney(item.price)} each</div>
@@ -499,6 +500,11 @@
     initCartDelegation();
     updateActionbarVisibility();
     window.addEventListener('scroll', updateActionbarVisibility);
+
+    // Animate sections on load
+    document.querySelectorAll('section').forEach((section, i) => {
+      section.classList.add('section-entering');
+    });
 
     const yearEl = document.getElementById('footer-year');
     if (yearEl) yearEl.textContent = new Date().getFullYear();

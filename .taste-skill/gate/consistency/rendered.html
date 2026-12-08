@@ -46,7 +46,7 @@
 
   <main id="top">
     <!-- Hero — screen 1 -->
-    <section id="hero" class="section hero-section" style="--h: 1;" aria-labelledby="hero-h">
+    <section id="hero" class="section hero-section section-entering" style="--h: 1;" aria-labelledby="hero-h">
       <div class="wrap hero-grid">
         <div class="hero-text">
           <span class="hero-kicker">Handcrafted with Love</span>
@@ -62,7 +62,7 @@
     </section>
 
     <!-- Moment — screen 2 -->
-    <section id="moment" class="section moment-section" style="--h: 1;" data-moment="photo-chapters" aria-labelledby="moment-h" data-moment-mounted="1">
+    <section id="moment" class="section moment-section section-entering" style="--h: 1;" data-moment="photo-chapters" aria-labelledby="moment-h" data-moment-mounted="1">
       <div class="wrap mo-ph">
         <div class="mo-ph__head">
           <h2 id="moment-h">Franbella Baking Process</h2>
@@ -91,7 +91,7 @@
     </section>
 
     <!-- Visit — screen 3 -->
-    <section id="visit" class="section split-section" style="--h: 1;" aria-labelledby="visit-h">
+    <section id="visit" class="section split-section section-entering" style="--h: 1;" aria-labelledby="visit-h">
       <div class="wrap split-grid">
         <div class="split-panel visit-panel">
           <h2 id="visit-h">Visit Our Bakery</h2>
@@ -109,7 +109,7 @@
     </section>
 
     <!-- Menu — screen 4 -->
-    <section id="shop" class="section" style="--h: 1;" aria-labelledby="shop-h">
+    <section id="shop" class="section section-entering" style="--h: 1;" aria-labelledby="shop-h">
       <div class="wrap">
         <div class="section-head">
           <h2 id="shop-h">Cookie &amp; Brownie Menu</h2>
@@ -117,7 +117,7 @@
         </div>
         <div class="product-grid" id="shop-grid">
       <article class="product-card" data-product-id="cookie-classic-choc-chip">
-        <div class="product-card-image" aria-label="Classic Chocolate Chip photo"></div>
+        <img src="assets/products/1.jpg" alt="Classic Chocolate Chip" class="product-card-image" width="300" height="220" loading="lazy" decoding="async">
         
         <div class="product-card-body">
           <div class="product-card-name">Classic Chocolate Chip</div>
@@ -132,7 +132,7 @@
       </article>
     
       <article class="product-card" data-product-id="cookie-golden-walnut">
-        <div class="product-card-image" aria-label="Golden Walnut photo"></div>
+        <img src="assets/products/2.jpg" alt="Golden Walnut" class="product-card-image" width="300" height="220" loading="lazy" decoding="async">
         
         <div class="product-card-body">
           <div class="product-card-name">Golden Walnut</div>
@@ -145,30 +145,115 @@
           </div>
         </div>
       </article>
-    </div>
-      </div>
-    </section>
-
-    <!-- Orders — screen 5 -->
-    <section id="order" class="section order-section" style="--h: 1;" aria-labelledby="order-h">
-      <div class="wrap order-grid">
-        <div class="order-text">
-          <h2 id="order-h">Order — Pickup or Delivery</h2>
-          <p>Choose self-pickup at the bakery or delivery across Noida &amp; Delhi. Delivery charges are extra.</p>
-          <div class="order-options">
-            <button class="btn btn-primary btn-active" id="opt-pickup" data-mode="pickup">Self Pickup</button>
-            <button class="btn btn-primary" id="opt-delivery" data-mode="delivery">Delivery (₹50 extra)</button>
-          </div>
-          <p class="order-note">Pre-order 24 hours in advance.</p>
-          <div class="order-details">
-            <p><strong>Pickup:</strong> Franbella Bakehouse, Noida &amp; Delhi</p>
-            <p><strong>Delivery:</strong> Across Noida &amp; Delhi — ₹50 extra</p>
-            <p><strong>Hours:</strong> Tuesday — Sunday, 8:00 to 18:00</p>
+    
+      <article class="product-card" data-product-id="cookie-double-choc-chip">
+        <img src="assets/products/3.jpg" alt="Double Chocolate Chip" class="product-card-image" width="300" height="220" loading="lazy" decoding="async">
+        <span class="product-card-badge">Bestseller</span>
+        <div class="product-card-body">
+          <div class="product-card-name">Double Chocolate Chip</div>
+          <div class="product-card-price">₹519 (box)</div>
+          <div class="product-card-actions">
+            <label class="box-label" for="box-cookie-double-choc-chip">Box size</label><select class="box-select" id="box-cookie-double-choc-chip"><option value="4" selected="">Box of 4</option><option value="6">Box of 6</option></select>
+            <label class="qty-label" for="qty-cookie-double-choc-chip">Quantity</label>
+            <input type="number" class="qty-input" id="qty-cookie-double-choc-chip" value="1" min="1" aria-label="Quantity for Double Chocolate Chip">
+            <button class="btn-add" data-product-id="cookie-double-choc-chip">Add</button>
           </div>
         </div>
-        <figure class="order-figure">
-          <img src="assets/products/4.jpg" alt="Packed cookie and brownie boxes ready for order" width="500" height="300" loading="lazy">
-        </figure>
+      </article>
+    
+      <article class="product-card" data-product-id="cookie-molten-nutella-lava">
+        <img src="assets/products/4.jpg" alt="Molten Nutella Lava" class="product-card-image" width="300" height="220" loading="lazy" decoding="async">
+        <span class="product-card-badge">Bestseller</span>
+        <div class="product-card-body">
+          <div class="product-card-name">Molten Nutella Lava</div>
+          <div class="product-card-price">₹539 (box)</div>
+          <div class="product-card-actions">
+            <label class="box-label" for="box-cookie-molten-nutella-lava">Box size</label><select class="box-select" id="box-cookie-molten-nutella-lava"><option value="4" selected="">Box of 4</option><option value="6">Box of 6</option></select>
+            <label class="qty-label" for="qty-cookie-molten-nutella-lava">Quantity</label>
+            <input type="number" class="qty-input" id="qty-cookie-molten-nutella-lava" value="1" min="1" aria-label="Quantity for Molten Nutella Lava">
+            <button class="btn-add" data-product-id="cookie-molten-nutella-lava">Add</button>
+          </div>
+        </div>
+      </article>
+    
+      <article class="product-card" data-product-id="brownie-classic">
+        <img src="assets/products/5.jpg" alt="Classic Brownie" class="product-card-image" width="300" height="220" loading="lazy" decoding="async">
+        
+        <div class="product-card-body">
+          <div class="product-card-name">Classic Brownie</div>
+          <div class="product-card-price">₹459 (box)</div>
+          <div class="product-card-actions">
+            <label class="box-label" for="box-brownie-classic">Box size</label><select class="box-select" id="box-brownie-classic"><option value="4" selected="">Box of 4</option><option value="6">Box of 6</option><option value="9">Box of 9</option></select>
+            <label class="qty-label" for="qty-brownie-classic">Quantity</label>
+            <input type="number" class="qty-input" id="qty-brownie-classic" value="1" min="1" aria-label="Quantity for Classic Brownie">
+            <button class="btn-add" data-product-id="brownie-classic">Add</button>
+          </div>
+        </div>
+      </article>
+    
+      <article class="product-card" data-product-id="brownie-walnut">
+        <img src="assets/products/6.jpg" alt="Walnut Brownie" class="product-card-image" width="300" height="220" loading="lazy" decoding="async">
+        
+        <div class="product-card-body">
+          <div class="product-card-name">Walnut Brownie</div>
+          <div class="product-card-price">₹539 (box)</div>
+          <div class="product-card-actions">
+            <label class="box-label" for="box-brownie-walnut">Box size</label><select class="box-select" id="box-brownie-walnut"><option value="4" selected="">Box of 4</option><option value="6">Box of 6</option><option value="9">Box of 9</option></select>
+            <label class="qty-label" for="qty-brownie-walnut">Quantity</label>
+            <input type="number" class="qty-input" id="qty-brownie-walnut" value="1" min="1" aria-label="Quantity for Walnut Brownie">
+            <button class="btn-add" data-product-id="brownie-walnut">Add</button>
+          </div>
+        </div>
+      </article>
+    
+      <article class="product-card" data-product-id="brownie-nutella">
+        <img src="assets/products/7.jpg" alt="Nutella Brownie" class="product-card-image" width="300" height="220" loading="lazy" decoding="async">
+        
+        <div class="product-card-body">
+          <div class="product-card-name">Nutella Brownie</div>
+          <div class="product-card-price">₹519 (box)</div>
+          <div class="product-card-actions">
+            <label class="box-label" for="box-brownie-nutella">Box size</label><select class="box-select" id="box-brownie-nutella"><option value="4" selected="">Box of 4</option><option value="6">Box of 6</option><option value="9">Box of 9</option></select>
+            <label class="qty-label" for="qty-brownie-nutella">Quantity</label>
+            <input type="number" class="qty-input" id="qty-brownie-nutella" value="1" min="1" aria-label="Quantity for Nutella Brownie">
+            <button class="btn-add" data-product-id="brownie-nutella">Add</button>
+          </div>
+        </div>
+      </article>
+    
+      <article class="product-card" data-product-id="brownie-biscoff">
+        <img src="assets/products/8.jpg" alt="Biscoff Brownie" class="product-card-image" width="300" height="220" loading="lazy" decoding="async">
+        <span class="product-card-badge">Bestseller</span>
+        <div class="product-card-body">
+          <div class="product-card-name">Biscoff Brownie</div>
+          <div class="product-card-price">₹519 (box)</div>
+          <div class="product-card-actions">
+            <label class="box-label" for="box-brownie-biscoff">Box size</label><select class="box-select" id="box-brownie-biscoff"><option value="4" selected="">Box of 4</option><option value="6">Box of 6</option><option value="9">Box of 9</option></select>
+            <label class="qty-label" for="qty-brownie-biscoff">Quantity</label>
+            <input type="number" class="qty-input" id="qty-brownie-biscoff" value="1" min="1" aria-label="Quantity for Biscoff Brownie">
+            <button class="btn-add" data-product-id="brownie-biscoff">Add</button>
+          </div>
+        </div>
+      </article>
+    
+      <article class="product-card" data-product-id="brownie-pistachio-kunafa">
+        <img src="assets/products/9.jpg" alt="Pistachio Kunafa Brownie" class="product-card-image" width="300" height="220" loading="lazy" decoding="async">
+        <span class="product-card-badge">Bestseller</span>
+        <div class="product-card-body">
+          <div class="product-card-name">Pistachio Kunafa Brownie</div>
+          <div class="product-card-price">₹539 (box)</div>
+          <div class="product-card-actions">
+            <label class="box-label" for="box-brownie-pistachio-kunafa">Box size</label><select class="box-select" id="box-brownie-pistachio-kunafa"><option value="4" selected="">Box of 4</option><option value="6">Box of 6</option><option value="9">Box of 9</option></select>
+            <label class="qty-label" for="qty-brownie-pistachio-kunafa">Quantity</label>
+            <input type="number" class="qty-input" id="qty-brownie-pistachio-kunafa" value="1" min="1" aria-label="Quantity for Pistachio Kunafa Brownie">
+            <button class="btn-add" data-product-id="brownie-pistachio-kunafa">Add</button>
+          </div>
+        </div>
+      </article>
+    </div>
+      </div>
+      <div style="text-align:center; margin-top:32px;">
+        <a href="order.html" class="btn btn-primary">Order Online</a>
       </div>
     </section>
   </main>

@@ -1,16 +1,75 @@
 {
  "page": "C:\\Users\\alpha\\website\\index.html",
  "url": "http://127.0.0.1:5200/index.html",
- "at": "2026-12-08T11:50:05.047Z",
+ "at": "2026-12-08T12:28:40.682Z",
  "out": "C:\\Users\\alpha\\website\\.taste-skill\\gate\\consistency",
  "widths": [
   {
    "width": 1440,
    "height": 900,
-   "screens": 7,
+   "screens": 6,
    "held": 0,
    "errors": [],
    "findings": [
+    {
+     "check": "empty-visual",
+     "sev": "FAIL",
+     "sel": "div#shop-grid > article.product-card:nth-of-type(5) > img.product-card-image",
+     "text": "5.jpg",
+     "stop": 4,
+     "msg": "the picture shows nothing here: with it hidden the screen looks the same (the picture is there but invisible: faded out, clipped or covered), so the visitor sees only the ground behind it",
+     "crop": "1440-16-empty-visual.jpg",
+     "fix": "make the visual draw at every width: a picture that loads, an effect that renders, or its still fallback; never an empty frame"
+    },
+    {
+     "check": "empty-visual",
+     "sev": "FAIL",
+     "sel": "div#shop-grid > article.product-card:nth-of-type(6) > img.product-card-image",
+     "text": "6.jpg",
+     "stop": 4,
+     "msg": "the picture shows nothing here: 100% of it is one colour (#fef7e7) (and 2 more like it: \"7.jpg\", \"8.jpg\")",
+     "crop": "1440-17-empty-visual.jpg",
+     "fix": "make the visual draw at every width: a picture that loads, an effect that renders, or its still fallback; never an empty frame"
+    },
+    {
+     "check": "overlap-text",
+     "sev": "FAIL",
+     "sel": "footer#footer",
+     "text": "Handcrafted cookies & brownies, baked fresh to o",
+     "msg": "lies over the text \"Quantity\" (div.product-card-actions > label.qty-label)",
+     "stop": 4,
+     "crop": "1440-18-overlap-text.jpg",
+     "fix": "move the box off the text (or the text off the box)"
+    },
+    {
+     "check": "overlap-text",
+     "sev": "FAIL",
+     "sel": "div.wrap.footer-grid > div.footer-call > div.footer-contact > h3",
+     "text": "Contact",
+     "msg": "lies over the text \"Classic Brownie\" (div.product-card-body > div.product-card-name)",
+     "stop": 4,
+     "crop": "1440-19-overlap-text.jpg",
+     "fix": "move the box off the text (or the text off the box)"
+    },
+    {
+     "check": "row-gap",
+     "sev": "FAIL",
+     "sel": "div#shop-grid > article.product-card:nth-of-type(9)",
+     "text": "Bestseller Pistachio Kunafa Brownie ₹539 (box) B",
+     "msg": "fills 49% of its grid row and leaves 51% of it empty on the right",
+     "stop": 4,
+     "fix": "fill the row at this width: span the columns, or stack the split"
+    },
+    {
+     "check": "cut-text",
+     "sev": "FAIL",
+     "sel": "article.product-card:nth-of-type(3) > div.product-card-body > div.product-card-actions > label.qty-label",
+     "text": "Quantity",
+     "msg": "cut 8px at the bottom by the overflow of section#shop (and 1 more like it: \"Quantity\")",
+     "stop": 4,
+     "crop": "1440-21-cut-text.jpg",
+     "fix": "give the text room: no overflow clipping a line, no line past its box"
+    },
     {
      "check": "no-visual",
      "sev": "FAIL",
@@ -20,6 +79,55 @@
      "stop": 0,
      "crop": "1440-01-no-visual.jpg",
      "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits"
+    },
+    {
+     "check": "card-layout",
+     "sev": "FAIL",
+     "sel": "div#shop-grid",
+     "text": "Classic Chocolate Chip ₹469 (box) Box size Box o",
+     "msg": "9 of 9 cards drawn one way (one panel, ground, placement and fragment): copies of one card",
+     "stop": 4,
+     "crop": "1440-22-card-layout.jpg",
+     "fix": "a card layout at most twice on a page: build the other sections another way"
+    },
+    {
+     "check": "section-gaps",
+     "sev": "FAIL",
+     "sel": "section#shop / footer#footer",
+     "text": "",
+     "stop": 4,
+     "msg": "97px between these sections, -77% against the median 419px",
+     "crop": "1440-23-section-gaps.jpg",
+     "fix": "use one gap between sections (all within 25% of each other)"
+    },
+    {
+     "check": "links",
+     "sev": "FAIL",
+     "sel": "header#main-nav > div.wrap.nav-bar > nav.nav-links > a.nav-link:nth-of-type(4)",
+     "text": "Order",
+     "msg": "\"Order\" goes to #order, which is not on this page",
+     "stop": 0,
+     "crop": "1440-02-links.jpg",
+     "fix": "point every link at a real section, page or file"
+    },
+    {
+     "check": "links",
+     "sev": "FAIL",
+     "sel": "section#hero > div.wrap.hero-grid > div.hero-text > a.btn.btn-primary",
+     "text": "Order Now",
+     "msg": "\"Order Now\" goes to #order, which is not on this page",
+     "stop": 0,
+     "crop": "1440-03-links.jpg",
+     "fix": "point every link at a real section, page or file"
+    },
+    {
+     "check": "links",
+     "sev": "FAIL",
+     "sel": "nav.actionbar > a.btn.btn-primary:nth-of-type(2)",
+     "text": "Order Now",
+     "msg": "\"Order Now\" goes to #order, which is not on this page",
+     "stop": null,
+     "fix": "point every link at a real section, page or file"
     },
     {
      "check": "phone-number",
@@ -38,17 +146,7 @@
      "text": "Cookies & Brownies in Noida & Delhi",
      "msg": "56% of the section is empty: 256px above its first content, 256px under its last (a.btn.btn-primary), in its 900px of rows (WARN over 35%, FAIL over 50%)",
      "stop": 0,
-     "crop": "1440-02-empty-area.jpg",
-     "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)"
-    },
-    {
-     "check": "empty-area",
-     "sev": "FAIL",
-     "sel": "section#order",
-     "text": "Order — Pickup or Delivery",
-     "msg": "53% of the section is empty: 64px above its first content, 416px under its last (div.order-details), in its 900px of rows (WARN over 35%, FAIL over 50%)",
-     "stop": 5,
-     "crop": "1440-20-empty-area.jpg",
+     "crop": "1440-04-empty-area.jpg",
      "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)"
     },
     {
@@ -57,8 +155,8 @@
      "sel": "footer#footer",
      "text": "Contact",
      "msg": "78% of the section is empty: 64px above its first content, 112px of empty rows between its content, 224px under its last (div.footer-legal), 35% beside content that covers under half the container, in its 900px of rows (WARN over 35%, FAIL over 50%)",
-     "stop": 6,
-     "crop": "1440-22-empty-area.jpg",
+     "stop": 5,
+     "crop": "1440-26-empty-area.jpg",
      "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)"
     },
     {
@@ -66,7 +164,7 @@
      "sev": "FAIL",
      "sel": "div.wrap.split-grid > div.split-panel.visit-panel > address.visit-address > a",
      "text": "See on map",
-     "stop": 9,
+     "stop": 10,
      "msg": "Tab stop 9, a \"See on map\": the focus lands on something you cannot see",
      "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus"
     },
@@ -75,7 +173,7 @@
      "sev": "FAIL",
      "sel": "div.wrap.split-grid > div.split-panel.visit-panel > p:nth-of-type(2) > a",
      "text": "918826105137",
-     "stop": 10,
+     "stop": 11,
      "msg": "Tab stop 10, a \"918826105137\": the focus lands on something you cannot see",
      "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus"
     },
@@ -87,17 +185,7 @@
      "stop": 0,
      "msg": "the nav is lopsided: its last item ends 12px inside the content's edge (1320px), while its first starts on the other edge",
      "fix": "start the nav's first item and end its last on the content's two edges",
-     "crop": "1440-03-nav.jpg"
-    },
-    {
-     "check": "no-visual",
-     "sev": "WARN",
-     "sel": "section#shop",
-     "text": "Cookie & Brownie Menu",
-     "msg": "pictures, effects and mocks cover 18% of this section; a feature section needs a visual (about 25% or more)",
-     "stop": 3,
-     "crop": "1440-13-no-visual.jpg",
-     "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits"
+     "crop": "1440-05-nav.jpg"
     },
     {
      "check": "copy-headings",
@@ -110,16 +198,6 @@
      "fix": "name the thing in every heading: the product, a part, the place or a section noun"
     },
     {
-     "check": "copy-buttons",
-     "sev": "WARN",
-     "sel": "button#opt-pickup",
-     "text": "Self Pickup",
-     "msg": "\"Self Pickup\" does not start with a verb (book, buy, try, start, get, see...) (and 1 more like it: \"Delivery (₹50 extra)\")",
-     "stop": 4,
-     "crop": "1440-17-copy-buttons.jpg",
-     "fix": "label buttons with a verb and what the visitor gets (\"Book a room\", \"Start free trial\")"
-    },
-    {
      "check": "copy-actions",
      "sev": "WARN",
      "sel": "(the page)",
@@ -129,53 +207,14 @@
      "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close"
     },
     {
-     "check": "section-gaps",
+     "check": "proximity",
      "sev": "WARN",
-     "sel": "section#shop / section#order",
-     "text": "",
+     "sel": "div#shop-grid > article.product-card:nth-of-type(3) > span.product-card-badge",
+     "text": "Bestseller",
+     "msg": "touches the picture or panel above it (1px) (and 3 more like it: \"Bestseller\", \"Bestseller\", \"Bestseller\")",
      "stop": 4,
-     "msg": "uneven space at the edge of a band: 310px outside its edge, 96px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
-     "crop": "1440-18-section-gaps.jpg",
-     "fix": "use one gap between sections (all within 25% of each other)"
-    },
-    {
-     "check": "section-gaps",
-     "sev": "WARN",
-     "sel": "section#order / footer#footer",
-     "text": "",
-     "stop": 5,
-     "msg": "uneven space at the edge of a band: 97px outside its edge, 433px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
-     "crop": "1440-21-section-gaps.jpg",
-     "fix": "use one gap between sections (all within 25% of each other)"
-    },
-    {
-     "check": "links",
-     "sev": "WARN",
-     "sel": "header#main-nav > div.wrap.nav-bar > nav.nav-links > a.nav-link:nth-of-type(4)",
-     "text": "Order",
-     "msg": "\"Order\" only scrolls to #order, where nothing completes it",
-     "stop": 0,
-     "crop": "1440-04-links.jpg",
-     "fix": "point every link at a real section, page or file"
-    },
-    {
-     "check": "links",
-     "sev": "WARN",
-     "sel": "section#hero > div.wrap.hero-grid > div.hero-text > a.btn.btn-primary",
-     "text": "Order Now",
-     "msg": "\"Order Now\" only scrolls to #order, where nothing completes it",
-     "stop": 0,
-     "crop": "1440-05-links.jpg",
-     "fix": "point every link at a real section, page or file"
-    },
-    {
-     "check": "links",
-     "sev": "WARN",
-     "sel": "nav.actionbar > a.btn.btn-primary:nth-of-type(2)",
-     "text": "Order Now",
-     "msg": "\"Order Now\" only scrolls to #order, where nothing completes it",
-     "stop": null,
-     "fix": "point every link at a real section, page or file"
+     "crop": "1440-24-proximity.jpg",
+     "fix": "leave 8px or more between a picture and its caption, and more between rows than inside a row"
     },
     {
      "check": "photo-set",
@@ -183,7 +222,7 @@
      "sel": "section#moment > div.wrap.mo-ph > figure.mo-ph__strip > img:nth-of-type(3)",
      "text": "8.jpg",
      "stop": 1,
-     "msg": "5 photographs in more than one look: saturation from 0.29 to 0.65; the odd one out is 8.jpg",
+     "msg": "8 photographs in more than one look: lightness from 0.38 to 0.73; saturation from 0.21 to 0.65; the odd one out is 8.jpg",
      "crop": "1440-10-photo-set.jpg",
      "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out"
     },
@@ -224,7 +263,7 @@
      "text": "Quantity",
      "stop": 3,
      "msg": "a line of div.product-card-actions fades out under its edge (\"Quantity\"): drawn at a fraction of #393939 on #ffffff, half-erased",
-     "crop": "1440-14-fade-cut.jpg",
+     "crop": "1440-13-fade-cut.jpg",
      "fix": "fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased"
     },
     {
@@ -234,7 +273,7 @@
      "text": "Quantity",
      "stop": 3,
      "msg": "a line of div.product-card-actions fades out under its edge (\"Quantity\"): drawn at a fraction of #393939 on #ffffff, half-erased",
-     "crop": "1440-15-fade-cut.jpg",
+     "crop": "1440-14-fade-cut.jpg",
      "fix": "fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased"
     },
     {
@@ -248,23 +287,43 @@
      "fix": "mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls"
     },
     {
+     "check": "photo-repeat",
+     "sev": "WARN",
+     "sel": "div#shop-grid > article.product-card:nth-of-type(6) > img.product-card-image",
+     "text": "6.jpg",
+     "msg": "the photograph 6.jpg is shown 2 times on the page: a picture the visitor has already seen",
+     "fix": "show each photograph once: a different picture of what this section names, or none",
+     "stop": 4,
+     "crop": "1440-25-photo-repeat.jpg"
+    },
+    {
+     "check": "photo-repeat",
+     "sev": "WARN",
+     "sel": "div#shop-grid > article.product-card:nth-of-type(7) > img.product-card-image",
+     "text": "7.jpg",
+     "msg": "the photograph 7.jpg is shown 2 times on the page: a picture the visitor has already seen",
+     "fix": "show each photograph once: a different picture of what this section names, or none",
+     "stop": 5,
+     "crop": "1440-27-photo-repeat.jpg"
+    },
+    {
+     "check": "photo-repeat",
+     "sev": "WARN",
+     "sel": "div#shop-grid > article.product-card:nth-of-type(8) > img.product-card-image",
+     "text": "8.jpg",
+     "msg": "the photograph 8.jpg is shown 2 times on the page: a picture the visitor has already seen",
+     "fix": "show each photograph once: a different picture of what this section names, or none",
+     "stop": 5,
+     "crop": "1440-28-photo-repeat.jpg"
+    },
+    {
      "check": "empty-area",
      "sev": "WARN",
      "sel": "section#visit",
      "text": "Visit Our Bakery",
      "msg": "49% of the section is empty: 64px above its first content, 384px under its last (img), in its 900px of rows (WARN over 35%, FAIL over 50%)",
      "stop": 3,
-     "crop": "1440-16-empty-area.jpg",
-     "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)"
-    },
-    {
-     "check": "empty-area",
-     "sev": "WARN",
-     "sel": "section#shop",
-     "text": "Cookie & Brownie Menu",
-     "msg": "40% of the section is empty: 80px above its first content, 288px under its last (article.product-card:nth-of-type(1)), in its 900px of rows (WARN over 35%, FAIL over 50%)",
-     "stop": 4,
-     "crop": "1440-19-empty-area.jpg",
+     "crop": "1440-15-empty-area.jpg",
      "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)"
     },
     {
@@ -277,6 +336,16 @@
      "fix": "copy the head block of starter.html: og tags, twitter:card, the icon and theme-color (references/system.md, Head)"
     },
     {
+     "check": "section-height",
+     "sev": "FAIL",
+     "sel": "section#shop",
+     "text": "Cookie & Brownie Menu Baked fresh to ord",
+     "msg": "the section's content does not fit it: its content is 1550px taller than the section (scrollHeight 2450, clientHeight 900); its lowest content ends 900px below its top, past 828px (the section less 72px of bottom padding) (SR-2)",
+     "fix": "fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups",
+     "rule": "SR-2 T-fit",
+     "crop": "1440-rhythm-01-section-height.jpg"
+    },
+    {
      "check": "section-air",
      "sev": "WARN",
      "sel": "section#visit / section#shop",
@@ -284,16 +353,7 @@
      "msg": "507px of air between the content of these two sections: 128-480px (64-600px WARN) (SR-3)",
      "fix": "keep 128-480px of air between the content of neighbouring sections (112-420px on a phone): the sections' padding (--padt, --padb)",
      "rule": "SR-3 T-gap",
-     "crop": "1440-rhythm-02-section-air.jpg"
-    },
-    {
-     "check": "section-air",
-     "sev": "WARN",
-     "sel": "section#order",
-     "text": "Order — Pickup or Delivery Choose self-p",
-     "msg": "the content fills 41.2% of the section's height (371 of 900px): 55% or more (40% WARN) (SR-3)",
-     "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
-     "rule": "SR-3 T-fill"
+     "crop": "1440-rhythm-05-section-air.jpg"
     },
     {
      "check": "section-air",
@@ -305,13 +365,42 @@
      "rule": "SR-3 T-fill"
     },
     {
-     "check": "section-air",
-     "sev": "WARN",
+     "check": "container-edges",
+     "sev": "FAIL",
      "sel": "section#shop",
      "text": "Cookie & Brownie Menu Baked fresh to ord",
-     "msg": "the content fills 54% of the section's height (487 of 900px): 55% or more (40% WARN) (SR-3)",
-     "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
-     "rule": "SR-3 T-fill"
+     "msg": "the section needs exactly one in-flow child .wrap (it has 2 in-flow children, 1 .wrap) (SR-6)",
+     "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+     "rule": "SR-6 T1-structure",
+     "crop": "1440-rhythm-02-container-edges.jpg"
+    },
+    {
+     "check": "container-edges",
+     "sev": "FAIL",
+     "sel": "section#shop > div.wrap",
+     "text": "Cookie & Brownie Menu Baked fresh to ord",
+     "msg": "the .wrap has z-index auto beside a layer: 1 or more (SR-6)",
+     "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+     "rule": "SR-6 T1-structure"
+    },
+    {
+     "check": "row-lines",
+     "sev": "FAIL",
+     "sel": "div#shop-grid > article.product-card:nth-of-type(3)",
+     "text": "Bestseller Double Chocolate Chip ₹519 (b",
+     "msg": "a row item is cut by a frame round it: 588 x 286px of its 588 x 403px shows (SR-7)",
+     "fix": "show the row item whole: no frame cutting it",
+     "rule": "SR-7 T-clipped-cards",
+     "crop": "1440-rhythm-03-row-lines.jpg"
+    },
+    {
+     "check": "row-lines",
+     "sev": "FAIL",
+     "sel": "div#shop-grid > article.product-card:nth-of-type(4)",
+     "text": "Bestseller Molten Nutella Lava ₹539 (box",
+     "msg": "a row item is cut by a frame round it: 588 x 286px of its 588 x 403px shows (SR-7)",
+     "fix": "show the row item whole: no frame cutting it",
+     "rule": "SR-7 T-clipped-cards"
     },
     {
      "check": "split-pair",
@@ -321,7 +410,7 @@
      "msg": "the two columns of the split start 119px apart at the top (centred on each other): a split's columns are top-aligned, 8px either way (SR-8)",
      "fix": "top-align both columns of the split (align-items: start)",
      "rule": "SR-8 T-mode",
-     "crop": "1440-rhythm-01-split-pair.jpg"
+     "crop": "1440-rhythm-04-split-pair.jpg"
     }
    ],
    "glAsked": 0
@@ -329,18 +418,38 @@
   {
    "width": 390,
    "height": 844,
-   "screens": 7,
+   "screens": 6,
    "held": 0,
    "errors": [],
    "findings": [
     {
+     "check": "empty-visual",
+     "sev": "FAIL",
+     "sel": "div#shop-grid > article.product-card:nth-of-type(3) > img.product-card-image",
+     "text": "3.jpg",
+     "stop": 4,
+     "msg": "the picture shows nothing here: with it hidden the screen looks the same (the picture is there but invisible: faded out, clipped or covered), so the visitor sees only the ground behind it (and 1 more like it: \"4.jpg\")",
+     "crop": "390-07-empty-visual.jpg",
+     "fix": "make the visual draw at every width: a picture that loads, an effect that renders, or its still fallback; never an empty frame"
+    },
+    {
      "check": "overlap-text",
      "sev": "FAIL",
-     "sel": "section#order",
-     "text": "Order — Pickup or Delivery Choose self-pickup at",
+     "sel": "footer#footer",
+     "text": "Handcrafted cookies & brownies, baked fresh to o",
      "msg": "lies over the text \"Quantity\" (div.product-card-actions > label.qty-label)",
      "stop": 4,
      "crop": "390-08-overlap-text.jpg",
+     "fix": "move the box off the text (or the text off the box)"
+    },
+    {
+     "check": "overlap-text",
+     "sev": "FAIL",
+     "sel": "div.footer-contact > ul > li:nth-of-type(1) > a",
+     "text": "hello@franbella.example",
+     "msg": "lies over the text \"Box size\" (div.product-card-actions > label.box-label)",
+     "stop": 5,
+     "crop": "390-15-overlap-text.jpg",
      "fix": "move the box off the text (or the text off the box)"
     },
     {
@@ -356,12 +465,39 @@
     {
      "check": "section-gaps",
      "sev": "FAIL",
-     "sel": "section#shop / section#order",
+     "sel": "section#moment / section#visit",
      "text": "",
-     "stop": 4,
-     "msg": "58px between these sections, -77% against the median 249px of gaps at a change of ground",
-     "crop": "390-09-section-gaps.jpg",
+     "stop": 6,
+     "msg": "364px between these sections, +86% against the median 196px of gaps at a change of ground",
+     "crop": "390-16-section-gaps.jpg",
      "fix": "use one gap between sections (all within 25% of each other)"
+    },
+    {
+     "check": "visual-empty",
+     "sev": "FAIL",
+     "sel": "div#shop-grid > article.product-card:nth-of-type(7) > img.product-card-image",
+     "text": "7.jpg",
+     "msg": "the picture 7.jpg has still not loaded after the page was walked: its frame shows empty",
+     "stop": null,
+     "fix": "make the visual draw at this width: a picture that loads, an effect that renders, or its still fallback; never an empty ground or frame"
+    },
+    {
+     "check": "visual-empty",
+     "sev": "FAIL",
+     "sel": "div#shop-grid > article.product-card:nth-of-type(8) > img.product-card-image",
+     "text": "8.jpg",
+     "msg": "the picture 8.jpg has still not loaded after the page was walked: its frame shows empty",
+     "stop": null,
+     "fix": "make the visual draw at this width: a picture that loads, an effect that renders, or its still fallback; never an empty ground or frame"
+    },
+    {
+     "check": "visual-empty",
+     "sev": "FAIL",
+     "sel": "div#shop-grid > article.product-card:nth-of-type(9) > img.product-card-image",
+     "text": "9.jpg",
+     "msg": "the picture 9.jpg has still not loaded after the page was walked: its frame shows empty",
+     "stop": null,
+     "fix": "make the visual draw at this width: a picture that loads, an effect that renders, or its still fallback; never an empty ground or frame"
     },
     {
      "check": "menu-toggle",
@@ -400,7 +536,7 @@
      "text": "Box of 4 Box of 6",
      "msg": "a 364x40px tap target: under the 44px a phone needs",
      "stop": 3,
-     "crop": "390-07-tap-size.jpg",
+     "crop": "390-06-tap-size.jpg",
      "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
     },
     {
@@ -410,7 +546,7 @@
      "text": "",
      "msg": "a 364x40px tap target (and 1 more like it on this screen): under the 44px a phone needs",
      "stop": 4,
-     "crop": "390-10-tap-size.jpg",
+     "crop": "390-09-tap-size.jpg",
      "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
     },
     {
@@ -420,38 +556,66 @@
      "text": "Add",
      "msg": "a 364x40px tap target (and 1 more like it on this screen): under the 44px a phone needs",
      "stop": 4,
-     "crop": "390-11-tap-size.jpg",
+     "crop": "390-10-tap-size.jpg",
      "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+    },
+    {
+     "check": "button-styles",
+     "sev": "WARN",
+     "sel": "section#shop > div:nth-of-type(2) > a.btn.btn-primary",
+     "text": "Order Online",
+     "msg": "on the phone 10 buttons run the full width of their column, but  \"Order Online\" is 142px of 390px: one action in two sizes",
+     "fix": "give every button the same width rule on the phone: all full width, or all at their own width",
+     "stop": null
     },
     {
      "check": "section-gaps",
      "sev": "WARN",
-     "sel": "section#moment / section#visit",
+     "sel": "section#shop / footer#footer",
      "text": "",
-     "stop": 7,
-     "msg": "364px between these sections, +46% against the median 249px of gaps at a change of ground",
-     "crop": "390-13-section-gaps.jpg",
+     "stop": 4,
+     "msg": "102px between these sections, -48% against the median 196px of gaps at a change of ground",
+     "crop": "390-11-section-gaps.jpg",
      "fix": "use one gap between sections (all within 25% of each other)"
     },
     {
      "check": "section-gaps",
      "sev": "WARN",
-     "sel": "section#order / footer#footer",
+     "sel": "section#shop / footer#footer",
      "text": "",
-     "stop": 5,
-     "msg": "uneven space at the edge of a band: 97px outside its edge, 205px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+     "stop": 4,
+     "msg": "uneven space at the edge of a band: 97px outside its edge, 5px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
      "crop": "390-12-section-gaps.jpg",
      "fix": "use one gap between sections (all within 25% of each other)"
     },
     {
+     "check": "proximity",
+     "sev": "WARN",
+     "sel": "div#shop-grid > article.product-card:nth-of-type(3) > span.product-card-badge",
+     "text": "Bestseller",
+     "msg": "touches the picture or panel above it (1px) (and 3 more like it: \"Bestseller\", \"Bestseller\", \"Bestseller\")",
+     "stop": 4,
+     "crop": "390-13-proximity.jpg",
+     "fix": "leave 8px or more between a picture and its caption, and more between rows than inside a row"
+    },
+    {
      "check": "photo-weight",
      "sev": "WARN",
-     "sel": "section#visit > div.wrap.split-grid > figure.split-figure > img",
-     "text": "5.jpg",
-     "msg": "2 photographs are 3x or more wider than drawn on the phone, with no srcset: 5.jpg is 4320px (12178 KB, lazy) for a 300px frame; on a phone it arrives late and its frame shows only its ground until then",
+     "sel": "div#shop-grid > article.product-card:nth-of-type(3) > img.product-card-image",
+     "text": "3.jpg",
+     "msg": "9 photographs are 3x or more wider than drawn on the phone, with no srcset: 3.jpg is 4320px (13637 KB, lazy) for a 388px frame; on a phone it arrives late and its frame shows only its ground until then",
      "fix": "give each photograph srcset and sizes (a 800px and a 1600px file), or a smaller file: the frame never shows empty",
-     "stop": 2,
-     "crop": "390-06-photo-weight.jpg"
+     "stop": 4,
+     "crop": "390-14-photo-weight.jpg"
+    },
+    {
+     "check": "photo-repeat",
+     "sev": "WARN",
+     "sel": "div#shop-grid > article.product-card:nth-of-type(5) > img.product-card-image",
+     "text": "5.jpg",
+     "msg": "the photograph 5.jpg is shown 2 times on the page: a picture the visitor has already seen",
+     "fix": "show each photograph once: a different picture of what this section names, or none",
+     "stop": null
     },
     {
      "check": "empty-area",
@@ -480,7 +644,7 @@
  ],
  "shaders": 0,
  "hidden": {
-  "screens": 12,
+  "screens": 10,
   "quick": true
  },
  "sweep": {
@@ -563,14 +727,14 @@
   ]
  },
  "counts": {
-  "FAIL": 13,
-  "WARN": 38
+  "FAIL": 33,
+  "WARN": 35
  },
  "checks": {
   "assets": "PASS",
   "shader-lint": "PASS",
   "gl-fallback": "PASS",
-  "empty-visual": "PASS",
+  "empty-visual": "FAIL",
   "hero-fill": "PASS",
   "flush": "PASS",
   "placeholder": "PASS",
@@ -586,8 +750,8 @@
   "overlap-text": "FAIL",
   "collide": "FAIL",
   "tap-size": "WARN",
-  "row-gap": "PASS",
-  "cut-text": "PASS",
+  "row-gap": "FAIL",
+  "cut-text": "FAIL",
   "fold-cut": "PASS",
   "marquee": "PASS",
   "scroll-linked": "not checked",
@@ -602,13 +766,13 @@
   "card-visual": "PASS",
   "hidden-visual": "not checked",
   "card-family": "PASS",
-  "card-layout": "PASS",
+  "card-layout": "FAIL",
   "nesting": "PASS",
   "effect-repeat": "PASS",
   "ui-fit": "PASS",
   "ui-centre": "PASS",
   "dark-ground": "PASS",
-  "button-styles": "PASS",
+  "button-styles": "WARN",
   "button-shape": "PASS",
   "same-action": "PASS",
   "button-picture": "PASS",
@@ -617,7 +781,7 @@
   "copy-headline": "PASS",
   "copy-fact": "PASS",
   "copy-headings": "WARN",
-  "copy-buttons": "WARN",
+  "copy-buttons": "PASS",
   "copy-actions": "WARN",
   "heading-scale": "PASS",
   "stagger": "PASS",
@@ -632,9 +796,9 @@
   "body-size": "PASS",
   "busy-ground": "PASS",
   "section-gaps": "FAIL",
-  "proximity": "PASS",
+  "proximity": "WARN",
   "hole": "PASS",
-  "links": "WARN",
+  "links": "FAIL",
   "forms": "not checked",
   "photo-upscale": "PASS",
   "photo-set": "WARN",
@@ -655,7 +819,7 @@
   "copy-length": "PASS",
   "nav-current": "WARN",
   "progress-bar": "PASS",
-  "photo-repeat": "PASS",
+  "photo-repeat": "WARN",
   "button-contrast": "PASS",
   "photo-print": "PASS",
   "grounds": "PASS",
@@ -670,7 +834,7 @@
   "same-object": "PASS",
   "font-load": "PASS",
   "visual-caption": "PASS",
-  "visual-empty": "PASS",
+  "visual-empty": "FAIL",
   "effect-kind": "PASS",
   "hero-enter": "PASS",
   "moment-none": "PASS",
@@ -680,12 +844,12 @@
   "company-number": "PASS",
   "phone-number": "FAIL",
   "hero-screen": "PASS",
-  "section-height": "PASS",
+  "section-height": "FAIL",
   "section-air": "WARN",
   "one-section": "PASS",
   "one-heading": "PASS",
-  "container-edges": "PASS",
-  "row-lines": "PASS",
+  "container-edges": "FAIL",
+  "row-lines": "FAIL",
   "split-pair": "FAIL",
   "motion-layer": "PASS",
   "count-text": "PASS",

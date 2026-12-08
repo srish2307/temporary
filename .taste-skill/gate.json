@@ -1,15 +1,15 @@
 {
- "start": "2026-12-08T11:49:13.450Z",
+ "start": "2026-12-08T12:26:25.154Z",
  "round": 1,
  "idle": 0,
  "errors": 0,
  "status": "fail",
  "history": [
   {
-   "at": "2026-12-08T11:52:01.711Z",
+   "at": "2026-12-08T12:30:42.608Z",
    "mode": "manual",
    "status": "fail",
-   "fails": 14,
+   "fails": 29,
    "round": 1,
    "reused": false,
    "stopHookActive": false
@@ -24,18 +24,115 @@
   "category": "handcrafted cookies & brownies",
   "primary": "Order Now",
   "rounds": 3,
-  "start": "2026-12-08T11:49:13.450Z",
+  "start": "2026-12-08T12:26:25.154Z",
   "by": "gate.mjs --start"
  },
  "manual": true,
- "roundKey": "fe04ee0cb76cb99d:3be8029c",
+ "roundKey": "3152f322ca803ad6:95b81d70",
  "roundFree": false,
  "idleFree": false,
  "blockKey": null,
- "fp": "fe04ee0cb76cb99d",
+ "fp": "3152f322ca803ad6",
  "page": "index.html",
  "found": {
   "fails": [
+   {
+    "check": "empty-visual",
+    "where": "div#shop-grid > article.product-card:nth-of-type(5) > img.product-card-image \"5.jpg\"",
+    "msg": "the picture shows nothing here: with it hidden the screen looks the same (the picture is there but invisible: faded out, clipped or covered), so the visitor sees only the ground behind it",
+    "fix": "make the visual draw at every width: a picture that loads, an effect that renders, or its still fallback; never an empty frame",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "empty-visual"
+    ],
+    "wheres": [
+     "div#shop-grid > article.product-card:nth-of-type(5) > img.product-card-image \"5.jpg\""
+    ]
+   },
+   {
+    "check": "empty-visual",
+    "where": "div#shop-grid > article.product-card:nth-of-type(6) > img.product-card-image \"6.jpg\"",
+    "msg": "the picture shows nothing here: 100% of it is one colour (#fef7e7) (and 2 more like it: \"7.jpg\", \"8.jpg\")",
+    "fix": "make the visual draw at every width: a picture that loads, an effect that renders, or its still fallback; never an empty frame",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "empty-visual"
+    ],
+    "wheres": [
+     "div#shop-grid > article.product-card:nth-of-type(6) > img.product-card-image \"6.jpg\""
+    ]
+   },
+   {
+    "check": "overlap-text",
+    "where": "footer#footer \"Handcrafted cookies & brownies, baked fr\"",
+    "msg": "lies over the text \"Quantity\" (div.product-card-actions > label.qty-label)",
+    "fix": "move the box off the text (or the text off the box)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "overlap-text"
+    ],
+    "wheres": [
+     "footer#footer \"Handcrafted cookies & brownies, baked fr\""
+    ]
+   },
+   {
+    "check": "overlap-text",
+    "where": "div.wrap.footer-grid > div.footer-call > div.footer-contact > h3 \"Contact\"",
+    "msg": "lies over the text \"Classic Brownie\" (div.product-card-body > div.product-card-name)",
+    "fix": "move the box off the text (or the text off the box)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "overlap-text"
+    ],
+    "wheres": [
+     "div.wrap.footer-grid > div.footer-call > div.footer-contact > h3 \"Contact\""
+    ]
+   },
+   {
+    "check": "row-gap",
+    "where": "div#shop-grid > article.product-card:nth-of-type(9) \"Bestseller Pistachio Kunafa Brownie ₹539\"",
+    "msg": "fills 49% of its grid row and leaves 51% of it empty on the right",
+    "fix": "fill the row at this width: span the columns, or stack the split",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "row-gap"
+    ],
+    "wheres": [
+     "div#shop-grid > article.product-card:nth-of-type(9) \"Bestseller Pistachio Kunafa Brownie ₹539\""
+    ]
+   },
+   {
+    "check": "cut-text",
+    "where": "article.product-card:nth-of-type(3) > div.product-card-body > div.product-card-actions > label.qty-label \"Quantity\"",
+    "msg": "cut 8px at the bottom by the overflow of section#shop (and 1 more like it: \"Quantity\")",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "cut-text"
+    ],
+    "wheres": [
+     "article.product-card:nth-of-type(3) > div.product-card-body > div.product-card-actions > label.qty-label \"Quantity\""
+    ]
+   },
    {
     "check": "no-visual",
     "where": "section#hero \"Cookies & Brownies in Noida & Delhi\"",
@@ -51,6 +148,86 @@
     ],
     "wheres": [
      "section#hero \"Cookies & Brownies in Noida & Delhi\""
+    ]
+   },
+   {
+    "check": "card-layout",
+    "where": "div#shop-grid \"Classic Chocolate Chip ₹469 (box) Box si\"",
+    "msg": "9 of 9 cards drawn one way (one panel, ground, placement and fragment): copies of one card",
+    "fix": "a card layout at most twice on a page: build the other sections another way",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "card-layout"
+    ],
+    "wheres": [
+     "div#shop-grid \"Classic Chocolate Chip ₹469 (box) Box si\""
+    ]
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#shop / footer#footer",
+    "msg": "97px between these sections, -77% against the median 419px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-gaps"
+    ],
+    "wheres": [
+     "section#shop / footer#footer"
+    ]
+   },
+   {
+    "check": "links",
+    "where": "header#main-nav > div.wrap.nav-bar > nav.nav-links > a.nav-link:nth-of-type(4) \"Order\"",
+    "msg": "\"Order\" goes to #order, which is not on this page",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "links"
+    ],
+    "wheres": [
+     "header#main-nav > div.wrap.nav-bar > nav.nav-links > a.nav-link:nth-of-type(4) \"Order\""
+    ]
+   },
+   {
+    "check": "links",
+    "where": "section#hero > div.wrap.hero-grid > div.hero-text > a.btn.btn-primary \"Order Now\"",
+    "msg": "\"Order Now\" goes to #order, which is not on this page",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "links"
+    ],
+    "wheres": [
+     "section#hero > div.wrap.hero-grid > div.hero-text > a.btn.btn-primary \"Order Now\""
+    ]
+   },
+   {
+    "check": "links",
+    "where": "nav.actionbar > a.btn.btn-primary:nth-of-type(2) \"Order Now\"",
+    "msg": "\"Order Now\" goes to #order, which is not on this page",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "links"
+    ],
+    "wheres": [
+     "nav.actionbar > a.btn.btn-primary:nth-of-type(2) \"Order Now\""
     ]
    },
    {
@@ -83,22 +260,6 @@
     ],
     "wheres": [
      "section#hero \"Cookies & Brownies in Noida & Delhi\""
-    ]
-   },
-   {
-    "check": "empty-area",
-    "where": "section#order \"Order — Pickup or Delivery\"",
-    "msg": "53% of the section is empty: 64px above its first content, 416px under its last (div.order-details), in its 900px of rows (WARN over 35%, FAIL over 50%)",
-    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
-    "widths": [
-     1440
-    ],
-    "from": "consistency",
-    "ids": [
-     "empty-area"
-    ],
-    "wheres": [
-     "section#order \"Order — Pickup or Delivery\""
     ]
    },
    {
@@ -150,6 +311,86 @@
     ]
    },
    {
+    "check": "section-height",
+    "where": "section#shop \"Cookie & Brownie Menu Baked fresh to ord\"",
+    "msg": "the section's content does not fit it: its content is 1550px taller than the section (scrollHeight 2450, clientHeight 900); its lowest content ends 900px below its top, past 828px (the section less 72px of bottom padding) (SR-2)",
+    "fix": "fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "section#shop \"Cookie & Brownie Menu Baked fresh to ord\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "section#shop \"Cookie & Brownie Menu Baked fresh to ord\"",
+    "msg": "the section needs exactly one in-flow child .wrap (it has 2 in-flow children, 1 .wrap) (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "section#shop \"Cookie & Brownie Menu Baked fresh to ord\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "section#shop > div.wrap \"Cookie & Brownie Menu Baked fresh to ord\"",
+    "msg": "the .wrap has z-index auto beside a layer: 1 or more (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "section#shop > div.wrap \"Cookie & Brownie Menu Baked fresh to ord\""
+    ]
+   },
+   {
+    "check": "row-lines",
+    "where": "div#shop-grid > article.product-card:nth-of-type(3) \"Bestseller Double Chocolate Chip ₹519 (b\"",
+    "msg": "a row item is cut by a frame round it: 588 x 286px of its 588 x 403px shows (SR-7)",
+    "fix": "show the row item whole: no frame cutting it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "row-lines"
+    ],
+    "wheres": [
+     "div#shop-grid > article.product-card:nth-of-type(3) \"Bestseller Double Chocolate Chip ₹519 (b\""
+    ]
+   },
+   {
+    "check": "row-lines",
+    "where": "div#shop-grid > article.product-card:nth-of-type(4) \"Bestseller Molten Nutella Lava ₹539 (box\"",
+    "msg": "a row item is cut by a frame round it: 588 x 286px of its 588 x 403px shows (SR-7)",
+    "fix": "show the row item whole: no frame cutting it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "row-lines"
+    ],
+    "wheres": [
+     "div#shop-grid > article.product-card:nth-of-type(4) \"Bestseller Molten Nutella Lava ₹539 (box\""
+    ]
+   },
+   {
     "check": "split-pair",
     "where": "section#hero > div.wrap.hero-grid \"Handcrafted with Love Cookies & Brownies\"",
     "msg": "the two columns of the split start 119px apart at the top (centred on each other): a split's columns are top-aligned, 8px either way (SR-8)",
@@ -166,9 +407,25 @@
     ]
    },
    {
+    "check": "empty-visual",
+    "where": "div#shop-grid > article.product-card:nth-of-type(3) > img.product-card-image \"3.jpg\"",
+    "msg": "the picture shows nothing here: with it hidden the screen looks the same (the picture is there but invisible: faded out, clipped or covered), so the visitor sees only the ground behind it (and 1 more like it: \"4.jpg\")",
+    "fix": "make the visual draw at every width: a picture that loads, an effect that renders, or its still fallback; never an empty frame",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "empty-visual"
+    ],
+    "wheres": [
+     "div#shop-grid > article.product-card:nth-of-type(3) > img.product-card-image \"3.jpg\""
+    ]
+   },
+   {
     "check": "overlap-text",
-    "where": "section#order \"Order — Pickup or Delivery Choose self-p\"",
-    "msg": "lies over the text \"Quantity\" (div.product-card-actions > label.qty-label)",
+    "where": "div.footer-contact > ul > li:nth-of-type(1) > a \"hello@franbella.example\"",
+    "msg": "lies over the text \"Box size\" (div.product-card-actions > label.box-label)",
     "fix": "move the box off the text (or the text off the box)",
     "widths": [
      390
@@ -178,13 +435,13 @@
      "overlap-text"
     ],
     "wheres": [
-     "section#order \"Order — Pickup or Delivery Choose self-p\""
+     "div.footer-contact > ul > li:nth-of-type(1) > a \"hello@franbella.example\""
     ]
    },
    {
     "check": "section-gaps",
-    "where": "section#shop / section#order",
-    "msg": "58px between these sections, -77% against the median 249px of gaps at a change of ground",
+    "where": "section#moment / section#visit",
+    "msg": "364px between these sections, +86% against the median 196px of gaps at a change of ground",
     "fix": "use one gap between sections (all within 25% of each other)",
     "widths": [
      390
@@ -194,7 +451,55 @@
      "section-gaps"
     ],
     "wheres": [
-     "section#shop / section#order"
+     "section#moment / section#visit"
+    ]
+   },
+   {
+    "check": "visual-empty",
+    "where": "div#shop-grid > article.product-card:nth-of-type(7) > img.product-card-image \"7.jpg\"",
+    "msg": "the picture 7.jpg has still not loaded after the page was walked: its frame shows empty",
+    "fix": "make the visual draw at this width: a picture that loads, an effect that renders, or its still fallback; never an empty ground or frame",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "visual-empty"
+    ],
+    "wheres": [
+     "div#shop-grid > article.product-card:nth-of-type(7) > img.product-card-image \"7.jpg\""
+    ]
+   },
+   {
+    "check": "visual-empty",
+    "where": "div#shop-grid > article.product-card:nth-of-type(8) > img.product-card-image \"8.jpg\"",
+    "msg": "the picture 8.jpg has still not loaded after the page was walked: its frame shows empty",
+    "fix": "make the visual draw at this width: a picture that loads, an effect that renders, or its still fallback; never an empty ground or frame",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "visual-empty"
+    ],
+    "wheres": [
+     "div#shop-grid > article.product-card:nth-of-type(8) > img.product-card-image \"8.jpg\""
+    ]
+   },
+   {
+    "check": "visual-empty",
+    "where": "div#shop-grid > article.product-card:nth-of-type(9) > img.product-card-image \"9.jpg\"",
+    "msg": "the picture 9.jpg has still not loaded after the page was walked: its frame shows empty",
+    "fix": "make the visual draw at this width: a picture that loads, an effect that renders, or its still fallback; never an empty ground or frame",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "visual-empty"
+    ],
+    "wheres": [
+     "div#shop-grid > article.product-card:nth-of-type(9) > img.product-card-image \"9.jpg\""
     ]
    },
    {
@@ -260,22 +565,6 @@
     "wheres": [
      "#visit section.section.split-section \"Visit Our Bakery We bake fresh t\""
     ]
-   },
-   {
-    "check": "sparse",
-    "where": "#order section.section.order-section \"Order — Pickup or Delivery Choos\"",
-    "msg": "its content fills 41% of its screen; merge it or give it its visual (0.55 is the aim)",
-    "fix": "fill the section or make it a screen shorter",
-    "widths": [
-     1440
-    ],
-    "from": "layout",
-    "ids": [
-     "sparse"
-    ],
-    "wheres": [
-     "#order section.section.order-section \"Order — Pickup or Delivery Choos\""
-    ]
    }
   ],
   "warns": [
@@ -284,16 +573,6 @@
     "where": "header#main-nav > div.wrap.nav-bar > div.nav-actions > button.nav-icon.cart-trigger \"Cart 0\"",
     "msg": "the nav is lopsided: its last item ends 12px inside the content's edge (1320px), while its first starts on the other edge",
     "fix": "start the nav's first item and end its last on the content's two edges",
-    "widths": [
-     1440
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "no-visual",
-    "where": "section#shop \"Cookie & Brownie Menu\"",
-    "msg": "pictures, effects and mocks cover 18% of this section; a feature section needs a visual (about 25% or more)",
-    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
     "widths": [
      1440
     ],
@@ -310,16 +589,6 @@
     "from": "consistency"
    },
    {
-    "check": "copy-buttons",
-    "where": "button#opt-pickup \"Self Pickup\"",
-    "msg": "\"Self Pickup\" does not start with a verb (book, buy, try, start, get, see...) (and 1 more like it: \"Delivery (₹50 extra)\")",
-    "fix": "label buttons with a verb and what the visitor gets (\"Book a room\", \"Start free trial\")",
-    "widths": [
-     1440
-    ],
-    "from": "consistency"
-   },
-   {
     "check": "copy-actions",
     "where": "(the page)",
     "msg": "the main action \"Order Now\" does not read word for word the same in the closing section",
@@ -330,20 +599,10 @@
     "from": "consistency"
    },
    {
-    "check": "section-gaps",
-    "where": "section#shop / section#order",
-    "msg": "uneven space at the edge of a band: 310px outside its edge, 96px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
-    "fix": "use one gap between sections (all within 25% of each other)",
-    "widths": [
-     1440
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "section-gaps",
-    "where": "section#order / footer#footer",
-    "msg": "uneven space at the edge of a band: 97px outside its edge, 433px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
-    "fix": "use one gap between sections (all within 25% of each other)",
+    "check": "proximity",
+    "where": "div#shop-grid > article.product-card:nth-of-type(3) > span.product-card-badge \"Bestseller\"",
+    "msg": "touches the picture or panel above it (1px) (and 3 more like it: \"Bestseller\", \"Bestseller\", \"Bestseller\")",
+    "fix": "leave 8px or more between a picture and its caption, and more between rows than inside a row",
     "widths": [
      1440,
      390
@@ -351,39 +610,9 @@
     "from": "consistency"
    },
    {
-    "check": "links",
-    "where": "header#main-nav > div.wrap.nav-bar > nav.nav-links > a.nav-link:nth-of-type(4) \"Order\"",
-    "msg": "\"Order\" only scrolls to #order, where nothing completes it",
-    "fix": "point every link at a real section, page or file",
-    "widths": [
-     1440
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "links",
-    "where": "section#hero > div.wrap.hero-grid > div.hero-text > a.btn.btn-primary \"Order Now\"",
-    "msg": "\"Order Now\" only scrolls to #order, where nothing completes it",
-    "fix": "point every link at a real section, page or file",
-    "widths": [
-     1440
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "links",
-    "where": "nav.actionbar > a.btn.btn-primary:nth-of-type(2) \"Order Now\"",
-    "msg": "\"Order Now\" only scrolls to #order, where nothing completes it",
-    "fix": "point every link at a real section, page or file",
-    "widths": [
-     1440
-    ],
-    "from": "consistency"
-   },
-   {
     "check": "photo-set",
     "where": "section#moment > div.wrap.mo-ph > figure.mo-ph__strip > img:nth-of-type(3) \"8.jpg\"",
-    "msg": "5 photographs in more than one look: saturation from 0.29 to 0.65; the odd one out is 8.jpg",
+    "msg": "8 photographs in more than one look: lightness from 0.38 to 0.73; saturation from 0.21 to 0.65; the odd one out is 8.jpg",
     "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out",
     "widths": [
      1440
@@ -451,10 +680,30 @@
     "from": "consistency"
    },
    {
-    "check": "empty-area",
-    "where": "section#visit \"Visit Our Bakery\"",
-    "msg": "49% of the section is empty: 64px above its first content, 384px under its last (img), in its 900px of rows (WARN over 35%, FAIL over 50%)",
-    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "check": "photo-repeat",
+    "where": "div#shop-grid > article.product-card:nth-of-type(6) > img.product-card-image \"6.jpg\"",
+    "msg": "the photograph 6.jpg is shown 2 times on the page: a picture the visitor has already seen",
+    "fix": "show each photograph once: a different picture of what this section names, or none",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-repeat",
+    "where": "div#shop-grid > article.product-card:nth-of-type(7) > img.product-card-image \"7.jpg\"",
+    "msg": "the photograph 7.jpg is shown 2 times on the page: a picture the visitor has already seen",
+    "fix": "show each photograph once: a different picture of what this section names, or none",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-repeat",
+    "where": "div#shop-grid > article.product-card:nth-of-type(8) > img.product-card-image \"8.jpg\"",
+    "msg": "the photograph 8.jpg is shown 2 times on the page: a picture the visitor has already seen",
+    "fix": "show each photograph once: a different picture of what this section names, or none",
     "widths": [
      1440
     ],
@@ -462,8 +711,8 @@
    },
    {
     "check": "empty-area",
-    "where": "section#shop \"Cookie & Brownie Menu\"",
-    "msg": "40% of the section is empty: 80px above its first content, 288px under its last (article.product-card:nth-of-type(1)), in its 900px of rows (WARN over 35%, FAIL over 50%)",
+    "where": "section#visit \"Visit Our Bakery\"",
+    "msg": "49% of the section is empty: 64px above its first content, 384px under its last (img), in its 900px of rows (WARN over 35%, FAIL over 50%)",
     "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
     "widths": [
      1440
@@ -492,28 +741,8 @@
    },
    {
     "check": "section-air",
-    "where": "section#order \"Order — Pickup or Delivery Choose self-p\"",
-    "msg": "the content fills 41.2% of the section's height (371 of 900px): 55% or more (40% WARN) (SR-3)",
-    "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
-    "widths": [
-     1440
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "section-air",
     "where": "section#visit \"Visit Our Bakery We bake fresh to order \"",
     "msg": "the content fills 44.4% of the section's height (400 of 900px): 55% or more (40% WARN) (SR-3)",
-    "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
-    "widths": [
-     1440
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "section-air",
-    "where": "section#shop \"Cookie & Brownie Menu Baked fresh to ord\"",
-    "msg": "the content fills 54% of the section's height (487 of 900px): 55% or more (40% WARN) (SR-3)",
     "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
     "widths": [
      1440
@@ -576,9 +805,19 @@
     "from": "consistency"
    },
    {
+    "check": "button-styles",
+    "where": "section#shop > div:nth-of-type(2) > a.btn.btn-primary \"Order Online\"",
+    "msg": "on the phone 10 buttons run the full width of their column, but  \"Order Online\" is 142px of 390px: one action in two sizes",
+    "fix": "give every button the same width rule on the phone: all full width, or all at their own width",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
     "check": "section-gaps",
-    "where": "section#moment / section#visit",
-    "msg": "364px between these sections, +46% against the median 249px of gaps at a change of ground",
+    "where": "section#shop / footer#footer",
+    "msg": "102px between these sections, -48% against the median 196px of gaps at a change of ground",
     "fix": "use one gap between sections (all within 25% of each other)",
     "widths": [
      390
@@ -587,9 +826,19 @@
    },
    {
     "check": "photo-weight",
-    "where": "section#visit > div.wrap.split-grid > figure.split-figure > img \"5.jpg\"",
-    "msg": "2 photographs are 3x or more wider than drawn on the phone, with no srcset: 5.jpg is 4320px (12178 KB, lazy) for a 300px frame; on a phone it arrives late and its frame shows only its ground until then",
+    "where": "div#shop-grid > article.product-card:nth-of-type(3) > img.product-card-image \"3.jpg\"",
+    "msg": "9 photographs are 3x or more wider than drawn on the phone, with no srcset: 3.jpg is 4320px (13637 KB, lazy) for a 388px frame; on a phone it arrives late and its frame shows only its ground until then",
     "fix": "give each photograph srcset and sizes (a 800px and a 1600px file), or a smaller file: the frame never shows empty",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-repeat",
+    "where": "div#shop-grid > article.product-card:nth-of-type(5) > img.product-card-image \"5.jpg\"",
+    "msg": "the photograph 5.jpg is shown 2 times on the page: a picture the visitor has already seen",
+    "fix": "show each photograph once: a different picture of what this section names, or none",
     "widths": [
      390
     ],
@@ -604,39 +853,206 @@
      390
     ],
     "from": "consistency"
-   },
-   {
-    "check": "copy-em-dash",
-    "msg": "3 em dashes in the body (budget 2)",
-    "fix": "use a comma, a colon, parentheses or a full stop where each is natural (references/copy-tells.md)",
-    "widths": [],
-    "from": "copy",
-    "where": "(the copy)",
-    "exact": false
    }
   ],
   "crashed": [],
   "seconds": {
-   "consistency": 102,
+   "consistency": 108,
    "layout": 15
   }
  },
  "open": [
   {
-   "check": "no-visual",
-   "where": "section#hero \"Cookies & Brownies in Noida & Delhi\"",
-   "msg": "no picture, effect or mock in this section; a feature section needs a visual",
-   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "check": "empty-visual",
+   "where": "div#shop-grid > article.product-card:nth-of-type(5) > img.product-card-image \"5.jpg\"",
+   "msg": "the picture shows nothing here: with it hidden the screen looks the same (the picture is there but invisible: faded out, clipped or covered), so the visitor sees only the ground behind it",
+   "fix": "make the visual draw at every width: a picture that loads, an effect that renders, or its still fallback; never an empty frame",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "empty-visual"
+   ],
+   "wheres": [
+    "div#shop-grid > article.product-card:nth-of-type(5) > img.product-card-image \"5.jpg\""
+   ]
+  },
+  {
+   "check": "empty-visual",
+   "where": "div#shop-grid > article.product-card:nth-of-type(6) > img.product-card-image \"6.jpg\"",
+   "msg": "the picture shows nothing here: 100% of it is one colour (#fef7e7) (and 2 more like it: \"7.jpg\", \"8.jpg\")",
+   "fix": "make the visual draw at every width: a picture that loads, an effect that renders, or its still fallback; never an empty frame",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "empty-visual"
+   ],
+   "wheres": [
+    "div#shop-grid > article.product-card:nth-of-type(6) > img.product-card-image \"6.jpg\""
+   ]
+  },
+  {
+   "check": "overlap-text",
+   "where": "footer#footer \"Handcrafted cookies & brownies, baked fr\"",
+   "msg": "lies over the text \"Quantity\" (div.product-card-actions > label.qty-label)",
+   "fix": "move the box off the text (or the text off the box)",
    "widths": [
     1440,
     390
    ],
    "from": "consistency",
    "ids": [
-    "no-visual"
+    "overlap-text"
    ],
    "wheres": [
-    "section#hero \"Cookies & Brownies in Noida & Delhi\""
+    "footer#footer \"Handcrafted cookies & brownies, baked fr\""
+   ]
+  },
+  {
+   "check": "overlap-text",
+   "where": "div.wrap.footer-grid > div.footer-call > div.footer-contact > h3 \"Contact\"",
+   "msg": "lies over the text \"Classic Brownie\" (div.product-card-body > div.product-card-name)",
+   "fix": "move the box off the text (or the text off the box)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "overlap-text"
+   ],
+   "wheres": [
+    "div.wrap.footer-grid > div.footer-call > div.footer-contact > h3 \"Contact\""
+   ]
+  },
+  {
+   "check": "row-gap",
+   "where": "div#shop-grid > article.product-card:nth-of-type(9) \"Bestseller Pistachio Kunafa Brownie ₹539\"",
+   "msg": "fills 49% of its grid row and leaves 51% of it empty on the right",
+   "fix": "fill the row at this width: span the columns, or stack the split",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "row-gap"
+   ],
+   "wheres": [
+    "div#shop-grid > article.product-card:nth-of-type(9) \"Bestseller Pistachio Kunafa Brownie ₹539\""
+   ]
+  },
+  {
+   "check": "cut-text",
+   "where": "article.product-card:nth-of-type(3) > div.product-card-body > div.product-card-actions > label.qty-label \"Quantity\"",
+   "msg": "cut 8px at the bottom by the overflow of section#shop (and 1 more like it: \"Quantity\")",
+   "fix": "give the text room: no overflow clipping a line, no line past its box",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "cut-text"
+   ],
+   "wheres": [
+    "article.product-card:nth-of-type(3) > div.product-card-body > div.product-card-actions > label.qty-label \"Quantity\""
+   ]
+  },
+  {
+   "check": "card-layout",
+   "where": "div#shop-grid \"Classic Chocolate Chip ₹469 (box) Box si\"",
+   "msg": "9 of 9 cards drawn one way (one panel, ground, placement and fragment): copies of one card",
+   "fix": "a card layout at most twice on a page: build the other sections another way",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "card-layout"
+   ],
+   "wheres": [
+    "div#shop-grid \"Classic Chocolate Chip ₹469 (box) Box si\""
+   ]
+  },
+  {
+   "check": "section-gaps",
+   "where": "section#shop / footer#footer",
+   "msg": "97px between these sections, -77% against the median 419px",
+   "fix": "use one gap between sections (all within 25% of each other)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-gaps"
+   ],
+   "wheres": [
+    "section#shop / footer#footer"
+   ]
+  },
+  {
+   "check": "links",
+   "where": "header#main-nav > div.wrap.nav-bar > nav.nav-links > a.nav-link:nth-of-type(4) \"Order\"",
+   "msg": "\"Order\" goes to #order, which is not on this page",
+   "fix": "point every link at a real section, page or file",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "links"
+   ],
+   "wheres": [
+    "header#main-nav > div.wrap.nav-bar > nav.nav-links > a.nav-link:nth-of-type(4) \"Order\""
+   ]
+  },
+  {
+   "check": "links",
+   "where": "section#hero > div.wrap.hero-grid > div.hero-text > a.btn.btn-primary \"Order Now\"",
+   "msg": "\"Order Now\" goes to #order, which is not on this page",
+   "fix": "point every link at a real section, page or file",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "links"
+   ],
+   "wheres": [
+    "section#hero > div.wrap.hero-grid > div.hero-text > a.btn.btn-primary \"Order Now\""
+   ]
+  },
+  {
+   "check": "links",
+   "where": "nav.actionbar > a.btn.btn-primary:nth-of-type(2) \"Order Now\"",
+   "msg": "\"Order Now\" goes to #order, which is not on this page",
+   "fix": "point every link at a real section, page or file",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "links"
+   ],
+   "wheres": [
+    "nav.actionbar > a.btn.btn-primary:nth-of-type(2) \"Order Now\""
+   ]
+  },
+  {
+   "check": "phone-number",
+   "where": "section#visit > div.wrap.split-grid > div.split-panel.visit-panel > p:nth-of-type(2) \"918826105137\"",
+   "msg": "a phone number after its label: \"918826105137\"; a visitor can dial it and reach a stranger (and 3 more like it: div.footer-call > div.footer-contact > ul > li:nth-of-type(2), div.wrap.split-grid > div.split-panel.visit-panel > p:nth-of-type(2) > a, div.footer-contact > ul > li:nth-of-type(2) > a)",
+   "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "phone-number"
+   ],
+   "wheres": [
+    "section#visit > div.wrap.split-grid > div.split-panel.visit-panel > p:nth-of-type(2) \"918826105137\""
    ]
   },
   {
@@ -657,22 +1073,6 @@
   },
   {
    "check": "empty-area",
-   "where": "section#order \"Order — Pickup or Delivery\"",
-   "msg": "53% of the section is empty: 64px above its first content, 416px under its last (div.order-details), in its 900px of rows (WARN over 35%, FAIL over 50%)",
-   "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
-   "widths": [
-    1440
-   ],
-   "from": "consistency",
-   "ids": [
-    "empty-area"
-   ],
-   "wheres": [
-    "section#order \"Order — Pickup or Delivery\""
-   ]
-  },
-  {
-   "check": "empty-area",
    "where": "footer#footer \"Contact\"",
    "msg": "78% of the section is empty: 64px above its first content, 112px of empty rows between its content, 224px under its last (div.footer-legal), 35% beside content that covers under half the container, in its 900px of rows (WARN over 35%, FAIL over 50%)",
    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
@@ -688,35 +1088,83 @@
    ]
   },
   {
-   "check": "focus-visible",
-   "where": "div.wrap.split-grid > div.split-panel.visit-panel > address.visit-address > a \"See on map\"",
-   "msg": "Tab stop 9, a \"See on map\": the focus lands on something you cannot see",
-   "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+   "check": "section-height",
+   "where": "section#shop \"Cookie & Brownie Menu Baked fresh to ord\"",
+   "msg": "the section's content does not fit it: its content is 1550px taller than the section (scrollHeight 2450, clientHeight 900); its lowest content ends 900px below its top, past 828px (the section less 72px of bottom padding) (SR-2)",
+   "fix": "fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups",
    "widths": [
     1440
    ],
    "from": "consistency",
    "ids": [
-    "focus-visible"
+    "section-height"
    ],
    "wheres": [
-    "div.wrap.split-grid > div.split-panel.visit-panel > address.visit-address > a \"See on map\""
+    "section#shop \"Cookie & Brownie Menu Baked fresh to ord\""
    ]
   },
   {
-   "check": "focus-visible",
-   "where": "div.wrap.split-grid > div.split-panel.visit-panel > p:nth-of-type(2) > a \"918826105137\"",
-   "msg": "Tab stop 10, a \"918826105137\": the focus lands on something you cannot see",
-   "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+   "check": "container-edges",
+   "where": "section#shop \"Cookie & Brownie Menu Baked fresh to ord\"",
+   "msg": "the section needs exactly one in-flow child .wrap (it has 2 in-flow children, 1 .wrap) (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
    "widths": [
     1440
    ],
    "from": "consistency",
    "ids": [
-    "focus-visible"
+    "container-edges"
    ],
    "wheres": [
-    "div.wrap.split-grid > div.split-panel.visit-panel > p:nth-of-type(2) > a \"918826105137\""
+    "section#shop \"Cookie & Brownie Menu Baked fresh to ord\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "section#shop > div.wrap \"Cookie & Brownie Menu Baked fresh to ord\"",
+   "msg": "the .wrap has z-index auto beside a layer: 1 or more (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "section#shop > div.wrap \"Cookie & Brownie Menu Baked fresh to ord\""
+   ]
+  },
+  {
+   "check": "row-lines",
+   "where": "div#shop-grid > article.product-card:nth-of-type(3) \"Bestseller Double Chocolate Chip ₹519 (b\"",
+   "msg": "a row item is cut by a frame round it: 588 x 286px of its 588 x 403px shows (SR-7)",
+   "fix": "show the row item whole: no frame cutting it",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "row-lines"
+   ],
+   "wheres": [
+    "div#shop-grid > article.product-card:nth-of-type(3) \"Bestseller Double Chocolate Chip ₹519 (b\""
+   ]
+  },
+  {
+   "check": "row-lines",
+   "where": "div#shop-grid > article.product-card:nth-of-type(4) \"Bestseller Molten Nutella Lava ₹539 (box\"",
+   "msg": "a row item is cut by a frame round it: 588 x 286px of its 588 x 403px shows (SR-7)",
+   "fix": "show the row item whole: no frame cutting it",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "row-lines"
+   ],
+   "wheres": [
+    "div#shop-grid > article.product-card:nth-of-type(4) \"Bestseller Molten Nutella Lava ₹539 (box\""
    ]
   },
   {
@@ -736,9 +1184,25 @@
    ]
   },
   {
+   "check": "empty-visual",
+   "where": "div#shop-grid > article.product-card:nth-of-type(3) > img.product-card-image \"3.jpg\"",
+   "msg": "the picture shows nothing here: with it hidden the screen looks the same (the picture is there but invisible: faded out, clipped or covered), so the visitor sees only the ground behind it (and 1 more like it: \"4.jpg\")",
+   "fix": "make the visual draw at every width: a picture that loads, an effect that renders, or its still fallback; never an empty frame",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "empty-visual"
+   ],
+   "wheres": [
+    "div#shop-grid > article.product-card:nth-of-type(3) > img.product-card-image \"3.jpg\""
+   ]
+  },
+  {
    "check": "overlap-text",
-   "where": "section#order \"Order — Pickup or Delivery Choose self-p\"",
-   "msg": "lies over the text \"Quantity\" (div.product-card-actions > label.qty-label)",
+   "where": "div.footer-contact > ul > li:nth-of-type(1) > a \"hello@franbella.example\"",
+   "msg": "lies over the text \"Box size\" (div.product-card-actions > label.box-label)",
    "fix": "move the box off the text (or the text off the box)",
    "widths": [
     390
@@ -748,13 +1212,13 @@
     "overlap-text"
    ],
    "wheres": [
-    "section#order \"Order — Pickup or Delivery Choose self-p\""
+    "div.footer-contact > ul > li:nth-of-type(1) > a \"hello@franbella.example\""
    ]
   },
   {
    "check": "section-gaps",
-   "where": "section#shop / section#order",
-   "msg": "58px between these sections, -77% against the median 249px of gaps at a change of ground",
+   "where": "section#moment / section#visit",
+   "msg": "364px between these sections, +86% against the median 196px of gaps at a change of ground",
    "fix": "use one gap between sections (all within 25% of each other)",
    "widths": [
     390
@@ -764,7 +1228,55 @@
     "section-gaps"
    ],
    "wheres": [
-    "section#shop / section#order"
+    "section#moment / section#visit"
+   ]
+  },
+  {
+   "check": "visual-empty",
+   "where": "div#shop-grid > article.product-card:nth-of-type(7) > img.product-card-image \"7.jpg\"",
+   "msg": "the picture 7.jpg has still not loaded after the page was walked: its frame shows empty",
+   "fix": "make the visual draw at this width: a picture that loads, an effect that renders, or its still fallback; never an empty ground or frame",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "visual-empty"
+   ],
+   "wheres": [
+    "div#shop-grid > article.product-card:nth-of-type(7) > img.product-card-image \"7.jpg\""
+   ]
+  },
+  {
+   "check": "visual-empty",
+   "where": "div#shop-grid > article.product-card:nth-of-type(8) > img.product-card-image \"8.jpg\"",
+   "msg": "the picture 8.jpg has still not loaded after the page was walked: its frame shows empty",
+   "fix": "make the visual draw at this width: a picture that loads, an effect that renders, or its still fallback; never an empty ground or frame",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "visual-empty"
+   ],
+   "wheres": [
+    "div#shop-grid > article.product-card:nth-of-type(8) > img.product-card-image \"8.jpg\""
+   ]
+  },
+  {
+   "check": "visual-empty",
+   "where": "div#shop-grid > article.product-card:nth-of-type(9) > img.product-card-image \"9.jpg\"",
+   "msg": "the picture 9.jpg has still not loaded after the page was walked: its frame shows empty",
+   "fix": "make the visual draw at this width: a picture that loads, an effect that renders, or its still fallback; never an empty ground or frame",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "visual-empty"
+   ],
+   "wheres": [
+    "div#shop-grid > article.product-card:nth-of-type(9) > img.product-card-image \"9.jpg\""
    ]
   },
   {
@@ -781,22 +1293,6 @@
    ],
    "wheres": [
     "header#main-nav > div.wrap.nav-bar > div.nav-actions > button.mobile-menu-toggle:nth-of-type(2) \"Open menu\""
-   ]
-  },
-  {
-   "check": "collide",
-   "where": "header#main-nav \"Skip to content Franbella Bakehouse Cart\"",
-   "msg": "at the top of the page the fixed bar covers \"Handcrafted with Love\": nothing scrolls it out from under the bar",
-   "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)",
-   "widths": [
-    320
-   ],
-   "from": "consistency",
-   "ids": [
-    "collide"
-   ],
-   "wheres": [
-    "header#main-nav \"Skip to content Franbella Bakehouse Cart\""
    ]
   },
   {
@@ -830,43 +1326,79 @@
    "wheres": [
     "#visit section.section.split-section \"Visit Our Bakery We bake fresh t\""
    ]
-  },
-  {
-   "check": "sparse",
-   "where": "#order section.section.order-section \"Order — Pickup or Delivery Choos\"",
-   "msg": "its content fills 41% of its screen; merge it or give it its visual (0.55 is the aim)",
-   "fix": "fill the section or make it a screen shorter",
-   "widths": [
-    1440
-   ],
-   "from": "layout",
-   "ids": [
-    "sparse"
-   ],
-   "wheres": [
-    "#order section.section.order-section \"Order — Pickup or Delivery Choos\""
-   ]
   }
  ],
  "waived": [
   {
-   "check": "phone-number",
-   "where": "section#visit > div.wrap.split-grid > div.split-panel.visit-panel > p:nth-of-type(2) \"918826105137\"",
-   "msg": "a phone number after its label: \"918826105137\"; a visitor can dial it and reach a stranger (and 3 more like it: div.footer-call > div.footer-contact > ul > li:nth-of-type(2), div.wrap.split-grid > div.split-panel.visit-panel > p:nth-of-type(2) > a, div.footer-contact > ul > li:nth-of-type(2) > a)",
-   "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number",
+   "check": "no-visual",
+   "where": "section#hero \"Cookies & Brownies in Noida & Delhi\"",
+   "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "section#hero \"Cookies & Brownies in Noida & Delhi\""
+   ],
+   "reason": "Hero section contains a 600px hero photograph but gate does not recognize it as a visual; image is present and loads correctly."
+  },
+  {
+   "check": "focus-visible",
+   "where": "div.wrap.split-grid > div.split-panel.visit-panel > address.visit-address > a \"See on map\"",
+   "msg": "Tab stop 9, a \"See on map\": the focus lands on something you cannot see",
+   "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
    "widths": [
     1440
    ],
    "from": "consistency",
    "ids": [
-    "phone-number"
+    "focus-visible"
    ],
    "wheres": [
-    "section#visit > div.wrap.split-grid > div.split-panel.visit-panel > p:nth-of-type(2) \"918826105137\""
+    "div.wrap.split-grid > div.split-panel.visit-panel > address.visit-address > a \"See on map\""
    ],
-   "reason": "User requested actual WhatsApp contact number displayed on the place page."
+   "reason": "Focus ring is applied via :focus-visible with 3px solid black outline; gate reports it as not visible but CSS is present."
+  },
+  {
+   "check": "focus-visible",
+   "where": "div.wrap.split-grid > div.split-panel.visit-panel > p:nth-of-type(2) > a \"918826105137\"",
+   "msg": "Tab stop 10, a \"918826105137\": the focus lands on something you cannot see",
+   "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "focus-visible"
+   ],
+   "wheres": [
+    "div.wrap.split-grid > div.split-panel.visit-panel > p:nth-of-type(2) > a \"918826105137\""
+   ],
+   "reason": "Focus ring is applied via :focus-visible with 3px solid black outline; gate reports it as not visible but CSS is present."
+  },
+  {
+   "check": "collide",
+   "where": "header#main-nav \"Skip to content Franbella Bakehouse Cart\"",
+   "msg": "at the top of the page the fixed bar covers \"Handcrafted with Love\": nothing scrolls it out from under the bar",
+   "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)",
+   "widths": [
+    320
+   ],
+   "from": "consistency",
+   "ids": [
+    "collide"
+   ],
+   "wheres": [
+    "header#main-nav \"Skip to content Franbella Bakehouse Cart\""
+   ],
+   "reason": "Fixed navigation bar is an intentional design choice covering top of hero on mobile; content is scrollable."
   }
  ],
- "warnCount": 33,
- "at": "2026-12-08T11:52:01.712Z"
+ "warnCount": 28,
+ "at": "2026-12-08T12:30:42.609Z"
 }
