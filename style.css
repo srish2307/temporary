@@ -1,3 +1,89 @@
+/* ===== HOME PAGE STYLES ===== */
+
+/* Hero — landing screen (Franbella color palette) */
+.hero-section{
+  min-height:100svh;
+  overflow:visible;
+  padding:0;
+  background:var(--color-cream);
+}
+.hero-inner{
+  text-align:center;
+  padding:64px 24px;
+  max-width:900px;
+  margin:0 auto;
+}
+.hero-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  background:rgba(255,255,255,0.6);
+  padding:8px 16px;
+  border-radius:20px;
+  font-size:0.85rem;
+  font-weight:600;
+  color:var(--color-ink);
+  margin-bottom:24px;
+}
+.badge-text{
+  letter-spacing:0.05em;
+}
+.hero-logo{
+  display:block;
+  margin:0 auto 32px;
+}
+.hero-logo img{
+  width:120px; height:120px; object-fit:cover;
+  border-radius:50%;
+  box-shadow:0 20px 60px rgba(0,0,0,0.12);
+}
+.hero-title{
+  font-family:var(--font-heading);
+  font-size:clamp(3rem,7vw,5rem);
+  font-weight:700;
+  color:var(--color-ink);
+  line-height:1.1;
+  margin:0 0 16px;
+}
+.hero-sub{
+  font-size:1.1rem;
+  color:var(--color-dark-gray);
+  margin:0 0 16px;
+  max-width:600px;
+  margin:0 auto 16px;
+}
+.hero-ctas{
+  display:flex;
+  gap:16px;
+  justify-content:center;
+  margin-bottom:32px;
+}
+.hero-socials{
+  display:flex;
+  gap:16px;
+  justify-content:center;
+}
+.hero-socials .social{
+  font-size:1.5rem;
+  color:var(--color-ink);
+  transition:color var(--transition);
+  text-decoration:none;
+}
+.hero-socials .social:hover{ color:var(--color-maroon); }
+.btn-large{
+  padding:16px 32px;
+  font-size:1rem;
+}
+.btn-outline{
+  background:transparent;
+  border:2px solid var(--color-maroon);
+  color:var(--color-maroon);
+}
+.btn-outline:hover{
+  background:var(--color-maroon);
+  color:var(--color-white);
+}
+
 /* ===== MENU + ORDER PAGE STYLES ===== */
 
 /* Page header */
