@@ -119,6 +119,8 @@
     const pageSub = document.querySelector('.page-sub');
 
     if (pageKicker) pageKicker.textContent = esc(buttons.orderOnline || 'Order Online');
+    const whatsappBtnLabel = document.querySelector('.cart-whatsapp-btn');
+    if (whatsappBtnLabel && buttons.checkoutWhatsapp) whatsappBtnLabel.textContent = buttons.checkoutWhatsapp;
     if (pageTitle) pageTitle.textContent = 'Menu & Order';
     if (pageSub) pageSub.textContent = 'Baked fresh to order, 100% eggless. Choose pickup or delivery across Noida & Delhi.';
 
@@ -539,13 +541,28 @@
     return true;
   }
 
+  function boxItems(box) {
+    return box && box.id === activeBoxId ? cart : (box ? box.items || [] : []);
+  }
+
+  function boxSubtotal(box) {
+    return boxItems(box).reduce((sum, item) => sum + Number(item.lineTotal || 0), 0);
+  }
+
   function cartSubtotalVal() {
-    return cart.reduce((sum, item) => sum + item.lineTotal, 0);
+    return boxes.reduce((sum, box) => sum + boxSubtotal(box), 0);
+  }
+
+  function setCartSubtotalDisplay(amount) {
+    if (els.cartSubtotal) els.cartSubtotal.textContent = fmtMoney(amount);
+    const label = document.querySelector('.cart-subtotal span:first-child');
+    if (label) label.textContent = boxes.length > 1 ? `Subtotal (Box ${boxes.indexOf(activeBox()) + 1})` : 'Subtotal';
   }
 
   function cartTotalVal() {
     const subtotal = cartSubtotalVal();
-    if (orderMode === 'delivery' && cart.length > 0) {
+    const hasItems = boxes.some(box => boxCount(boxItems(box)) > 0);
+    if (orderMode === 'delivery' && hasItems) {
       return subtotal + deliveryCharge;
     }
     return subtotal;
@@ -553,7 +570,7 @@
 
   function renderCart() {
     if (!els.cartItems) return;
-    const boxOverview = boxes.length > 1 ? `<div class="drawer-box-overview" aria-label="Boxes in this enquiry">
+    const boxOverview = boxes.length > 1 ? `<div class="drawer-box-overview" aria-label="Boxes in this order">
       ${boxes.map((box, index) => {
         const count = boxCount(box.items);
         const label = box.group === 'brownies' ? 'Brownies' : box.group === 'cookies' ? 'Cookies' : 'Choose bakes';
@@ -562,11 +579,24 @@
         </button>`;
       }).join('')}
     </div>` : '';
+    const grandSubtotal = cartSubtotalVal();
+    const activeSubtotal = boxSubtotal(activeBox());
+    const hasItems = boxes.some(box => boxCount(boxItems(box)) > 0);
+    const delivery = orderMode === 'delivery' && hasItems ? deliveryCharge : 0;
+    const total = grandSubtotal + delivery;
+
     if (cart.length === 0) {
-      els.cartItems.innerHTML = boxOverview + '<div class="cart-empty"><p>Your cart is empty</p></div>';
-      if (els.cartSubtotal) els.cartSubtotal.textContent = fmtMoney(0);
-      document.querySelector('.cart-delivery-line')?.remove();
-      document.querySelector('.cart-total-line')?.remove();
+      els.cartItems.innerHTML = boxOverview + (hasItems
+        ? '<div class="cart-empty"><p>This box is empty</p></div>'
+        : '<div class="cart-empty"><p>Your cart is empty</p></div>');
+      setCartSubtotalDisplay(activeSubtotal);
+      if (hasItems) {
+        upsertCartTotalLines(delivery, total);
+      } else {
+        document.querySelector('.cart-delivery-line')?.remove();
+        document.querySelector('.cart-total-line')?.remove();
+        document.querySelectorAll('.cart-box-subtotal-line').forEach(line => line.remove());
+      }
       return;
     }
 
@@ -592,12 +622,29 @@
       `;
     }).join('');
 
-    const subtotal = cartSubtotalVal();
-    const delivery = orderMode === 'delivery' && cart.length > 0 ? deliveryCharge : 0;
-    const total = subtotal + delivery;
+    setCartSubtotalDisplay(activeSubtotal);
+    upsertCartTotalLines(delivery, total);
+  }
 
-    if (els.cartSubtotal) els.cartSubtotal.textContent = fmtMoney(subtotal);
+  function upsertCartTotalLines(delivery, total) {
+    const footer = els.cartDrawer.querySelector('.cart-footer');
+    const whatsappBtn = footer.querySelector('.cart-whatsapp-btn');
 
+    document.querySelectorAll('.cart-box-subtotal-line').forEach(line => line.remove());
+    if (boxes.length > 1) {
+      const anchor = document.querySelector('.cart-delivery-line') || document.querySelector('.cart-total-line') || whatsappBtn;
+      boxes.forEach((box, index) => {
+        if (box.id === activeBoxId || boxCount(boxItems(box)) === 0) return;
+        const line = document.createElement('div');
+        line.className = 'cart-box-subtotal-line';
+        line.style.display = 'flex';
+        line.style.justifyContent = 'space-between';
+        line.style.fontSize = '0.9rem';
+        line.style.color = 'var(--color-dark-gray)';
+        line.innerHTML = `<span>Box ${index + 1} subtotal</span><span>${fmtMoney(boxSubtotal(box))}</span>`;
+        footer.insertBefore(line, anchor);
+      });
+    }
     const deliveryLine = document.querySelector('.cart-delivery-line');
     if (delivery > 0) {
       if (!deliveryLine) {
@@ -607,17 +654,18 @@
         line.style.justifyContent = 'space-between';
         line.style.fontSize = '0.9rem';
         line.style.color = 'var(--color-dark-gray)';
-        line.innerHTML = '<span>Delivery charge (up to 5 km)</span><span>₹' + deliveryCharge + '</span>';
+        line.innerHTML = '<span>Delivery charge (up to 5 km)</span><span>' + fmtMoney(deliveryCharge) + '</span>';
         const footer = els.cartDrawer.querySelector('.cart-footer');
         footer.insertBefore(line, footer.querySelector('.cart-whatsapp-btn'));
       } else {
-        deliveryLine.querySelector('span:last-child').textContent = '₹' + deliveryCharge;
+        deliveryLine.querySelector('span:last-child').textContent = fmtMoney(deliveryCharge);
       }
     } else if (deliveryLine) {
       deliveryLine.remove();
     }
 
     let existingTotal = document.querySelector('.cart-total-line');
+    const totalLabel = boxes.length > 1 ? 'Total (all boxes)' : 'Total';
     if (!existingTotal) {
       const line = document.createElement('div');
       line.className = 'cart-total-line';
@@ -627,18 +675,17 @@
       line.style.fontWeight = '700';
       line.style.color = 'var(--color-ink)';
       line.style.marginTop = '8px';
-      line.innerHTML = '<span>Total</span><span id="cart-total-display">' + fmtMoney(total) + '</span>';
-      const footer = els.cartDrawer.querySelector('.cart-footer');
-      footer.insertBefore(line, footer.querySelector('.cart-whatsapp-btn'));
+      line.innerHTML = `<span>${totalLabel}</span><span id="cart-total-display">${fmtMoney(total)}</span>`;
+      footer.insertBefore(line, whatsappBtn);
     } else {
+      existingTotal.querySelector('span:first-child').textContent = totalLabel;
       existingTotal.querySelector('#cart-total-display').textContent = fmtMoney(total);
     }
   }
 
   function updateStickyBar() {
-    const totalQty = boxes.reduce((sum, box) => sum + boxCount(box.items), 0);
-    const total = boxes.reduce((sum, box) => sum + (box.items || []).reduce((boxTotal, item) => boxTotal + Number(item.lineTotal || 0), 0), 0)
-      + (orderMode === 'delivery' && totalQty ? deliveryCharge : 0);
+    const totalQty = boxes.reduce((sum, box) => sum + boxCount(boxItems(box)), 0);
+    const total = cartTotalVal();
     if (els.stickyBarCount) els.stickyBarCount.textContent = totalQty;
     if (els.stickyBarCountPlural) els.stickyBarCountPlural.textContent = totalQty !== 1 ? 's' : '';
     if (els.stickyBarTotal) els.stickyBarTotal.textContent = fmtMoney(total);
@@ -656,20 +703,24 @@
   }
 
   function checkoutWhatsApp() {
-    const filledBoxes = boxes.filter(box => boxCount(box.items) > 0);
+    persistBoxes();
+    const filledBoxes = boxes
+      .map((box, boxIndex) => ({ box, boxIndex }))
+      .filter(({ box }) => boxCount(boxItems(box)) > 0);
     if (!filledBoxes.length) {
-      showToast('Add some bakes before sending your enquiry.');
+      showToast('Add some bakes before placing your order.');
       return;
     }
-    const incomplete = filledBoxes.find(box => boxCount(box.items) !== Number(box.size || 4));
-    if (incomplete) {
+    const incompleteEntry = filledBoxes.find(({ box }) => boxCount(boxItems(box)) !== Number(box.size || 4));
+    if (incompleteEntry) {
+      const incomplete = incompleteEntry.box;
       activeBoxId = incomplete.id;
-      cart = incomplete.items || [];
+      cart = boxItems(incomplete);
       selectedBoxSize = Number(incomplete.size) || 4;
       updateProductActions();
       updateBoxProgress();
       renderBoxTray();
-      showToast(`Complete Box ${boxes.indexOf(incomplete) + 1} before sending your enquiry.`);
+      showToast(`Complete Box ${incompleteEntry.boxIndex + 1} before placing your order.`);
       return;
     }
     validatePhoneNumber();
@@ -687,17 +738,19 @@
       ? new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium' }).format(new Date(`${preferredDate}T00:00:00`))
       : '';
     const notes = els.orderNotes ? els.orderNotes.value.trim() : '';
-    const items = filledBoxes.map((box, index) => [
-      `Box ${index + 1} — ${box.group === 'brownies' ? 'Brownies' : 'Cookies'} · Box of ${box.size}`,
-      ...(box.items || []).map(i => `• ${i.name} × ${i.qty} — ${fmtMoney(i.lineTotal)}`)
-    ].join('\n')).join('\n\n');
-    /* Keep the current box mapping above as the single-box fallback for older browsers. */
-    const legacyItems = cart
-      .map(i => `• ${i.name} × ${i.qty} ${i.qty === 1 ? 'piece' : 'pieces'} — ${fmtMoney(i.lineTotal)}`)
-      .join('\n');
-    const subtotal = filledBoxes.reduce((sum, box) => sum + (box.items || []).reduce((boxTotal, item) => boxTotal + Number(item.lineTotal || 0), 0), 0);
-    const delivery = orderMode === 'delivery' && filledBoxes.length > 0 ? deliveryCharge : 0;
-    const total = subtotal + delivery;
+    const items = filledBoxes.map(({ box, boxIndex }) => {
+      const itemsInBox = boxItems(box);
+      const group = box.group || (itemsInBox[0] ? productGroup(itemsInBox[0]) : null);
+      const boxLabel = group === 'brownies' ? 'Brownies' : 'Cookies';
+      return [
+        `*Box ${boxIndex + 1} — ${boxLabel} · Box of ${box.size}*`,
+        ...itemsInBox.map(i => `• ${i.name} × ${i.qty} — ${fmtMoney(i.lineTotal)}`),
+        `Box subtotal: ${fmtMoney(boxSubtotal(box))}`
+      ].join('\n');
+    }).join('\n\n');
+    const subtotal = cartSubtotalVal();
+    const total = cartTotalVal();
+    const delivery = total - subtotal;
     const modeLabel = orderMode === 'delivery'
       ? 'Delivery (₹' + deliveryCharge + ' up to 5 km)'
       : 'Self Pickup';
@@ -952,7 +1005,7 @@
         toggleCartDrawer(true);
       } else if (action === 'remove-box') {
         if (boxes.length === 1) {
-          showToast('Keep at least one box in your enquiry.');
+          showToast('Keep at least one box in your order.');
           return;
         }
         const removeId = actionBtn.dataset.boxId;
@@ -972,7 +1025,7 @@
         updateBoxProgress();
         updateStickyBar();
         renderBoxTray();
-        showToast('Box removed from your enquiry.');
+        showToast('Box removed from your order.');
       } else if (action === 'clear-boxes') {
         boxes = [{ id: 'box-1', size: 4, group: null, items: [] }];
         activeBoxId = 'box-1';
