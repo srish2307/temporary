@@ -37,7 +37,6 @@ html {
   overflow-x: hidden;
   -webkit-text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
-  overscroll-behavior: none;
 }
 
 body {
@@ -1004,6 +1003,15 @@ button:active,
   object-fit: cover;
   transition: transform 650ms var(--ease-out);
 }
+.gifting-photo {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out);
+}
+.gifting-gallery.is-changing .gifting-photo {
+  opacity: .18;
+  transform: translateY(5px) scale(.985);
+}
 .gifting-photo:hover img { transform: scale(1.025); }
 .gifting-gallery.is-visible .gifting-photo {
   will-change: transform, opacity;
@@ -1031,6 +1039,11 @@ button:active,
 }
 .gifting-arrow:hover { background: var(--maroon); color: var(--cream); box-shadow: 0 10px 22px rgba(90,42,26,.2); }
 .gifting-arrow:active { transform: translateY(-50%) scale(.94); }
+
+@media (prefers-reduced-motion: reduce) {
+  .gifting-photo,
+  .gifting-gallery.is-changing .gifting-photo { opacity: 1; transform: none; transition: none; }
+}
 
 .review-panel {
   min-height: 300px;

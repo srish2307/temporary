@@ -264,6 +264,14 @@
   }
   let activeBoxId = localStorage.getItem('bakery_active_box') || boxes[0].id;
   if (!boxes.some(box => box.id === activeBoxId)) activeBoxId = boxes[0].id;
+  const storedActiveSize = Number(boxes.find(box => box.id === activeBoxId)?.size);
+  if (boxCount(cart) > 4) {
+    selectedBoxSize = 6;
+  } else if (storedActiveSize === 4 || storedActiveSize === 6) {
+    selectedBoxSize = storedActiveSize;
+  } else if (selectedBoxSize !== 6) {
+    selectedBoxSize = 4;
+  }
 
   const CART_KEY = 'bakery_cart';
   const MODE_KEY = 'bakery_order_mode';
@@ -353,6 +361,7 @@
     localStorage.setItem(CART_KEY, JSON.stringify(cart));
     localStorage.setItem('bakery_boxes', JSON.stringify(boxes));
     localStorage.setItem('bakery_active_box', activeBoxId);
+    localStorage.setItem('bakery_box_size', String(selectedBoxSize));
   }
 
   function renderBoxTray() {
@@ -702,6 +711,8 @@
     updateStickyBar();
   }
 
+  let checkoutInProgress = false;
+
   function checkoutWhatsApp() {
     persistBoxes();
     const filledBoxes = boxes
@@ -786,6 +797,8 @@
       '_Please confirm availability for my preferred date and time._'
     ].join('\n\n');
 
+    if (checkoutInProgress) return;
+    checkoutInProgress = true;
     const whatsappNumber = CONFIG.contact && CONFIG.contact.whatsapp
       ? CONFIG.contact.whatsapp
       : MENU_DATA.whatsappNumber || '918826105137';
@@ -795,6 +808,7 @@
       whatsappWindow.opener = null;
       window.location.assign('order-sent.html');
     } else {
+      checkoutInProgress = false;
       showToast('WhatsApp could not open. Please allow pop-ups and try again.');
     }
   }
@@ -1059,10 +1073,6 @@
 
     if (els.cartModeSelect) {
       els.cartModeSelect.addEventListener('change', (e) => setOrderMode(e.target.value));
-    }
-
-    if (els.whatsappBtn) {
-      els.whatsappBtn.addEventListener('click', checkoutWhatsApp);
     }
 
     if (els.stickyCheckout) {

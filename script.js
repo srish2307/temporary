@@ -27,11 +27,25 @@
 
   const giftingGallery = document.querySelector('[data-carousel]');
   if (giftingGallery) {
+    let giftingAnimating = false;
     const rotateGifting = direction => {
       const photos = [...giftingGallery.querySelectorAll('.gifting-photo')];
-      if (photos.length < 2) return;
+      if (photos.length < 2 || giftingAnimating) return;
       const next = direction > 0 ? photos[0] : photos[photos.length - 1];
-      direction > 0 ? giftingGallery.appendChild(next) : giftingGallery.insertBefore(next, photos[0]);
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (reducedMotion) {
+        direction > 0 ? giftingGallery.appendChild(next) : giftingGallery.insertBefore(next, photos[0]);
+        return;
+      }
+
+      giftingAnimating = true;
+      giftingGallery.classList.add('is-changing');
+      window.setTimeout(() => {
+        direction > 0 ? giftingGallery.appendChild(next) : giftingGallery.insertBefore(next, photos[0]);
+        giftingGallery.classList.remove('is-changing');
+        window.setTimeout(() => { giftingAnimating = false; }, 260);
+      }, 220);
     };
     let giftingTimer = window.setInterval(() => rotateGifting(1), 4200);
     let giftingStartX = 0;
