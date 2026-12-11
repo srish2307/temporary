@@ -37,7 +37,7 @@
     } catch (e) {
       console.error('Failed to load config/menu JSON', e);
       CONFIG = {};
-      MENU_DATA = { products: [], deliveryCharge: 50, whatsappNumber: '918826105137' };
+      MENU_DATA = window.FRANBELLA_MENU_DATA || { products: [], deliveryCharge: 50, whatsappNumber: '918826105137' };
     }
     const configuredDeliveryCharge = Number(MENU_DATA.deliveryCharge);
     deliveryCharge = Number.isFinite(configuredDeliveryCharge) && configuredDeliveryCharge >= 0
@@ -46,6 +46,7 @@
     applyFestival();
     renderPage();
     initCart();
+    window.dispatchEvent(new Event('franbella:ready'));
   }
 
   // ----------------------------------------------------------------
@@ -75,6 +76,16 @@
 
   function fmtMoney(n) {
     return '₹' + n.toLocaleString('en-IN');
+  }
+
+  function responsiveImageAttrs(image) {
+    const match = image.match(/^(.*\/)(\d+)\.webp$/);
+    if (!match) return '';
+    const [, directory, product] = match;
+    const sources = [256, 320, 600, 960]
+      .map(width => `${directory}${product}-${width}.webp ${width}w`)
+      .join(', ');
+    return `srcset="${esc(sources)}" sizes="(max-width: 768px) 100vw, 600px"`;
   }
 
   // ----------------------------------------------------------------
@@ -107,7 +118,7 @@
     const pageTitle = document.querySelector('.page-title');
     const pageSub = document.querySelector('.page-sub');
 
-    if (pageKicker) pageKicker.textContent = esc(CONFIG.buttons.orderOnline || 'Order Online');
+    if (pageKicker) pageKicker.textContent = esc(buttons.orderOnline || 'Order Online');
     if (pageTitle) pageTitle.textContent = 'Menu & Order';
     if (pageSub) pageSub.textContent = 'Baked fresh to order, 100% eggless. Choose pickup or delivery across Noida & Delhi.';
 
@@ -185,17 +196,20 @@
             const bestsellerBadge = p.bestseller
               ? `<span class="product-card-badge">Bestseller</span>`
               : '';
+            const isUnavailable = p.availability === 'unavailable';
+            const availabilityLabel = isUnavailable ? '<span class="product-card-availability">Temporarily unavailable</span>' : '';
             return `
               <article class="product-card" data-product-id="${p.id}">
                 <div class="product-card-photo">
-                  <img src="${esc(p.image)}" alt="${esc(p.name)}" class="product-card-image" width="300" height="220" loading="lazy" decoding="async">
+                  <img src="${esc(p.image)}" ${responsiveImageAttrs(p.image)} alt="${esc(p.name)}" class="product-card-image" width="300" height="220" loading="lazy" decoding="async">
                   ${bestsellerBadge}
                 </div>
                 <div class="product-card-body">
                   <div class="product-card-name">${esc(p.name)}</div>
                   <div class="product-card-description">${esc(p.description)}</div>
                   <div class="product-card-price">${fmtMoney(unitPrice)} <span>/ piece</span></div>
-                  <div class="product-card-actions" data-product-actions="${p.id}"></div>
+                  ${availabilityLabel}
+                  <div class="product-card-actions" data-product-actions="${p.id}" data-unavailable="${isUnavailable ? 'true' : 'false'}"></div>
                 </div>
               </article>
             `;
@@ -213,21 +227,41 @@
         list.findIndex(item => item.filter === section.filter) === index
       );
       filters.innerHTML = `
-        <button type="button" class="filter-chip active" data-category="all">All bakes</button>
+        <button type="button" class="filter-chip active" data-category="all">All</button>
         ${sectionFilters.map(section => `
           <button type="button" class="filter-chip" data-category="${esc(section.filter)}">${esc(section.label)}</button>
         `).join('')}
       `;
     }
-    updateMinimumNote();
     updateProductActions();
   }
 
   // ----------------------------------------------------------------
   // Cart
   // ----------------------------------------------------------------
-  let cart = JSON.parse(localStorage.getItem('bakery_cart')) || [];
+  function readStored(key, fallback) {
+    try {
+      const value = localStorage.getItem(key);
+      return value ? JSON.parse(value) : fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  let cart = readStored('bakery_cart', []);
+  if (!Array.isArray(cart)) cart = [];
   let orderMode = localStorage.getItem('bakery_order_mode') || 'pickup';
+  let selectedBoxSize = Number(localStorage.getItem('bakery_box_size')) || 4;
+
+  const productGroup = product => product?.category?.startsWith('brownie') ? 'brownies' : 'cookies';
+  const groupLabel = group => group === 'brownies' ? 'brownies' : 'cookies';
+  const currentBoxGroup = () => cart[0] ? productGroup(cart[0]) : null;
+  let boxes = readStored('bakery_boxes', null);
+  if (!Array.isArray(boxes) || !boxes.length) {
+    boxes = [{ id: 'box-1', size: selectedBoxSize, group: currentBoxGroup(), items: cart }];
+  }
+  let activeBoxId = localStorage.getItem('bakery_active_box') || boxes[0].id;
+  if (!boxes.some(box => box.id === activeBoxId)) activeBoxId = boxes[0].id;
 
   const CART_KEY = 'bakery_cart';
   const MODE_KEY = 'bakery_order_mode';
@@ -253,21 +287,100 @@
     stickyBarCountPlural: document.getElementById('cart-bar-count-plural'),
     stickyBarTotal: document.getElementById('cart-bar-total'),
     cartDrawer: document.getElementById('cart-drawer'),
-    orderConfirmation: document.getElementById('order-confirmation'),
+    cartTitle: document.getElementById('cart-title'),
     cartTrigger: document.querySelector('.cart-trigger'),
     cartBackdrop: document.querySelector('.drawer-backdrop'),
     drawerClose: document.querySelector('.drawer-close'),
     whatsappBtn: document.querySelector('.cart-whatsapp-btn'),
     stickyCheckout: document.getElementById('cart-checkout-btn'),
+    boxSizeOptions: document.querySelectorAll('.box-size-option'),
+    boxProgressFill: document.getElementById('box-progress-fill'),
+    boxProgressLabel: document.getElementById('box-progress-label'),
+    boxTray: document.getElementById('box-tray'),
   };
 
-  function saveCart() {
+  function activeBox() {
+    return boxes.find(box => box.id === activeBoxId) || boxes[0];
+  }
+
+  function boxCount(items) {
+    return (items || []).reduce((sum, item) => sum + Number(item.qty || 0), 0);
+  }
+
+  function adjustBoxSizeToContents() {
+    const selected = boxCount(cart);
+    const nextSize = selected > 4 ? 6 : 4;
+    if (selectedBoxSize !== nextSize) {
+      selectedBoxSize = nextSize;
+      const box = activeBox();
+      if (box) box.size = nextSize;
+      localStorage.setItem('bakery_box_size', String(nextSize));
+    }
+  }
+
+  function saveCustomerDetails() {
+    const details = {
+      name: els.orderName?.value || '',
+      phone: els.orderPhone?.value || '',
+      address: els.orderAddress?.value || '',
+      date: els.orderDate?.value || '',
+      time: els.orderTime?.value || '',
+      notes: els.orderNotes?.value || ''
+    };
+    localStorage.setItem('bakery_customer_details', JSON.stringify(details));
+  }
+
+  function restoreCustomerDetails() {
+    const details = readStored('bakery_customer_details', {});
+    if (!details || typeof details !== 'object') return;
+    if (els.orderName) els.orderName.value = details.name || '';
+    if (els.orderPhone) els.orderPhone.value = details.phone || '';
+    if (els.orderAddress) els.orderAddress.value = details.address || '';
+    if (els.orderDate) els.orderDate.value = details.date || '';
+    if (els.orderTime) els.orderTime.value = details.time || '';
+    if (els.orderNotes) els.orderNotes.value = details.notes || '';
+  }
+
+  function persistBoxes() {
+    const box = activeBox();
+    if (box) {
+      box.items = cart;
+      box.size = selectedBoxSize;
+      box.group = currentBoxGroup();
+    }
     localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    localStorage.setItem('bakery_boxes', JSON.stringify(boxes));
+    localStorage.setItem('bakery_active_box', activeBoxId);
+  }
+
+  function renderBoxTray() {
+    if (!els.boxTray || !MENU_DATA?.products) return;
+    els.boxTray.innerHTML = boxes.map((box, index) => {
+      const items = box.items || [];
+      const thumbs = items.flatMap(item => Array.from({ length: Number(item.qty || 0) }, () => item)).map(item => {
+        const product = MENU_DATA.products.find(candidate => candidate.id === item.id);
+        const shape = product?.category?.startsWith('brownie') ? 'box-tray-thumb--brownie' : 'box-tray-thumb--cookie';
+        return product ? `<img class="box-tray-thumb ${shape}" src="${esc(product.image)}" alt="" loading="lazy">` : '';
+      }).join('');
+      const label = box.group === 'brownies' ? 'Brownies' : box.group === 'cookies' ? 'Cookies' : 'Choose bakes';
+      return `<div class="box-tray-entry">
+        <button type="button" class="box-tray-card${box.id === activeBoxId ? ' is-active' : ''}" data-action="select-box" data-box-id="${esc(box.id)}">
+          <span class="box-tray-thumbs">${thumbs || '<span class="box-tray-empty">+</span>'}</span>
+          <span class="box-tray-copy"><strong>Box ${index + 1}</strong><small>${label} · ${boxCount(items)}/${box.size}</small></span>
+        </button>
+        ${boxes.length > 1 ? `<button type="button" class="box-tray-remove" data-action="remove-box" data-box-id="${esc(box.id)}" aria-label="Remove box ${index + 1}">×</button>` : ''}
+      </div>`;
+    }).join('') + '<button type="button" class="box-tray-add" data-action="add-box">+ Add another box</button>';
+  }
+
+  function saveCart() {
+    persistBoxes();
     updateBadge();
     updateProductActions();
     renderCart();
     updateStickyBar();
-    updateMinimumNote();
+    updateBoxProgress();
+    renderBoxTray();
   }
 
   function updateProductActions() {
@@ -275,6 +388,10 @@
       const productId = actions.dataset.productActions;
       const item = cart.find(cartItem => cartItem.id === productId);
       if (!item) {
+        if (actions.dataset.unavailable === 'true') {
+          actions.innerHTML = '<button class="btn-add" type="button" disabled>Unavailable</button>';
+          return;
+        }
         actions.innerHTML = `
           <button class="btn-add" type="button" data-product-id="${esc(productId)}">
             Add
@@ -294,7 +411,7 @@
   }
 
   function updateBadge() {
-    const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+    const totalQty = boxes.reduce((sum, box) => sum + boxCount(box.items), 0);
     if (els.cartBadge) els.cartBadge.textContent = totalQty;
     if (els.drawerItemCount) els.drawerItemCount.textContent = totalQty + (totalQty === 1 ? ' item' : ' items');
     if (els.stickyBarCount) els.stickyBarCount.textContent = totalQty;
@@ -302,8 +419,27 @@
   }
 
   function addToCart(product, selectedQty) {
+    if (product.availability === 'unavailable') {
+      showToast(`${product.name} is temporarily unavailable.`);
+      return false;
+    }
     let unitPrice = product.pricePerPiece || 0;
     const quantity = Math.max(1, parseInt(selectedQty, 10) || 1);
+    const group = productGroup(product);
+    if (currentBoxGroup() && currentBoxGroup() !== group) {
+      showToast('Cookies and brownies need separate boxes. Finish this box before choosing the other kind.');
+      return false;
+    }
+    const selected = cart.reduce((sum, item) => sum + item.qty, 0);
+    if (selected + quantity > 6) {
+      showToast('Your Box of 6 is full. Start another box to add more.');
+      return false;
+    }
+    if (selected + quantity > 4) {
+      selectedBoxSize = 6;
+      const box = activeBox();
+      if (box) box.size = 6;
+    }
     const lineTotal = unitPrice * quantity;
 
     const cartKey = product.id;
@@ -322,50 +458,50 @@
     return true;
   }
 
+  function updateBoxProgress() {
+    const selected = cart.reduce((sum, item) => sum + item.qty, 0);
+    const group = currentBoxGroup();
+    const percent = Math.min(100, (selected / selectedBoxSize) * 100);
+    if (els.cartTitle) els.cartTitle.textContent = group ? `Make Your ${group === 'brownies' ? 'Brownie' : 'Cookie'} Box` : 'Make Your Box';
+    if (els.boxProgressFill) els.boxProgressFill.style.width = `${percent}%`;
+    if (els.boxProgressLabel) {
+      els.boxProgressLabel.textContent = selected === selectedBoxSize
+        ? 'Your box is complete!'
+        : `${selected} of ${selectedBoxSize} ${group ? groupLabel(group) : 'bakes'} selected. Choose ${Math.max(0, selectedBoxSize - selected)} more.`;
+    }
+    els.boxSizeOptions?.forEach(option => {
+      option.classList.toggle('is-selected', Number(option.dataset.boxSize) === selectedBoxSize);
+      option.setAttribute('aria-pressed', Number(option.dataset.boxSize) === selectedBoxSize ? 'true' : 'false');
+    });
+  }
+
   function removeFromCart(cartKey) {
     cart = cart.filter(i => i.id !== cartKey);
+    adjustBoxSizeToContents();
     saveCart();
   }
 
   function updateQty(cartKey, delta) {
     const item = cart.find(i => i.id === cartKey);
     if (!item) return;
+    if (delta > 0 && cart.reduce((sum, entry) => sum + entry.qty, 0) >= selectedBoxSize) {
+      if (selectedBoxSize === 4) {
+        selectedBoxSize = 6;
+        const box = activeBox();
+        if (box) box.size = 6;
+      } else {
+        showToast('Your Box of 6 is full. Start another box to add more.');
+        return;
+      }
+    }
     item.qty += delta;
     if (item.qty <= 0) {
       removeFromCart(cartKey);
       return;
     }
     item.lineTotal = item.qty * item.price;
+    adjustBoxSizeToContents();
     saveCart();
-  }
-
-  function getCategoryCounts() {
-    const definitions = new Map((MENU_DATA.categories || []).map(category => [category.id, category]));
-    return cart.reduce((counts, item) => {
-      const category = definitions.get(item.category);
-      if (!category || !category.minimumQuantity) return counts;
-      const group = category.minimumGroup || category.id;
-      const existing = counts[group] || {
-        quantity: 0,
-        minimum: Number(category.minimumQuantity),
-        label: category.minimumLabel || category.label.toLowerCase()
-      };
-      existing.quantity += item.qty;
-      existing.minimum = Math.max(existing.minimum, Number(category.minimumQuantity));
-      counts[group] = existing;
-      return counts;
-    }, {});
-  }
-
-  function getMinimumOrderMessages() {
-    const counts = getCategoryCounts();
-    return Object.values(counts)
-      .filter(({ quantity, minimum }) => quantity > 0 && quantity < minimum)
-      .map(({ quantity, minimum, label }) => {
-        const remaining = minimum - quantity;
-        const itemLabel = remaining === 1 ? label.replace(/s$/, '') : label;
-        return `You need ${remaining} more ${itemLabel} to meet the ${minimum}-piece minimum. Mix and match flavours to complete your fresh batch.`;
-      });
   }
 
   function validatePhoneNumber() {
@@ -403,16 +539,6 @@
     return true;
   }
 
-  function updateMinimumNote() {
-    const minimumWarning = document.getElementById('cart-minimum-warning');
-    const minimumNote = document.getElementById('cart-minimum-note');
-    if (!minimumWarning || !minimumNote) return;
-    const messages = getMinimumOrderMessages();
-    minimumWarning.hidden = messages.length === 0;
-    minimumNote.classList.toggle('is-warning', messages.length > 0);
-    minimumWarning.textContent = messages.join('\n');
-  }
-
   function cartSubtotalVal() {
     return cart.reduce((sum, item) => sum + item.lineTotal, 0);
   }
@@ -427,22 +553,34 @@
 
   function renderCart() {
     if (!els.cartItems) return;
+    const boxOverview = boxes.length > 1 ? `<div class="drawer-box-overview" aria-label="Boxes in this enquiry">
+      ${boxes.map((box, index) => {
+        const count = boxCount(box.items);
+        const label = box.group === 'brownies' ? 'Brownies' : box.group === 'cookies' ? 'Cookies' : 'Choose bakes';
+        return `<button type="button" class="drawer-box-chip${box.id === activeBoxId ? ' is-active' : ''}" data-action="select-box" data-box-id="${esc(box.id)}">
+          <strong>Box ${index + 1}</strong><span>${label} · ${count}/${box.size}</span>
+        </button>`;
+      }).join('')}
+    </div>` : '';
     if (cart.length === 0) {
-      els.cartItems.innerHTML = '<div class="cart-empty"><p>Your cart is empty</p></div>';
+      els.cartItems.innerHTML = boxOverview + '<div class="cart-empty"><p>Your cart is empty</p></div>';
       if (els.cartSubtotal) els.cartSubtotal.textContent = fmtMoney(0);
       document.querySelector('.cart-delivery-line')?.remove();
       document.querySelector('.cart-total-line')?.remove();
       return;
     }
 
-    els.cartItems.innerHTML = cart.map(item => {
+    els.cartItems.innerHTML = boxOverview + cart.map(item => {
       const cartKey = item.id;
+      const product = MENU_DATA.products.find(candidate => candidate.id === item.id);
+      const thumbShape = product?.category?.startsWith('brownie') ? 'cart-item-thumb--brownie' : 'cart-item-thumb--cookie';
       return `
         <div class="cart-item">
           <div class="cart-item-info">
+            ${product ? `<img class="cart-item-thumb ${thumbShape}" src="${esc(product.image)}" alt="" loading="lazy">` : ''}
             <div class="cart-item-name">${esc(item.name)}</div>
-            <div class="cart-item-variant">${fmtMoney(item.price)} each</div>
           </div>
+          <div class="cart-item-price">${fmtMoney(item.price)} / pc</div>
           <div class="cart-item-controls">
             <button class="qty-btn" data-action="update-qty" data-cartkey="${esc(cartKey)}" data-delta="-1">&#8722;</button>
             <span class="qty-value">${item.qty}</span>
@@ -498,8 +636,9 @@
   }
 
   function updateStickyBar() {
-    const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
-    const total = cartTotalVal();
+    const totalQty = boxes.reduce((sum, box) => sum + boxCount(box.items), 0);
+    const total = boxes.reduce((sum, box) => sum + (box.items || []).reduce((boxTotal, item) => boxTotal + Number(item.lineTotal || 0), 0), 0)
+      + (orderMode === 'delivery' && totalQty ? deliveryCharge : 0);
     if (els.stickyBarCount) els.stickyBarCount.textContent = totalQty;
     if (els.stickyBarCountPlural) els.stickyBarCountPlural.textContent = totalQty !== 1 ? 's' : '';
     if (els.stickyBarTotal) els.stickyBarTotal.textContent = fmtMoney(total);
@@ -517,20 +656,27 @@
   }
 
   function checkoutWhatsApp() {
-    if (cart.length === 0) {
-      alert('Your cart is empty. Add some items before ordering.');
+    const filledBoxes = boxes.filter(box => boxCount(box.items) > 0);
+    if (!filledBoxes.length) {
+      showToast('Add some bakes before sending your enquiry.');
       return;
     }
-    const minimumMessages = getMinimumOrderMessages();
-    if (minimumMessages.length) {
-      updateMinimumNote();
-      showToast(minimumMessages.join(' '));
-      const minimumNote = document.getElementById('cart-minimum-note');
-      if (minimumNote) minimumNote.focus();
+    const incomplete = filledBoxes.find(box => boxCount(box.items) !== Number(box.size || 4));
+    if (incomplete) {
+      activeBoxId = incomplete.id;
+      cart = incomplete.items || [];
+      selectedBoxSize = Number(incomplete.size) || 4;
+      updateProductActions();
+      updateBoxProgress();
+      renderBoxTray();
+      showToast(`Complete Box ${boxes.indexOf(incomplete) + 1} before sending your enquiry.`);
       return;
     }
     validatePhoneNumber();
-    if (els.checkoutForm && !els.checkoutForm.reportValidity()) return;
+    if (els.checkoutForm && !els.checkoutForm.reportValidity()) {
+      showToast('Please complete the required details before continuing.');
+      return;
+    }
 
     const name = els.orderName ? els.orderName.value.trim() : '';
     const phone = els.orderPhone ? els.orderPhone.value.trim() : '';
@@ -541,11 +687,16 @@
       ? new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium' }).format(new Date(`${preferredDate}T00:00:00`))
       : '';
     const notes = els.orderNotes ? els.orderNotes.value.trim() : '';
-    const items = cart
+    const items = filledBoxes.map((box, index) => [
+      `Box ${index + 1} — ${box.group === 'brownies' ? 'Brownies' : 'Cookies'} · Box of ${box.size}`,
+      ...(box.items || []).map(i => `• ${i.name} × ${i.qty} — ${fmtMoney(i.lineTotal)}`)
+    ].join('\n')).join('\n\n');
+    /* Keep the current box mapping above as the single-box fallback for older browsers. */
+    const legacyItems = cart
       .map(i => `• ${i.name} × ${i.qty} ${i.qty === 1 ? 'piece' : 'pieces'} — ${fmtMoney(i.lineTotal)}`)
       .join('\n');
-    const subtotal = cartSubtotalVal();
-    const delivery = orderMode === 'delivery' && cart.length > 0 ? deliveryCharge : 0;
+    const subtotal = filledBoxes.reduce((sum, box) => sum + (box.items || []).reduce((boxTotal, item) => boxTotal + Number(item.lineTotal || 0), 0), 0);
+    const delivery = orderMode === 'delivery' && filledBoxes.length > 0 ? deliveryCharge : 0;
     const total = subtotal + delivery;
     const modeLabel = orderMode === 'delivery'
       ? 'Delivery (₹' + deliveryCharge + ' up to 5 km)'
@@ -586,8 +737,13 @@
       ? CONFIG.contact.whatsapp
       : MENU_DATA.whatsappNumber || '918826105137';
     const url = 'https://wa.me/' + whatsappNumber + '?text=' + encodeURIComponent(message);
-    location.href = url;
-    showOrderConfirmation();
+    const whatsappWindow = window.open(url, '_blank');
+    if (whatsappWindow) {
+      whatsappWindow.opener = null;
+      window.location.assign('order-sent.html');
+    } else {
+      showToast('WhatsApp could not open. Please allow pop-ups and try again.');
+    }
   }
 
   function showToast(message) {
@@ -632,24 +788,18 @@
     window.scrollTo(0, lockedScrollY);
   }
 
-  function showOrderConfirmation() {
-    if (!els.orderConfirmation) return;
-    els.orderConfirmation.setAttribute('aria-hidden', 'false');
-    els.orderConfirmation.style.display = 'flex';
-    document.body.style.overflow = 'hidden';
-  }
-
-  function hideOrderConfirmation() {
-    if (!els.orderConfirmation) return;
-    els.orderConfirmation.setAttribute('aria-hidden', 'true');
-    els.orderConfirmation.style.display = 'none';
-    document.body.style.overflow = '';
-  }
-
   // ----------------------------------------------------------------
   // Init
   // ----------------------------------------------------------------
   function initCart() {
+    restoreCustomerDetails();
+    [els.orderName, els.orderPhone, els.orderAddress, els.orderDate, els.orderTime, els.orderNotes]
+      .filter(Boolean)
+      .forEach(field => {
+        field.addEventListener('input', saveCustomerDetails);
+        field.addEventListener('change', saveCustomerDetails);
+      });
+
     if (els.orderPhone) {
       els.orderPhone.addEventListener('input', validatePhoneNumber);
       els.orderPhone.addEventListener('blur', validatePhoneNumber);
@@ -665,6 +815,7 @@
     }
 
     setOrderMode(orderMode);
+    updateBoxProgress();
     cart = cart.filter(item => MENU_DATA.products.some(product => product.id === item.id)).map(item => {
       const product = MENU_DATA.products.find(p => p.id === item.id);
       if (!product) return item;
@@ -678,12 +829,19 @@
         lineTotal: quantity * price
       };
     });
-    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    const storedGroup = currentBoxGroup();
+    if (storedGroup) cart = cart.filter(item => productGroup(item) === storedGroup);
+    const active = activeBox();
+    if (active) {
+      active.items = cart;
+      active.size = selectedBoxSize;
+      active.group = currentBoxGroup();
+    }
+    persistBoxes();
     updateBadge();
     renderCart();
     updateStickyBar();
-    updateMinimumNote();
-
+    renderBoxTray();
     const searchTool = document.querySelector('.search-tool');
     const filterTool = document.querySelector('.filter-tool');
     const searchPanel = document.getElementById('menu-search');
@@ -734,7 +892,7 @@
         const product = MENU_DATA.products.find(p => p.id === id);
         if (product) {
           if (addToCart(product, 1)) {
-            showToast(product.name + ' added to cart');
+            showToast(product.name + ' added to your box');
           }
         }
         return;
@@ -755,12 +913,79 @@
       } else if (action === 'remove-item') {
         const cartKey = actionBtn.dataset.cartkey;
         removeFromCart(cartKey);
+        showToast('Product removed from your box.');
       } else if (action === 'close-cart') {
         toggleCartDrawer(false);
       } else if (action === 'checkout') {
         checkoutWhatsApp();
-      } else if (action === 'hide-confirmation') {
-        hideOrderConfirmation();
+      } else if (action === 'add-box') {
+        const nextNumber = boxes.length + 1;
+        const newBox = { id: `box-${Date.now()}`, size: 4, group: null, items: [] };
+        boxes.push(newBox);
+        activeBoxId = newBox.id;
+        cart = [];
+        selectedBoxSize = 4;
+        persistBoxes();
+        updateProductActions();
+        renderCart();
+        updateBoxProgress();
+        updateStickyBar();
+        renderBoxTray();
+        showToast(`Box ${nextNumber} started. Choose cookies or brownies.`);
+      } else if (action === 'select-box') {
+        const target = boxes.find(box => box.id === actionBtn.dataset.boxId);
+        if (!target) return;
+        if (target.id === activeBoxId) {
+          toggleCartDrawer(true);
+          return;
+        }
+        persistBoxes();
+        activeBoxId = target.id;
+        cart = Array.isArray(target.items) ? target.items : [];
+        selectedBoxSize = Number(target.size) || 4;
+        updateProductActions();
+        updateBadge();
+        renderCart();
+        updateBoxProgress();
+        updateStickyBar();
+        renderBoxTray();
+        toggleCartDrawer(true);
+      } else if (action === 'remove-box') {
+        if (boxes.length === 1) {
+          showToast('Keep at least one box in your enquiry.');
+          return;
+        }
+        const removeId = actionBtn.dataset.boxId;
+        const removeIndex = boxes.findIndex(box => box.id === removeId);
+        if (removeIndex < 0) return;
+        boxes.splice(removeIndex, 1);
+        if (activeBoxId === removeId) {
+          const replacement = boxes[Math.max(0, removeIndex - 1)] || boxes[0];
+          activeBoxId = replacement.id;
+          cart = replacement.items || [];
+          selectedBoxSize = Number(replacement.size) || 4;
+        }
+        persistBoxes();
+        updateProductActions();
+        updateBadge();
+        renderCart();
+        updateBoxProgress();
+        updateStickyBar();
+        renderBoxTray();
+        showToast('Box removed from your enquiry.');
+      } else if (action === 'clear-boxes') {
+        boxes = [{ id: 'box-1', size: 4, group: null, items: [] }];
+        activeBoxId = 'box-1';
+        cart = [];
+        selectedBoxSize = 4;
+        persistBoxes();
+        updateProductActions();
+        updateBadge();
+        renderCart();
+        updateBoxProgress();
+        updateStickyBar();
+        renderBoxTray();
+        showToast('All boxes cleared.');
       }
     });
 
@@ -792,6 +1017,10 @@
         e.preventDefault();
         toggleCartDrawer(true);
       });
+    }
+
+    if (window.location.hash === '#make-your-box') {
+      window.setTimeout(() => toggleCartDrawer(true), 0);
     }
   }
 

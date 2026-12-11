@@ -18,9 +18,9 @@
   ];
 
   const PRODUCT_PHOTOS = [
-    'assets/products/1.jpg', 'assets/products/2.jpg', 'assets/products/3.jpg',
-    'assets/products/4.jpg', 'assets/products/5.jpg', 'assets/products/6.jpg',
-    'assets/products/7.jpg', 'assets/products/8.jpg', 'assets/products/9.jpg',
+    'assets/products/1.webp', 'assets/products/2.webp', 'assets/products/3.webp',
+    'assets/products/4.webp', 'assets/products/5.webp', 'assets/products/6.webp',
+    'assets/products/7.webp', 'assets/products/8.webp', 'assets/products/9.webp',
   ];
 
   let cart = JSON.parse(localStorage.getItem('bakery_cart')) || [];
@@ -103,7 +103,7 @@
       const hasBoxes = Object.keys(p.boxPrices).length > 0;
       const boxSizes = hasBoxes ? Object.keys(p.boxPrices) : ['1'];
       const defaultBox = boxSizes[0];
-      const unitPrice = p.boxPrices[defaultBox] || p.pricePerPiece;
+      const unitPrice = p.pricePerPiece;
 
       const bestsellerBadge = p.bestseller
         ? `<span class="product-card-badge">Bestseller</span>`
@@ -120,7 +120,7 @@
           <div class="product-card-body">
             <div class="product-card-name">${p.name}</div>
             <div class="product-card-description">${p.description}</div>
-            <div class="product-card-price">${formatMoney(unitPrice)} ${hasBoxes ? '(box)' : '(pc)'}</div>
+            <div class="product-card-price">${formatMoney(unitPrice)} <span>/ piece</span></div>
             <div class="product-card-actions">
               ${boxSelect}
               <label class="qty-label" for="qty-${p.id}">Quantity</label>

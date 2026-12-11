@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Franbella interactive hero prototype">
+  <title>Franbella — Interactive Hero Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="hero-demo.css">
+</head>
+<body>
+  <main>
+    <section class="bake-hero" id="bake-hero" aria-labelledby="bake-hero-title">
+      <div class="bake-hero__sticky">
+        <div class="bake-hero__copy">
+          <p class="bake-hero__eyebrow">Franbella Bakehouse · Noida &amp; Delhi</p>
+          <h1 id="bake-hero-title">Eggless cookies<br><em>&amp; brownies</em></h1>
+          <p class="bake-hero__intro">Freshly baked in small batches, then brought straight to your table.</p>
+          <a class="bake-hero__button" href="menu-order.html">Order the fresh batch <span aria-hidden="true">↗</span></a>
+          <div class="bake-hero__facts" aria-label="Product facts">
+            <span><strong>100%</strong> Eggless</span>
+            <span><strong>24 HR</strong> Advance order</span>
+          </div>
+        </div>
+
+        <div class="bake-hero__scene" aria-label="Fresh cookies and brownies arriving on a bakery tray">
+          <div class="bake-hero__glow" aria-hidden="true"></div>
+          <div class="bake-hero__oven" aria-hidden="true"><span>fresh from the oven</span></div>
+          <div class="bake-hero__tray" aria-hidden="true"></div>
+          <figure class="bake-hero__product bake-hero__product--back">
+            <img src="assets/products/9-320.webp" alt="Pistachio kunafa brownie" width="1350" height="1800">
+          </figure>
+          <figure class="bake-hero__product bake-hero__product--left">
+            <img src="assets/products/1-600.webp" alt="Chocolate chip cookie" width="1350" height="1800">
+          </figure>
+          <figure class="bake-hero__product bake-hero__product--main">
+            <img src="assets/products/4-600.webp" alt="Molten Nutella Lava cookie" width="1350" height="1800">
+          </figure>
+          <figure class="bake-hero__product bake-hero__product--right">
+            <img src="assets/products/5-600.webp" alt="Classic chocolate brownie" width="1350" height="1800">
+          </figure>
+          <span class="bake-hero__crumb bake-hero__crumb--one" aria-hidden="true"></span>
+          <span class="bake-hero__crumb bake-hero__crumb--two" aria-hidden="true"></span>
+        </div>
+
+        <div class="bake-hero__scroll-cue" aria-hidden="true">
+          <span>Scroll to bring out the batch</span><i></i>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo-followup">
+      <p class="bake-hero__eyebrow">The batch has arrived</p>
+      <h2>Made for the<br><em>one more piece</em> moments.</h2>
+      <a class="bake-hero__button" href="menu-order.html">Explore the bakes <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+  <script src="hero-demo.js"></script>
+</body>
+</html>

@@ -19,9 +19,9 @@
   ];
 
   const PRODUCT_PHOTOS = [
-    'assets/products/1.jpg', 'assets/products/2.jpg', 'assets/products/3.jpg',
-    'assets/products/4.jpg', 'assets/products/5.jpg', 'assets/products/6.jpg',
-    'assets/products/7.jpg', 'assets/products/8.jpg', 'assets/products/9.jpg',
+    'assets/products/1.webp', 'assets/products/2.webp', 'assets/products/3.webp',
+    'assets/products/4.webp', 'assets/products/5.webp', 'assets/products/6.webp',
+    'assets/products/7.webp', 'assets/products/8.webp', 'assets/products/9.webp',
   ];
 
   let cart = JSON.parse(localStorage.getItem('bakery_cart')) || [];
