@@ -188,7 +188,8 @@
   if (productGrid) {
     const escapeHtml = value => String(value).replace(/[&<>\"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;', "'": '&#39;' }[character]));
     const renderHomeMenu = products => {
-      productGrid.innerHTML = products.map(product => `
+      const bestsellers = products.filter(product => product.bestseller);
+      productGrid.innerHTML = bestsellers.map(product => `
         <article class="product-feature" data-category="${escapeHtml(product.category.startsWith('brownie') ? 'brownies' : 'cookies')}" data-product-id="${escapeHtml(product.id)}">
           <a class="product-photo" href="menu-order.html" aria-label="View ${escapeHtml(product.name)}">
             <img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" loading="lazy" decoding="async" width="1350" height="1800">
