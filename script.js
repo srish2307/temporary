@@ -7,8 +7,15 @@
   const setHeaderState = () => {
     if (!header) return;
     const heroBottom = hero?.offsetHeight || 600;
-    header.classList.toggle('scrolled', window.scrollY > heroBottom - 82);
+    const headerHeight = header.offsetHeight || 82;
+    header.classList.toggle('scrolled', window.scrollY > Math.max(0, heroBottom - headerHeight));
   };
+
+  document.addEventListener('click', event => {
+    const orderLink = event.target.closest('a[href*="menu-order.html"]');
+    if (!orderLink) return;
+    try { sessionStorage.setItem('franbella:skipLoader', '1'); } catch {}
+  });
 
   let scrollFrame = 0;
   const handleScroll = () => {
@@ -140,19 +147,33 @@
   const storySection = document.querySelector('[data-deal="story-reveal"]');
   if (storySection && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     let storyFrame = 0;
+    const storyboard = storySection.querySelector('.story-storyboard');
+    const values = storySection.querySelector('.story-values');
+    const leftFrame = storySection.querySelector('.story-frame-left');
+    const rightFrame = storySection.querySelector('.story-frame-right');
+    const clamp01 = value => Math.max(0, Math.min(1, value));
     const updateStoryMoment = () => {
       storyFrame = 0;
       const rect = storySection.getBoundingClientRect();
-      const travel = rect.height + window.innerHeight;
-      const progress = Math.max(0, Math.min(1, (window.innerHeight * 0.72 - rect.top) / travel));
+      const isSticky = storyboard && getComputedStyle(storyboard).position === 'sticky';
+      const progress = isSticky
+        ? clamp01((window.innerHeight * 0.55 - rect.top) / Math.max(1, rect.height - window.innerHeight * 0.65))
+        : clamp01((window.innerHeight * 0.8 - rect.top) / Math.max(1, rect.height + window.innerHeight * 0.25));
       storySection.style.setProperty('--story-progress', progress.toFixed(3));
       storySection.querySelectorAll('.story-card__copy p').forEach((paragraph, index) => {
-        const lineProgress = Math.max(0, Math.min(1, (progress - index * 0.12) / 0.3));
+        const start = index * 0.16;
+        const lineProgress = clamp01((progress - start) / 0.24);
         paragraph.style.setProperty('--line-progress', lineProgress.toFixed(3));
       });
-      storySection.querySelectorAll('.story-frame').forEach(frame => {
-        frame.classList.toggle('is-story-alternate', progress > 0.58);
-      });
+      if (values) {
+        values.style.setProperty('--values-progress', clamp01((progress - 0.64) / 0.22).toFixed(3));
+      }
+      if (leftFrame) {
+        leftFrame.style.setProperty('--frame-mix', clamp01((progress - 0.24) / 0.24).toFixed(3));
+      }
+      if (rightFrame) {
+        rightFrame.style.setProperty('--frame-mix', clamp01((progress - 0.52) / 0.24).toFixed(3));
+      }
     };
     const requestStoryMoment = () => {
       if (storyFrame) return;
@@ -189,28 +210,172 @@
     const escapeHtml = value => String(value).replace(/[&<>\"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;', "'": '&#39;' }[character]));
     const renderHomeMenu = products => {
       const bestsellers = products.filter(product => product.bestseller);
-      productGrid.innerHTML = bestsellers.map(product => `
+      productGrid.innerHTML = bestsellers.map(product => {
+        const displayName = product.name.replace(/\s+(?:Cookie|Brownie)s?$/i, '');
+        return `
         <article class="product-feature" data-category="${escapeHtml(product.category.startsWith('brownie') ? 'brownies' : 'cookies')}" data-product-id="${escapeHtml(product.id)}">
-          <a class="product-photo" href="menu-order.html" aria-label="View ${escapeHtml(product.name)}">
+          <a class="product-photo" href="menu-order.html" aria-label="View ${escapeHtml(displayName)}">
             <img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" loading="lazy" decoding="async" width="1350" height="1800">
           </a>
           <div class="product-info">
             <p>${product.bestseller ? 'Bestseller · ' : ''}${escapeHtml(product.category.startsWith('brownie') ? 'Brownie' : 'Cookie')}</p>
-            <h3>${escapeHtml(product.name)}</h3>
+            <h3>${escapeHtml(displayName)}</h3>
             <span>₹${Number(product.pricePerPiece).toLocaleString('en-IN')} / piece</span>
             <button class="button button-outline home-add" type="button" data-home-id="${escapeHtml(product.id)}">Add to box</button>
           </div>
         </article>
-      `).join('');
+      `;
+      }).join('');
     };
     homeMenuReady = fetch('menu.json').then(response => response.ok ? response.json() : Promise.reject(new Error('Menu unavailable')))
       .then(data => renderHomeMenu(data.products || []))
       .catch(() => renderHomeMenu(window.FRANBELLA_MENU_DATA?.products || []));
 
+    const maxBoxSize = category => (category?.startsWith('brownie') ? 9 : 6);
+
+    const showHomeToast = message => {
+      let toast = document.querySelector('.home-toast');
+      if (!toast) {
+        toast = document.createElement('div');
+        toast.className = 'home-toast';
+        document.body.appendChild(toast);
+      }
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.remove('show'), 2500);
+    };
+
+    const getCart = () => {
+      try {
+        const parsed = JSON.parse(localStorage.getItem('bakery_cart')) || [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch { return []; }
+    };
+
+    const saveCart = cart => {
+      cart.forEach(item => { item.lineTotal = Number(item.qty || 0) * Number(item.price || 0); });
+      localStorage.setItem('bakery_cart', JSON.stringify(cart));
+    };
+
+    const ensureBoxDrawer = () => {
+      let drawer = document.getElementById('home-box-drawer');
+      if (drawer) return drawer;
+      drawer = document.createElement('aside');
+      drawer.id = 'home-box-drawer';
+      drawer.className = 'home-box-drawer';
+      drawer.setAttribute('aria-hidden', 'true');
+      drawer.setAttribute('aria-label', 'Your box selection');
+      drawer.innerHTML = `
+        <div class="home-box-drawer__panel" role="region" aria-labelledby="home-box-drawer-title">
+          <div class="home-box-drawer__header">
+            <div>
+              <p class="eyebrow">Your selection</p>
+              <h3 id="home-box-drawer-title">Make Your Box</h3>
+            </div>
+            <button class="home-box-drawer__close" type="button" data-drawer-close aria-label="Minimize box panel">×</button>
+          </div>
+          <div class="home-box-drawer__body" id="home-box-drawer-body"></div>
+          <div class="home-box-drawer__footer" id="home-box-drawer-footer"></div>
+        </div>
+      `;
+      document.body.appendChild(drawer);
+
+      drawer.addEventListener('click', event => {
+        if (event.target.closest('[data-drawer-close]')) {
+          closeBoxDrawer();
+          return;
+        }
+        const qtyBtn = event.target.closest('[data-box-qty]');
+        if (qtyBtn) {
+          const id = qtyBtn.dataset.boxId;
+          const delta = Number(qtyBtn.dataset.boxQty);
+          const cart = getCart();
+          const idx = cart.findIndex(item => item.id === id);
+          if (idx !== -1) {
+            if (delta > 0) {
+              const group = cart[idx].category?.startsWith('brownie') ? 'brownies' : 'cookies';
+              const max = maxBoxSize(group);
+              const selected = cart.reduce((sum, item) => sum + Number(item.qty || 0), 0);
+              if (selected + 1 > max) {
+                showHomeToast(`Your Box of ${max} is full.`);
+                return;
+              }
+            }
+            cart[idx].qty = Number(cart[idx].qty || 0) + delta;
+            if (cart[idx].qty <= 0) cart.splice(idx, 1);
+            saveCart(cart);
+            renderBoxDrawer(cart);
+          }
+          return;
+        }
+        const removeBtn = event.target.closest('[data-box-remove]');
+        if (removeBtn) {
+          const id = removeBtn.dataset.boxRemove;
+          const cart = getCart().filter(item => item.id !== id);
+          saveCart(cart);
+          renderBoxDrawer(cart);
+        }
+      });
+
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && drawer.classList.contains('is-open')) {
+          closeBoxDrawer();
+        }
+      });
+      return drawer;
+    };
+
+    const renderBoxDrawer = cart => {
+      const drawer = ensureBoxDrawer();
+      const body = drawer.querySelector('#home-box-drawer-body');
+      const footer = drawer.querySelector('#home-box-drawer-footer');
+      const totalItems = cart.reduce((sum, item) => sum + Number(item.qty || 0), 0);
+      const total = cart.reduce((sum, item) => sum + Number(item.lineTotal || 0), 0);
+
+      if (!totalItems) {
+        body.innerHTML = `<p class="home-box-drawer__empty">Your box is empty. Add cookies or brownies from the menu to get started.</p>`;
+        footer.innerHTML = `
+          <button class="button button-outline home-box-drawer__continue" type="button" data-drawer-close>Continue browsing</button>
+        `;
+        return;
+      }
+
+      body.innerHTML = cart.map(item => `
+        <div class="home-box-drawer__item">
+          <div class="home-box-drawer__item-info">
+            <strong>${escapeHtml(item.name)}</strong>
+            <span>₹${Number(item.price).toLocaleString('en-IN')} / piece</span>
+          </div>
+          <div class="home-box-drawer__item-controls">
+            <button type="button" class="home-box-drawer__qty-btn" data-box-id="${escapeHtml(item.id)}" data-box-qty="-1" aria-label="Decrease ${escapeHtml(item.name)}">−</button>
+            <span>${Number(item.qty)}</span>
+            <button type="button" class="home-box-drawer__qty-btn" data-box-id="${escapeHtml(item.id)}" data-box-qty="1" aria-label="Increase ${escapeHtml(item.name)}">+</button>
+          </div>
+          <div class="home-box-drawer__item-meta">
+            <strong>₹${Number(item.lineTotal).toLocaleString('en-IN')}</strong>
+            <button type="button" class="home-box-drawer__remove" data-box-remove="${escapeHtml(item.id)}">Remove</button>
+          </div>
+        </div>
+      `).join('');
+
+      footer.innerHTML = `
+        <div class="home-box-drawer__total">
+          <span>${totalItems} ${totalItems === 1 ? 'piece' : 'pieces'}</span>
+          <strong>₹${total.toLocaleString('en-IN')}</strong>
+        </div>
+        <div class="home-box-drawer__actions">
+          <a class="button button-primary" href="menu-order.html#make-your-box">Complete your order</a>
+          <button class="button button-outline" type="button" data-drawer-close>Continue browsing</button>
+        </div>
+      `;
+    };
+
     const updateHomeBoxSummary = cart => {
       let summary = document.querySelector('.home-box-summary');
       const totalItems = cart.reduce((sum, item) => sum + Number(item.qty || 0), 0);
-      if (!totalItems) {
+      const drawerOpen = document.getElementById('home-box-drawer')?.classList.contains('is-open');
+      if (!totalItems || drawerOpen) {
         summary?.classList.remove('show');
         return;
       }
@@ -218,7 +383,20 @@
         summary = document.createElement('aside');
         summary.className = 'home-box-summary';
         summary.setAttribute('aria-live', 'polite');
+        summary.setAttribute('role', 'button');
+        summary.setAttribute('tabindex', '0');
+        summary.setAttribute('aria-label', 'Open your box');
         document.body.appendChild(summary);
+        summary.addEventListener('click', event => {
+          if (event.target.closest('a')) return;
+          openBoxDrawer(getCart());
+        });
+        summary.addEventListener('keydown', event => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            openBoxDrawer(getCart());
+          }
+        });
       }
       const itemNames = cart.slice(-2).map(item => `${item.name} × ${item.qty}`).join(' · ');
       const extra = cart.length > 2 ? ` + ${cart.length - 2} more` : '';
@@ -234,6 +412,26 @@
       summary.classList.add('show');
     };
 
+    const openBoxDrawer = cart => {
+      const drawer = ensureBoxDrawer();
+      renderBoxDrawer(cart);
+      drawer.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('box-drawer-open');
+      drawer.classList.add('is-open');
+      updateHomeBoxSummary(cart);
+    };
+
+    const closeBoxDrawer = () => {
+      const drawer = document.getElementById('home-box-drawer');
+      if (!drawer) return;
+      drawer.classList.remove('is-open');
+      document.body.classList.remove('box-drawer-open');
+      drawer.setAttribute('aria-hidden', 'true');
+      updateHomeBoxSummary(getCart());
+    };
+
+    updateHomeBoxSummary(getCart());
+
     const cookieCards = Array.from(productGrid.querySelectorAll('[data-category="cookies"]'));
     const brownieCards = Array.from(productGrid.querySelectorAll('[data-category="brownies"]'));
     [...cookieCards, ...brownieCards].forEach(card => productGrid.appendChild(card));
@@ -246,26 +444,21 @@
       .catch(() => window.FRANBELLA_MENU_DATA || { products: [] }).then(data => {
         const product = (data.products || []).find(item => item.id === addButton.dataset.homeId);
         if (!product) return;
-        let cart = [];
-        try { cart = JSON.parse(localStorage.getItem('bakery_cart')) || []; } catch { cart = []; }
+        const cart = getCart();
+        const group = product.category?.startsWith('brownie') ? 'brownies' : 'cookies';
+        const max = maxBoxSize(group);
+        const selected = cart.reduce((sum, item) => sum + Number(item.qty || 0), 0);
+        if (selected + 1 > max) {
+          showHomeToast(`Your Box of ${max} is full. Start another box to add more.`);
+          return;
+        }
         const existing = cart.find(item => item.id === product.id);
         if (existing) existing.qty += 1;
         else cart.push({ id: product.id, name: product.name, category: product.category, price: product.pricePerPiece, boxSize: 'piece', qty: 1, lineTotal: product.pricePerPiece });
-        cart.forEach(item => { item.lineTotal = item.qty * item.price; });
-        localStorage.setItem('bakery_cart', JSON.stringify(cart));
-        updateHomeBoxSummary(cart);
-        let toast = document.querySelector('.home-toast');
-        if (!toast) { toast = document.createElement('div'); toast.className = 'home-toast'; document.body.appendChild(toast); }
-        toast.textContent = `${product.name} added to your box`;
-        toast.classList.add('show');
-        window.setTimeout(() => toast.classList.remove('show'), 2200);
+        saveCart(cart);
+        openBoxDrawer(cart);
       }).catch(() => {});
     });
-
-    try {
-      const storedCart = JSON.parse(localStorage.getItem('bakery_cart')) || [];
-      updateHomeBoxSummary(Array.isArray(storedCart) ? storedCart : []);
-    } catch { updateHomeBoxSummary([]); }
   }
 
   document.querySelectorAll('.category-tab').forEach(tab => {

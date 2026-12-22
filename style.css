@@ -1633,6 +1633,24 @@ html.skip-loader .site-loader { display: none !important; }
 .clear-boxes-btn { margin: 14px auto 12px; }
 .cart-note { font-size: 0.75rem; }
 
+.home-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 92px;
+  z-index: 1400;
+  max-width: calc(100% - 32px);
+  padding: 12px 18px;
+  background: var(--ink);
+  color: var(--white);
+  font-size: 0.85rem;
+  border-radius: var(--radius);
+  transform: translate(-50%, 20px);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 200ms var(--ease-out), opacity 200ms ease;
+}
+.home-toast.show { transform: translate(-50%, 0); opacity: 1; }
+
 /* Improved spacing: checkout drawer footer and form */
 .cart-subtotal { margin-bottom: 18px; }
 .cart-mode { gap: 10px; margin-bottom: 20px; }

@@ -487,9 +487,13 @@
     if (els.boxProgressFill) els.boxProgressFill.style.width = `${percent}%`;
     if (els.boxProgressLabel) {
       const groupName = group ? groupLabel(group) : 'bakes';
-      els.boxProgressLabel.textContent = selected === selectedBoxSize
-        ? 'Your box is complete!'
-        : `${selected} of ${selectedBoxSize} ${groupName} added. Add ${Math.max(0, selectedBoxSize - selected)} more.`;
+      if (selected > selectedBoxSize) {
+        els.boxProgressLabel.textContent = `Box over capacity — ${selected} of ${selectedBoxSize}. Remove items or start another box.`;
+      } else if (selected === selectedBoxSize) {
+        els.boxProgressLabel.textContent = 'Your box is complete!';
+      } else {
+        els.boxProgressLabel.textContent = `${selected} of ${selectedBoxSize} ${groupName} added. Add ${Math.max(0, selectedBoxSize - selected)} more.`;
+      }
     }
     els.boxSizeOptions?.forEach(option => {
       option.classList.toggle('is-selected', Number(option.dataset.boxSize) === selectedBoxSize);
