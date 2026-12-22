@@ -2607,6 +2607,7 @@ body.box-drawer-open .featured-products {
 .home-box-drawer__total strong { font-size: 1.25rem; color: var(--maroon); }
 .home-box-drawer__actions { display: grid; gap: 10px; }
 .home-box-drawer__actions .button { width: 100%; }
+.home-box-drawer__warn { color: var(--maroon); font-size: .72rem; text-align: center; }
 @media (max-width: 768px) {
   body.box-drawer-open #main {
     padding-right: 48vw;
@@ -2666,6 +2667,11 @@ body.box-drawer-open .featured-products {
 .home-box-size.is-selected { border-color: var(--yellow); background: var(--yellow); color: var(--ink); }
 .home-box-summary__total { color: var(--yellow); font-size: .86rem; white-space: nowrap; }
 .home-box-summary .button { min-height: 46px; padding: 12px 22px; font-size: .72rem; white-space: nowrap; }
+.home-box-summary__row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.home-box-summary__progress { color: rgba(254,247,232,.7); font-size: .7rem; white-space: nowrap; }
+.home-box-summary__over { color: var(--maroon); font-size: .7rem; white-space: nowrap; }
+.home-box-summary__warn { display: block; color: var(--maroon); font-size: .68rem; margin-top: 4px; }
+.button-disabled { opacity: .6; pointer-events: none; background: rgba(254,247,232,.3); color: rgba(255,255,255,.45); border-color: rgba(254,247,232,.4); }
 
 .order-sent-page { min-height: 100svh; display: grid; place-items: center; padding: 24px; background: var(--cream); color: var(--ink); }
 .order-sent-card { width: min(560px, 100%); padding: clamp(32px, 7vw, 72px) clamp(24px, 7vw, 68px); border: 1px solid rgba(44,67,47,.16); background: rgba(255,255,255,.78); box-shadow: 0 20px 60px rgba(44,67,47,.1); text-align: center; }

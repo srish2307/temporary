@@ -332,6 +332,11 @@
       const footer = drawer.querySelector('#home-box-drawer-footer');
       const totalItems = cart.reduce((sum, item) => sum + Number(item.qty || 0), 0);
       const total = cart.reduce((sum, item) => sum + Number(item.lineTotal || 0), 0);
+      const type = boxTypeFromCart(cart);
+      const max = type ? boxMaxSize(type) : 0;
+      const typeLabel = type === 'brownies' ? 'Brownies' : type === 'cookies' ? 'Cookies' : 'Mixed box';
+      const isFull = type && totalItems >= max;
+      const isOverMax = type && totalItems > max;
 
       if (!totalItems) {
         body.innerHTML = `<p class="home-box-drawer__empty">Your box is empty. Add cookies or brownies from the menu to get started.</p>`;
@@ -361,15 +366,25 @@
 
       footer.innerHTML = `
         <div class="home-box-drawer__total">
-          <span>${totalItems} ${totalItems === 1 ? 'piece' : 'pieces'}</span>
+          <span>${totalItems} of ${max} ${typeLabel.toLowerCase()}</span>
           <strong>₹${total.toLocaleString('en-IN')}</strong>
         </div>
         <div class="home-box-drawer__actions">
-          <a class="button button-primary" href="menu-order.html#make-your-box">Complete your order</a>
+          <a class="button button-primary${isFull ? ' button-disabled' : ''}" href="menu-order.html#make-your-box">Complete your order</a>
           <button class="button button-outline" type="button" data-drawer-close>Continue browsing</button>
         </div>
+        ${isOverMax ? '<p class="home-box-drawer__warn">Box full — start another box to add more.</p>' : ''}
       `;
     };
+
+    const boxTypeFromCart = cart => {
+      const types = new Set(cart.map(item => item.category?.startsWith('brownie') ? 'brownies' : 'cookies'));
+      if (types.size === 0) return null;
+      if (types.size > 1) return 'mixed';
+      return types.has('brownies') ? 'brownies' : 'cookies';
+    };
+
+    const boxMaxSize = type => (type === 'brownies' ? 9 : 6);
 
     const updateHomeBoxSummary = cart => {
       let summary = document.querySelector('.home-box-summary');
@@ -398,16 +413,25 @@
           }
         });
       }
+      const type = boxTypeFromCart(cart);
+      const max = type ? boxMaxSize(type) : 0;
       const itemNames = cart.slice(-2).map(item => `${item.name} × ${item.qty}`).join(' · ');
       const extra = cart.length > 2 ? ` + ${cart.length - 2} more` : '';
       const total = cart.reduce((sum, item) => sum + Number(item.lineTotal || 0), 0);
+      const typeLabel = type === 'brownies' ? 'Brownies' : type === 'cookies' ? 'Cookies' : 'Mixed box';
+      const isFull = type && totalItems >= max;
+      const isOverMax = type && totalItems > max;
       summary.innerHTML = `
         <div class="home-box-summary__copy">
-          <strong>Your box · ${totalItems} ${totalItems === 1 ? 'piece' : 'pieces'}</strong>
-          <span>${escapeHtml(itemNames)}${extra}</span>
+          <div class="home-box-summary__row">
+            <strong>Your box · ${typeLabel}</strong>
+            <span class="home-box-summary__progress">${totalItems} of ${max} ${typeLabel.toLowerCase()}</span>
+          </div>
+          <span class="${isOverMax ? 'home-box-summary__over' : ''}">${escapeHtml(itemNames)}${extra}</span>
         </div>
         <span class="home-box-summary__total">₹${total.toLocaleString('en-IN')}</span>
-        <a class="button button-primary" href="menu-order.html#make-your-box">Complete your order</a>
+        <a class="button button-primary${isFull ? ' button-disabled' : ''}" href="menu-order.html#make-your-box">Complete your order</a>
+        ${isOverMax ? '<span class="home-box-summary__warn">Box full — start another box to add more</span>' : ''}
       `;
       summary.classList.add('show');
     };
@@ -446,6 +470,11 @@
         if (!product) return;
         const cart = getCart();
         const group = product.category?.startsWith('brownie') ? 'brownies' : 'cookies';
+        const existingType = cart.length > 0 ? boxTypeFromCart(cart) : null;
+        if (existingType && existingType !== group) {
+          showHomeToast(`Cookies and brownies need separate boxes. Finish this box first.`);
+          return;
+        }
         const max = maxBoxSize(group);
         const selected = cart.reduce((sum, item) => sum + Number(item.qty || 0), 0);
         if (selected + 1 > max) {
