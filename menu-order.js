@@ -265,9 +265,11 @@
   let activeBoxId = localStorage.getItem('bakery_active_box') || boxes[0].id;
   if (!boxes.some(box => box.id === activeBoxId)) activeBoxId = boxes[0].id;
   const storedActiveSize = Number(boxes.find(box => box.id === activeBoxId)?.size);
+  const activeGroup = currentBoxGroup();
+  const activeMax = maxBoxSize(activeGroup);
   if (boxCount(cart) > 4) {
-    selectedBoxSize = 6;
-  } else if (storedActiveSize === 4 || storedActiveSize === 6) {
+    selectedBoxSize = boxCount(cart) > activeMax ? activeMax : (boxCount(cart) > 6 && activeGroup === 'brownies' ? 9 : 6);
+  } else if (storedActiveSize === 4 || storedActiveSize === 6 || storedActiveSize === 9) {
     selectedBoxSize = storedActiveSize;
   } else if (selectedBoxSize !== 6) {
     selectedBoxSize = 4;
@@ -276,6 +278,16 @@
   const CART_KEY = 'bakery_cart';
   const MODE_KEY = 'bakery_order_mode';
   let lockedScrollY = 0;
+
+  function maxBoxSize(group) {
+    return group === 'brownies' ? 9 : 6;
+  }
+
+  function nextBoxSize(current, group) {
+    const sizes = group === 'brownies' ? [4, 6, 9] : [4, 6];
+    const index = sizes.indexOf(current);
+    return index >= 0 && index < sizes.length - 1 ? sizes[index + 1] : current;
+  }
 
   const els = {
     cartBadge: document.getElementById('cart-badge'),
@@ -319,7 +331,8 @@
 
   function adjustBoxSizeToContents() {
     const selected = boxCount(cart);
-    const nextSize = selected > 4 ? 6 : 4;
+    const group = currentBoxGroup();
+    const nextSize = selected > maxBoxSize(group) ? maxBoxSize(group) : (selected > 4 ? nextBoxSize(selectedBoxSize, group) : 4);
     if (selectedBoxSize !== nextSize) {
       selectedBoxSize = nextSize;
       const box = activeBox();
@@ -442,14 +455,15 @@
       return false;
     }
     const selected = cart.reduce((sum, item) => sum + item.qty, 0);
-    if (selected + quantity > 6) {
-      showToast('Your Box of 6 is full. Start another box to add more.');
+    const max = maxBoxSize(group);
+    if (selected + quantity > max) {
+      showToast(`Your Box of ${max} is full. Start another box to add more.`);
       return false;
     }
-    if (selected + quantity > 4) {
-      selectedBoxSize = 6;
+    if (selected + quantity > selectedBoxSize) {
+      selectedBoxSize = nextBoxSize(selectedBoxSize, group);
       const box = activeBox();
-      if (box) box.size = 6;
+      if (box) box.size = selectedBoxSize;
     }
     const lineTotal = unitPrice * quantity;
 
@@ -476,9 +490,10 @@
     if (els.cartTitle) els.cartTitle.textContent = group ? `Make Your ${group === 'brownies' ? 'Brownie' : 'Cookie'} Box` : 'Make Your Box';
     if (els.boxProgressFill) els.boxProgressFill.style.width = `${percent}%`;
     if (els.boxProgressLabel) {
+      const groupName = group ? groupLabel(group) : 'bakes';
       els.boxProgressLabel.textContent = selected === selectedBoxSize
         ? 'Your box is complete!'
-        : `${selected} of ${selectedBoxSize} ${group ? groupLabel(group) : 'bakes'} selected. Choose ${Math.max(0, selectedBoxSize - selected)} more.`;
+        : `${selected} of ${selectedBoxSize} ${groupName} added. Add ${Math.max(0, selectedBoxSize - selected)} more.`;
     }
     els.boxSizeOptions?.forEach(option => {
       option.classList.toggle('is-selected', Number(option.dataset.boxSize) === selectedBoxSize);
@@ -495,14 +510,17 @@
   function updateQty(cartKey, delta) {
     const item = cart.find(i => i.id === cartKey);
     if (!item) return;
-    if (delta > 0 && cart.reduce((sum, entry) => sum + entry.qty, 0) >= selectedBoxSize) {
-      if (selectedBoxSize === 4) {
-        selectedBoxSize = 6;
-        const box = activeBox();
-        if (box) box.size = 6;
-      } else {
-        showToast('Your Box of 6 is full. Start another box to add more.');
+    const group = currentBoxGroup();
+    const max = maxBoxSize(group);
+    if (delta > 0) {
+      if (cart.reduce((sum, entry) => sum + entry.qty, 0) + 1 > max) {
+        showToast(`Your Box of ${max} is full. Start another box to add more.`);
         return;
+      }
+      if (cart.reduce((sum, entry) => sum + entry.qty, 0) + 1 > selectedBoxSize) {
+        selectedBoxSize = nextBoxSize(selectedBoxSize, group);
+        const box = activeBox();
+        if (box) box.size = selectedBoxSize;
       }
     }
     item.qty += delta;

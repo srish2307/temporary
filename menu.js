@@ -49,7 +49,7 @@
   }
 
   function addToCart(product) {
-    const boxSize = Object.keys(product.boxPrices)[0] || '1';
+    const boxSize = Object.keys(product.boxPrices).filter(size => size !== '4')[0] || '1';
     const { boxPrices, pricePerPiece } = product;
     let unitPrice = boxPrices && boxPrices[boxSize] ? boxPrices[boxSize] : pricePerPiece;
     const lineTotal = unitPrice;
@@ -101,7 +101,7 @@
     els.productGrid.innerHTML = MENU.map((p, i) => {
       const photo = PRODUCT_PHOTOS[i % PRODUCT_PHOTOS.length];
       const hasBoxes = Object.keys(p.boxPrices).length > 0;
-      const boxSizes = hasBoxes ? Object.keys(p.boxPrices) : ['1'];
+      const boxSizes = hasBoxes ? Object.keys(p.boxPrices).filter(size => size !== '4') : ['1'];
       const defaultBox = boxSizes[0];
       const unitPrice = p.pricePerPiece;
 

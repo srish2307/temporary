@@ -14,19 +14,32 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Jost:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=61">
+  <link rel="stylesheet" href="style.css?v=62">
+  <script>try{if(location.hash==='#menu-main'||sessionStorage.getItem('franbella:skipLoader')==='1')document.documentElement.classList.add('skip-loader');}catch(e){}</script>
 </head>
 <body>
   <div class="site-loader" id="site-loader" aria-live="polite">
     <div class="site-loader__inner">
       <div class="site-loader__brand"><img src="assets/logos/Logo%201.svg" alt="Franbella Bakehouse"></div>
       <div class="site-loader__stack" aria-hidden="true">
-        <span class="loader-bake loader-bake--cookie"></span>
-        <span class="loader-bake loader-bake--brownie"></span>
-        <span class="loader-bake loader-bake--cookie"></span>
-        <span class="loader-bake loader-bake--brownie"></span>
-        <span class="loader-butter" aria-hidden="true"></span>
-        <i class="loader-bake-shadow"></i>
+        <svg class="loader-bake loader-bake--cookie" viewBox="0 0 120 120" fill="none">
+          <path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M61 6C73 5 84 11 93 17C102 23 111 33 113 46C116 58 111 71 107 82C102 93 93 105 81 110C69 115 55 116 42 111C30 107 18 98 12 86C6 74 5 59 9 46C13 33 21 21 32 14C42 8 51 7 61 6ZM40 31L51 28L55 38L44 43L37 37L40 31ZM76 29L87 34L84 46L73 43L71 33L76 29ZM28 57L39 54L43 65L33 71L25 65L28 57ZM60 53L72 51L76 62L66 68L57 62L60 53ZM86 67L96 65L99 76L89 82L82 75L86 67ZM47 80L59 78L62 89L52 95L44 88L47 80Z"/>
+        </svg>
+        <svg class="loader-bake loader-bake--brownie" viewBox="0 0 132 96" fill="none">
+          <path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M12 22L48 11L98 13L122 25L125 66L92 84L38 85L8 71L12 22ZM31 28L46 24L41 36L28 34L31 28ZM63 23L80 26L74 37L59 33L63 23ZM92 31L107 29L103 42L89 39L92 31ZM25 51L54 46L51 54L23 58L25 51ZM70 50L106 47L103 55L68 58L70 50ZM41 67L77 65L74 73L39 74L41 67Z"/>
+        </svg>
+        <svg class="loader-bake loader-bake--brownie" viewBox="0 0 132 96" fill="none">
+          <path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M14 19L62 9L114 16L124 44L117 78L66 87L16 79L7 50L14 19ZM34 25L50 22L45 34L31 31L34 25ZM71 21L89 24L83 36L67 32L71 21ZM98 34L112 32L108 44L95 41L98 34ZM24 47L58 43L55 51L22 54L24 47ZM68 48L102 46L99 54L66 56L68 48ZM37 66L82 63L79 71L35 73L37 66Z"/>
+        </svg>
+        <svg class="loader-bake loader-bake--cookie" viewBox="0 0 120 120" fill="none">
+          <path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M58 8C71 6 84 10 95 19C105 27 113 40 113 54C114 67 109 81 100 92C91 103 77 111 63 113C49 115 35 110 24 101C14 91 7 77 7 62C7 48 12 33 22 22C32 12 45 9 58 8ZM44 27L55 25L59 35L48 41L41 34L44 27ZM79 31L90 36L86 48L75 44L74 34L79 31ZM26 52L37 49L40 60L30 66L23 59L26 52ZM57 50L69 48L72 59L62 65L54 58L57 50ZM84 65L94 63L97 74L87 80L80 73L84 65ZM46 77L58 75L61 86L51 92L43 85L46 77Z"/>
+        </svg>
+        <svg class="loader-crumb loader-crumb--one" viewBox="0 0 24 24" fill="none">
+          <path fill="currentColor" d="M12 2L21 8L19 19L9 22L2 14L5 5L12 2Z"/>
+        </svg>
+        <svg class="loader-crumb loader-crumb--two" viewBox="0 0 24 24" fill="none">
+          <path fill="currentColor" d="M10 3L20 6L21 16L13 21L4 17L3 8L10 3Z"/>
+        </svg>
       </div>
       <p class="site-loader__label" id="loader-label">Getting ready...</p>
       <div class="site-loader__progress-wrap">
@@ -121,17 +134,18 @@
         <span class="cart-item-count" id="drawer-item-count">0 items</span>
         <button class="drawer-close" type="button" data-action="close-cart" aria-label="Close cart">&times;</button>
       </div>
+      <div class="cart-box-guide">
+        <p class="box-size-auto-note">Start with 4 pieces. Your box automatically expands as you add more, up to 6 pieces for cookies and 9 pieces for brownies. Cookies and brownies must be ordered in separate boxes.</p>
+        <div class="box-progress" id="box-progress" aria-live="polite">
+          <div class="box-progress__bar"><span id="box-progress-fill"></span></div>
+          <p id="box-progress-label">Choose your bakes to make your box.</p>
+        </div>
+      </div>
       <div class="cart-items" id="cart-items"></div>
       <div class="cart-footer">
         <div class="cart-subtotal">
           <span>Subtotal</span>
           <span id="cart-subtotal">₹0</span>
-        </div>
-        <p class="box-size-auto-note">Boxes begin at 4 pieces and automatically expand to 6 when you add more.</p>
-        <p class="box-type-note">One box can contain cookies <em>or</em> brownies. To order both, place a separate order for each box.</p>
-        <div class="box-progress" id="box-progress" aria-live="polite">
-          <div class="box-progress__bar"><span id="box-progress-fill"></span></div>
-          <p id="box-progress-label">Choose your bakes to make your box.</p>
         </div>
         <div class="cart-mode">
           <label class="mode-label">How would you like your order?</label>
@@ -181,9 +195,9 @@
             </select>
             <span class="checkout-field-hint" id="order-time-hint">We’ll confirm availability for your preferred time.</span>
           </div>
-          <div class="checkout-field">
+          <div class="checkout-field order-notes-field">
             <label for="order-notes">Notes <span>(optional)</span></label>
-            <textarea id="order-notes" name="notes" rows="2"></textarea>
+            <textarea id="order-notes" name="notes" rows="1"></textarea>
           </div>
         </form>
         <button class="clear-boxes-btn" type="button" data-action="clear-boxes">Clear all boxes</button>
@@ -201,7 +215,7 @@
 
   <script src="loading.js?v=1"></script>
   <script src="menu-data.js?v=1"></script>
-  <script src="menu-order.js?v=60"></script>
+  <script src="menu-order.js?v=62"></script>
   <script src="cursor.js?v=3"></script>
 </body>
 </html>
