@@ -849,9 +849,11 @@
       els.cartDrawer.classList.add('open');
       els.cartDrawer.setAttribute('aria-hidden', 'false');
       renderCart();
+      document.documentElement.classList.add('cart-open');
     } else {
       els.cartDrawer.classList.remove('open');
       els.cartDrawer.setAttribute('aria-hidden', 'true');
+      document.documentElement.classList.remove('cart-open');
     }
   }
 

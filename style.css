@@ -1492,6 +1492,11 @@ html.skip-loader .site-loader { display: none !important; }
 .cart-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(440px, 100vw); z-index: 1200; display: none; overscroll-behavior: contain; }
 .cart-drawer.open { display: block; }
 .drawer-backdrop { position: absolute; inset: 0; background: rgba(44,67,47,0.18); pointer-events: none; }
+
+@media (min-width: 441px) {
+  html.cart-open main.menu-order-main { margin-right: min(440px, 100vw); box-sizing: border-box; }
+  html.cart-open .sticky-cart-bar { right: min(440px, 100vw); }
+}
 .drawer-panel {
   position: absolute;
   top: 0;
