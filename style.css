@@ -2674,6 +2674,11 @@ body.box-drawer-open .featured-products {
 .home-box-summary__warn { display: block; color: var(--maroon); font-size: .68rem; margin-top: 4px; }
 .button-disabled { opacity: .6; pointer-events: none; background: rgba(254,247,232,.3); color: rgba(255,255,255,.45); border-color: rgba(254,247,232,.4); }
 
+.home-qty-control { display: flex; align-items: center; gap: 3px; }
+.home-qty-step { width: 28px; height: 32px; border: 1px solid rgba(44,67,47,0.22); background: var(--white); color: var(--ink); border-radius: var(--radius); font-size: 1rem; cursor: pointer; }
+.home-qty-step:hover { background: rgba(44,67,47,0.05); }
+.home-qty-value { min-width: 20px; text-align: center; font-size: 0.85rem; }
+
 .order-sent-page { min-height: 100svh; display: grid; place-items: center; padding: 24px; background: var(--cream); color: var(--ink); }
 .order-sent-card { width: min(560px, 100%); padding: clamp(32px, 7vw, 72px) clamp(24px, 7vw, 68px); border: 1px solid rgba(44,67,47,.16); background: rgba(255,255,255,.78); box-shadow: 0 20px 60px rgba(44,67,47,.1); text-align: center; }
 .order-sent-logo { display: inline-block; margin-bottom: 28px; }

@@ -208,20 +208,31 @@
   const productGrid = document.querySelector('.featured-products');
   if (productGrid) {
     const escapeHtml = value => String(value).replace(/[&<>\"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;', "'": '&#39;' }[character]));
-    const renderHomeMenu = products => {
-      const bestsellers = products.filter(product => product.bestseller);
-      productGrid.innerHTML = bestsellers.map(product => {
+    const renderHomeMenu = (products, cart = []) => {
+      productGrid.innerHTML = products.map(product => {
         const displayName = product.name.replace(/\s+(?:Cookie|Brownie)s?$/i, '');
+        const inCart = cart.find(item => item.id === product.id);
+        const qty = inCart ? inCart.qty : 0;
+        const group = product.category?.startsWith('brownie') ? 'brownies' : 'cookies';
+        const existingType = cart.length > 0 ? boxTypeFromCart(cart) : null;
+        const canAdd = !existingType || existingType === group;
+        const isFull = qty > 0 && qty >= maxBoxSize(group);
         return `
-        <article class="product-feature" data-category="${escapeHtml(product.category.startsWith('brownie') ? 'brownies' : 'cookies')}" data-product-id="${escapeHtml(product.id)}">
+        <article class="product-feature" data-category="${escapeHtml(group)}" data-product-id="${escapeHtml(product.id)}">
           <a class="product-photo" href="menu-order.html" aria-label="View ${escapeHtml(displayName)}">
             <img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" loading="lazy" decoding="async" width="1350" height="1800">
           </a>
           <div class="product-info">
-            <p>${product.bestseller ? 'Bestseller · ' : ''}${escapeHtml(product.category.startsWith('brownie') ? 'Brownie' : 'Cookie')}</p>
+            <p>${product.bestseller ? 'Bestseller · ' : ''}${escapeHtml(group === 'brownies' ? 'Brownie' : 'Cookie')}</p>
             <h3>${escapeHtml(displayName)}</h3>
             <span>₹${Number(product.pricePerPiece).toLocaleString('en-IN')} / piece</span>
-            <button class="button button-outline home-add" type="button" data-home-id="${escapeHtml(product.id)}">Add to box</button>
+            ${qty > 0
+              ? `<div class="home-qty-control" aria-label="${escapeHtml(product.name)} quantity">
+                   <button class="home-qty-step" type="button" data-action="home-qty" data-home-id="${escapeHtml(product.id)}" data-delta="-1" aria-label="Decrease ${escapeHtml(product.name)}">−</button>
+                   <span class="home-qty-value">${qty}</span>
+                   <button class="home-qty-step" type="button" data-action="home-qty" data-home-id="${escapeHtml(product.id)}" data-delta="1" aria-label="Increase ${escapeHtml(product.name)}">+</button>
+                 </div>`
+              : `<button class="button button-outline home-add${!canAdd ? ' home-add-disabled' : ''}${isFull ? ' home-add-disabled' : ''}" type="button" data-home-id="${escapeHtml(product.id)}"${!canAdd || isFull ? ' disabled' : ''}>Add to box</button>`}
           </div>
         </article>
       `;
@@ -456,11 +467,38 @@
 
     updateHomeBoxSummary(getCart());
 
-    const cookieCards = Array.from(productGrid.querySelectorAll('[data-category="cookies"]'));
-    const brownieCards = Array.from(productGrid.querySelectorAll('[data-category="brownies"]'));
-    [...cookieCards, ...brownieCards].forEach(card => productGrid.appendChild(card));
-
     document.body.addEventListener('click', event => {
+      const qtyBtn = event.target.closest('[data-action="home-qty"]');
+      if (qtyBtn) {
+        event.preventDefault();
+        const productId = qtyBtn.dataset.homeId;
+        const delta = Number(qtyBtn.dataset.delta);
+        const cart = getCart();
+        const idx = cart.findIndex(item => item.id === productId);
+        if (idx !== -1) {
+          const product = cart[idx];
+          const group = product.category?.startsWith('brownie') ? 'brownies' : 'cookies';
+          if (delta > 0) {
+            const max = maxBoxSize(group);
+            const selected = cart.reduce((sum, item) => sum + Number(item.qty || 0), 0);
+            if (selected + 1 > max) {
+              showHomeToast(`Your Box of ${max} is full. Start another box to add more.`);
+              return;
+            }
+          }
+          cart[idx].qty = Number(cart[idx].qty || 0) + delta;
+          if (cart[idx].qty <= 0) cart.splice(idx, 1);
+          saveCart(cart);
+          fetch('menu.json').then(response => response.ok ? response.json() : Promise.reject(new Error('Menu unavailable')))
+            .then(data => {
+              renderHomeMenu(data.products || [], cart);
+              updateHomeBoxSummary(getCart());
+              openBoxDrawer(getCart());
+            }).catch(() => {});
+        }
+        return;
+      }
+
       const addButton = event.target.closest('.home-add');
       if (!addButton) return;
       event.preventDefault();
@@ -488,6 +526,7 @@
         else cart.push({ id: product.id, name: product.name, category: product.category, price: product.pricePerPiece, boxSize: 'piece', qty: 1, lineTotal: product.pricePerPiece });
         saveCart(cart);
         openBoxDrawer(cart);
+        renderHomeMenu(data.products || [], cart);
       }).catch(() => {});
     });
   }
