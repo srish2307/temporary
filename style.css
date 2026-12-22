@@ -1883,7 +1883,7 @@ html.skip-loader .site-loader { display: none !important; }
 
 @media (max-width: 390px) {
   .product-card { grid-template-columns: 1fr; }
-  .product-card-image { width: 100%; height: 220px; min-height: 220px; }
+  .product-card-image { width: 100%; height: 220px; min-height: 220px; object-fit: cover; }
   .product-card-name { max-width: calc(100% - 80px); }
   .cart-bar-wrap { flex-wrap: nowrap; }
   .cart-divider, .cart-total-label { display: none; }
@@ -2098,7 +2098,7 @@ html.skip-loader .site-loader { display: none !important; }
   .product-section { padding-inline: 16px; }
   .product-grid-inner { grid-template-columns: 1fr; }
   .product-card { grid-template-columns: 42% 58%; min-height: 220px; }
-  .product-card-image { min-height: 220px; }
+  .product-card-image { min-height: 220px; object-fit: cover; }
   .product-card-body { padding: 14px 12px; }
   .product-card-description { min-height: 44px; }
   .cart-bar-wrap { min-height: 54px; }
