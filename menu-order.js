@@ -435,7 +435,7 @@
   }
 
   function updateBadge() {
-    const totalQty = boxes.reduce((sum, box) => sum + boxCount(box.items), 0);
+    const totalQty = boxCount(cart);
     if (els.cartBadge) els.cartBadge.textContent = totalQty;
     if (els.drawerItemCount) els.drawerItemCount.textContent = totalQty + (totalQty === 1 ? ' item' : ' items');
     if (els.stickyBarCount) els.stickyBarCount.textContent = totalQty;
@@ -711,10 +711,7 @@
   }
 
   function updateStickyBar() {
-    const totalQty = boxes.reduce((sum, box) => sum + boxCount(boxItems(box)), 0);
     const total = cartTotalVal();
-    if (els.stickyBarCount) els.stickyBarCount.textContent = totalQty;
-    if (els.stickyBarCountPlural) els.stickyBarCountPlural.textContent = totalQty !== 1 ? 's' : '';
     if (els.stickyBarTotal) els.stickyBarTotal.textContent = fmtMoney(total);
   }
 
