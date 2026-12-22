@@ -290,7 +290,6 @@
   }
 
   const els = {
-    cartBadge: document.getElementById('cart-badge'),
     drawerItemCount: document.getElementById('drawer-item-count'),
     cartItems: document.getElementById('cart-items'),
     cartSubtotal: document.getElementById('cart-subtotal'),
@@ -308,7 +307,6 @@
     stickyBarTotal: document.getElementById('cart-bar-total'),
     cartDrawer: document.getElementById('cart-drawer'),
     cartTitle: document.getElementById('cart-title'),
-    cartTrigger: document.querySelector('.cart-trigger'),
     cartBackdrop: document.querySelector('.drawer-backdrop'),
     drawerClose: document.querySelector('.drawer-close'),
     whatsappBtn: document.querySelector('.cart-whatsapp-btn'),
@@ -434,7 +432,6 @@
 
   function updateBadge() {
     const totalQty = boxes.reduce((sum, box) => sum + boxCount(box.items), 0);
-    if (els.cartBadge) els.cartBadge.textContent = totalQty;
     if (els.drawerItemCount) els.drawerItemCount.textContent = boxCount(cart) + (boxCount(cart) === 1 ? ' item' : ' items');
   }
 
@@ -1071,13 +1068,6 @@
         showToast('All boxes cleared.');
       }
     });
-
-    if (els.cartTrigger) {
-      els.cartTrigger.addEventListener('click', (e) => {
-        e.preventDefault();
-        toggleCartDrawer(true);
-      });
-    }
 
     if (els.cartBackdrop) {
       els.cartBackdrop.addEventListener('click', () => toggleCartDrawer(false));
