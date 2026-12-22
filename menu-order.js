@@ -849,11 +849,9 @@
       els.cartDrawer.classList.add('open');
       els.cartDrawer.setAttribute('aria-hidden', 'false');
       renderCart();
-      lockPageScroll();
     } else {
       els.cartDrawer.classList.remove('open');
       els.cartDrawer.setAttribute('aria-hidden', 'true');
-      unlockPageScroll();
     }
   }
 
@@ -976,8 +974,10 @@
         const id = addBtn.dataset.productId;
         const product = MENU_DATA.products.find(p => p.id === id);
         if (product) {
+          const wasEmpty = cart.length === 0;
           if (addToCart(product, 1)) {
             showToast(product.name + ' added to your box');
+            if (wasEmpty) toggleCartDrawer(true);
           }
         }
         return;

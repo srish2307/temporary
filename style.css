@@ -51,8 +51,8 @@ body {
 body.menu-open { overflow: hidden; }
 body.loading { overflow: hidden; }
 html.scroll-locked,
-body.scroll-locked { overflow: hidden; overscroll-behavior: none; }
-body.scroll-locked { position: fixed; right: 0; left: 0; width: 100%; }
+
+body.scroll-locked { }
 
 img { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
