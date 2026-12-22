@@ -711,7 +711,10 @@
   }
 
   function updateStickyBar() {
+    const totalQty = boxCount(cart);
     const total = cartTotalVal();
+    if (els.stickyBarCount) els.stickyBarCount.textContent = totalQty;
+    if (els.stickyBarCountPlural) els.stickyBarCountPlural.textContent = totalQty !== 1 ? 's' : '';
     if (els.stickyBarTotal) els.stickyBarTotal.textContent = fmtMoney(total);
   }
 
