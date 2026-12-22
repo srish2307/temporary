@@ -1482,12 +1482,10 @@ html.skip-loader .site-loader { display: none !important; }
   justify-content: space-between;
   gap: 20px;
 }
-.cart-info { display: flex; align-items: center; gap: 0; }
-.cart-count { margin-right: 4px; }
-.cart-divider { opacity: 0.4; margin-inline: 8px; }
-.cart-total-label { margin-right: 4px; }
-.cart-total-value { color: var(--yellow); font-weight: 700; margin-left: 4px; }
-@media (max-width: 390px) { .cart-total-value { margin-left: 8px; } }
+.cart-info { display: flex; align-items: center; gap: 8px; }
+.cart-total-label { font-size: 0.85rem; color: rgba(255,255,255,0.7); margin-right: 4px; }
+.cart-total-value { color: var(--yellow); font-weight: 700; font-size: 1.05rem; }
+@media (max-width: 390px) { .cart-total-value { font-size: 1rem; } }
 .btn-cart-checkout { flex: 0 0 auto; min-height: 46px; padding: 12px 22px; }
 .cart-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(440px, 100vw); z-index: 1200; display: none; overscroll-behavior: contain; }
 .cart-drawer.open { display: block; }

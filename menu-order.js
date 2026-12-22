@@ -305,8 +305,6 @@
     orderDate: document.getElementById('order-date'),
     orderTime: document.getElementById('order-time'),
     orderNotes: document.getElementById('order-notes'),
-    stickyBarCount: document.getElementById('cart-bar-count'),
-    stickyBarCountPlural: document.getElementById('cart-bar-count-plural'),
     stickyBarTotal: document.getElementById('cart-bar-total'),
     cartDrawer: document.getElementById('cart-drawer'),
     cartTitle: document.getElementById('cart-title'),
@@ -435,11 +433,9 @@
   }
 
   function updateBadge() {
-    const totalQty = boxCount(cart);
+    const totalQty = boxes.reduce((sum, box) => sum + boxCount(box.items), 0);
     if (els.cartBadge) els.cartBadge.textContent = totalQty;
-    if (els.drawerItemCount) els.drawerItemCount.textContent = totalQty + (totalQty === 1 ? ' item' : ' items');
-    if (els.stickyBarCount) els.stickyBarCount.textContent = totalQty;
-    if (els.stickyBarCountPlural) els.stickyBarCountPlural.textContent = totalQty !== 1 ? 's' : '';
+    if (els.drawerItemCount) els.drawerItemCount.textContent = boxCount(cart) + (boxCount(cart) === 1 ? ' item' : ' items');
   }
 
   function addToCart(product, selectedQty) {
@@ -711,10 +707,7 @@
   }
 
   function updateStickyBar() {
-    const totalQty = boxCount(cart);
     const total = cartTotalVal();
-    if (els.stickyBarCount) els.stickyBarCount.textContent = totalQty;
-    if (els.stickyBarCountPlural) els.stickyBarCountPlural.textContent = totalQty !== 1 ? 's' : '';
     if (els.stickyBarTotal) els.stickyBarTotal.textContent = fmtMoney(total);
   }
 
