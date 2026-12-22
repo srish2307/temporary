@@ -74,7 +74,7 @@
       "subtitle": "100% eggless · No added preservatives · Baked fresh to order",
       "detail": "We bake every batch fresh in our Noida kitchen using real butter, real chocolate, and time-honoured technique.",
       "badge": "100% Eggless · Fresh to Order",
-      "image": "assets/products/4.webp",
+      "image": "assets/products/Molten Nutella.png",
       "imageAlt": "Freshly baked Molten Nutella Lava cookie"
     },
     "about": {
@@ -86,7 +86,7 @@
         { "label": "Fresh to order", "text": "baked when you order, not off the shelf" },
         { "label": "No preservatives", "text": "just honest, handcrafted baking" }
       ],
-      "image": "assets/products/4.webp",
+      "image": "assets/products/Molten Nutella.png",
       "imageAlt": "Franbella Bakehouse kitchen"
     },
     "visit": {
@@ -94,7 +94,7 @@
       "title": "Find Our Bakery",
       "subtitle": "We bake fresh to order and deliver across Noida & Delhi.",
       "address": "Noida & Delhi, India",
-      "image": "assets/products/5.webp",
+      "image": "assets/products/Classic.png",
       "imageAlt": "Franbella Bakehouse storefront"
     },
     "contact": {

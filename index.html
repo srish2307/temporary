@@ -11,9 +11,7 @@
   <meta name="site-kind" content="place">
   <link rel="icon" type="image/svg+xml" href="assets/logos/Logo%201.svg">
   <title>Franbella Bakehouse — Eggless Cookies & Brownies</title>
-  <link rel="preload" as="image" href="assets/products/4-600.webp"
-    imagesrcset="assets/products/4-256.webp 256w, assets/products/4-320.webp 320w, assets/products/4-600.webp 600w, assets/products/4-960.webp 960w"
-    imagesizes="(max-width: 768px) 64vw, min(44vw, 520px)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/products/Molten Nutella.png" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Jost:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
@@ -24,12 +22,24 @@
     <div class="site-loader__inner">
       <div class="site-loader__brand"><img src="assets/logos/Logo%201.svg" alt="Franbella Bakehouse"></div>
       <div class="site-loader__stack" aria-hidden="true">
-        <span class="loader-bake loader-bake--cookie"></span>
-        <span class="loader-bake loader-bake--brownie"></span>
-        <span class="loader-bake loader-bake--cookie"></span>
-        <span class="loader-bake loader-bake--brownie"></span>
-        <span class="loader-butter" aria-hidden="true"></span>
-        <i class="loader-bake-shadow"></i>
+        <svg class="loader-bake loader-bake--cookie" viewBox="0 0 120 120" fill="none">
+          <path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M61 6C73 5 84 11 93 17C102 23 111 33 113 46C116 58 111 71 107 82C102 93 93 105 81 110C69 115 55 116 42 111C30 107 18 98 12 86C6 74 5 59 9 46C13 33 21 21 32 14C42 8 51 7 61 6ZM40 31L51 28L55 38L44 43L37 37L40 31ZM76 29L87 34L84 46L73 43L71 33L76 29ZM28 57L39 54L43 65L33 71L25 65L28 57ZM60 53L72 51L76 62L66 68L57 62L60 53ZM86 67L96 65L99 76L89 82L82 75L86 67ZM47 80L59 78L62 89L52 95L44 88L47 80Z"/>
+        </svg>
+        <svg class="loader-bake loader-bake--brownie" viewBox="0 0 132 96" fill="none">
+          <path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M12 22L48 11L98 13L122 25L125 66L92 84L38 85L8 71L12 22ZM31 28L46 24L41 36L28 34L31 28ZM63 23L80 26L74 37L59 33L63 23ZM92 31L107 29L103 42L89 39L92 31ZM25 51L54 46L51 54L23 58L25 51ZM70 50L106 47L103 55L68 58L70 50ZM41 67L77 65L74 73L39 74L41 67Z"/>
+        </svg>
+        <svg class="loader-bake loader-bake--brownie" viewBox="0 0 132 96" fill="none">
+          <path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M14 19L62 9L114 16L124 44L117 78L66 87L16 79L7 50L14 19ZM34 25L50 22L45 34L31 31L34 25ZM71 21L89 24L83 36L67 32L71 21ZM98 34L112 32L108 44L95 41L98 34ZM24 47L58 43L55 51L22 54L24 47ZM68 48L102 46L99 54L66 56L68 48ZM37 66L82 63L79 71L35 73L37 66Z"/>
+        </svg>
+        <svg class="loader-bake loader-bake--cookie" viewBox="0 0 120 120" fill="none">
+          <path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M58 8C71 6 84 10 95 19C105 27 113 40 113 54C114 67 109 81 100 92C91 103 77 111 63 113C49 115 35 110 24 101C14 91 7 77 7 62C7 48 12 33 22 22C32 12 45 9 58 8ZM44 27L55 25L59 35L48 41L41 34L44 27ZM79 31L90 36L86 48L75 44L74 34L79 31ZM26 52L37 49L40 60L30 66L23 59L26 52ZM57 50L69 48L72 59L62 65L54 58L57 50ZM84 65L94 63L97 74L87 80L80 73L84 65ZM46 77L58 75L61 86L51 92L43 85L46 77Z"/>
+        </svg>
+        <svg class="loader-crumb loader-crumb--one" viewBox="0 0 24 24" fill="none">
+          <path fill="currentColor" d="M12 2L21 8L19 19L9 22L2 14L5 5L12 2Z"/>
+        </svg>
+        <svg class="loader-crumb loader-crumb--two" viewBox="0 0 24 24" fill="none">
+          <path fill="currentColor" d="M10 3L20 6L21 16L13 21L4 17L3 8L10 3Z"/>
+        </svg>
       </div>
       <p class="site-loader__label" id="loader-label">Getting ready...</p>
       <div class="site-loader__progress-wrap">
@@ -76,10 +86,10 @@
         <div class="hero-product-stage" role="group" aria-label="Franbella bestseller cookies and brownies">
           <div class="hero-product-ground" aria-hidden="true"></div>
           <div class="hero-tray" aria-hidden="true"></div>
-          <figure class="hero-bake hero-bake-back"><img src="assets/products/9-320.webp" alt="Pistachio kunafa brownie" width="1350" height="1800"></figure>
-          <figure class="hero-bake hero-bake-left"><img src="assets/products/3-600.webp" alt="Double chocolate chip cookie" width="1350" height="1800"></figure>
-          <figure class="hero-bake hero-bake-main"><img src="assets/products/4-600.webp" alt="Molten Nutella Lava cookie" width="1350" height="1800" fetchpriority="high"></figure>
-          <figure class="hero-bake hero-bake-right"><img src="assets/products/8-600.webp" alt="Biscoff brownie" width="1350" height="1800"></figure>
+          <figure class="hero-bake hero-bake-back"><img src="assets/products/Pistachio Kunafa.png" alt="Pistachio kunafa brownie" width="1350" height="1800"></figure>
+          <figure class="hero-bake hero-bake-left"><img src="assets/products/Double Chocolate Chip.png" alt="Double chocolate chip cookie" width="1350" height="1800"></figure>
+          <figure class="hero-bake hero-bake-main"><img src="assets/products/Molten Nutella.png" alt="Molten Nutella Lava cookie" width="1350" height="1800" fetchpriority="high"></figure>
+          <figure class="hero-bake hero-bake-right"><img src="assets/products/Biscoff.png" alt="Biscoff brownie" width="1350" height="1800"></figure>
           <span class="hero-crumb hero-crumb-one" aria-hidden="true"></span>
           <span class="hero-crumb hero-crumb-two" aria-hidden="true"></span>
         </div>
@@ -92,8 +102,8 @@
     <section class="story-section section" id="story" aria-labelledby="story-title" data-deal="story-reveal">
       <div class="wrap story-storyboard">
         <figure class="story-frame story-frame-left" data-reveal>
-          <img src="assets/products/7-600.webp" alt="Freshly baked Nutella brownie" loading="lazy" decoding="async" width="1350" height="1800">
-          <img src="assets/products/8-600.webp" alt="Biscoff brownie" loading="lazy" decoding="async" width="1350" height="1800">
+          <img src="assets/products/Nutella.png" alt="Freshly baked Nutella brownie" loading="lazy" decoding="async" width="1350" height="1800">
+          <img src="assets/products/Biscoff.png" alt="Biscoff brownie" loading="lazy" decoding="async" width="1350" height="1800">
         </figure>
         <article class="story-card">
           <p class="eyebrow">Rooted in Himachal Pradesh</p>
@@ -109,8 +119,8 @@
           </div>
         </article>
         <figure class="story-frame story-frame-right" data-reveal>
-          <img src="assets/products/1-600.webp" alt="Golden chocolate chip cookie" loading="lazy" decoding="async" width="1350" height="1800">
-          <img src="assets/products/3-600.webp" alt="Double chocolate chip cookie" loading="lazy" decoding="async" width="1350" height="1800">
+          <img src="assets/products/Classic Chocolate Chip.png" alt="Golden chocolate chip cookie" loading="lazy" decoding="async" width="1350" height="1800">
+          <img src="assets/products/Double Chocolate Chip.png" alt="Double chocolate chip cookie" loading="lazy" decoding="async" width="1350" height="1800">
         </figure>
       </div>
     </section>
@@ -120,8 +130,7 @@
         <div class="section-heading menu-heading">
           <div>
             <p class="eyebrow">Explore our cookies and brownies</p>
-            <h2 id="menu-title">Our Bakes</h2>
-            <p class="section-subtitle">Find your favourites and create a box of treats.</p>
+            <h2 id="menu-title">Our Menu</h2>
           </div>
           <a class="text-link" href="menu-order.html">View full menu <span aria-hidden="true">→</span></a>
         </div>
@@ -133,7 +142,7 @@
         <div class="featured-products">
           <article class="product-feature" data-category="cookies">
             <a class="product-photo" href="menu-order.html" aria-label="Order Double Chocolate Chip Cookie">
-              <img src="assets/products/3.webp" alt="Double chocolate chip cookie" loading="lazy" decoding="async" width="1350" height="1800">
+              <img src="assets/products/Double Chocolate Chip.png" alt="Double chocolate chip cookie" loading="lazy" decoding="async" width="1350" height="1800">
             </a>
             <div class="product-info">
               <p>Cookie · Bestseller</p>
@@ -143,7 +152,7 @@
           </article>
           <article class="product-feature" data-category="cookies">
             <a class="product-photo" href="menu-order.html" aria-label="Order Molten Nutella Lava Cookie">
-              <img src="assets/products/4-600.webp" srcset="assets/products/4-320.webp 320w, assets/products/4-600.webp 600w, assets/products/4-960.webp 960w" sizes="(max-width: 768px) 100vw, 32vw" alt="Molten Nutella Lava cookie" loading="lazy" decoding="async" width="1350" height="1800">
+              <img src="assets/products/Molten Nutella.png" alt="Molten Nutella Lava cookie" loading="lazy" decoding="async" width="1350" height="1800">
             </a>
             <div class="product-info">
               <p>Cookie · Bestseller</p>
@@ -153,17 +162,17 @@
           </article>
           <article class="product-feature" data-category="brownies">
             <a class="product-photo" href="menu-order.html" aria-label="Order Biscoff Brownie">
-              <img src="assets/products/8.webp" alt="Biscoff brownie" loading="lazy" decoding="async" width="1350" height="1800">
+              <img src="assets/products/Biscoff.png" alt="Biscoff brownie" loading="lazy" decoding="async" width="1350" height="1800">
             </a>
             <div class="product-info">
               <p>Brownie · Bestseller</p>
-              <h3>Biscoff Brownie</h3>
+              <h3>Biscoff</h3>
               <span>₹135 / piece</span>
             </div>
           </article>
           <article class="product-feature" data-category="brownies">
             <a class="product-photo" href="menu-order.html" aria-label="Order Pistachio Kunafa Brownie">
-              <img src="assets/products/9-600.webp" srcset="assets/products/9-320.webp 320w, assets/products/9-600.webp 600w, assets/products/9-960.webp 960w" sizes="(max-width: 768px) 100vw, 32vw" alt="Pistachio Kunafa brownie" loading="lazy" decoding="async" width="1350" height="1800">
+              <img src="assets/products/Pistachio Kunafa.png" alt="Pistachio Kunafa brownie" loading="lazy" decoding="async" width="1350" height="1800">
             </a>
             <div class="product-info">
               <p>Brownie · Bestseller</p>
@@ -185,9 +194,9 @@
           <figure class="gifting-photo gifting-photo-main"><img src="assets/review-bendangsenla-3.png" alt="Franbella branded gift box with a red ribbon" loading="lazy" decoding="async" width="1152" height="1536"></figure>
           <figure class="gifting-photo"><img src="assets/gifting/gift-brownies.png" alt="Franbella brownie gift box surrounded by festive flowers" loading="lazy" decoding="async" width="768" height="1024"></figure>
           <figure class="gifting-photo"><img src="assets/gifting/gift-duo.png" alt="Franbella cookie and brownie gift boxes arranged together" loading="lazy" decoding="async" width="768" height="1024"></figure>
-          <figure class="gifting-photo"><img src="assets/products/7-600.webp" alt="Franbella chocolate brownie prepared for gifting" loading="lazy" decoding="async" width="1350" height="1800"></figure>
+          <figure class="gifting-photo"><img src="assets/products/Nutella.png" alt="Franbella chocolate brownie prepared for gifting" loading="lazy" decoding="async" width="1350" height="1800"></figure>
           <figure class="gifting-photo"><img src="assets/gifting/gift-cookies.png" alt="Franbella cookie gift box surrounded by festive flowers" loading="lazy" decoding="async" width="768" height="1024"></figure>
-          <figure class="gifting-photo"><img src="assets/products/9-600.webp" alt="Franbella pistachio brownie prepared for gifting" loading="lazy" decoding="async" width="1350" height="1800"></figure>
+          <figure class="gifting-photo"><img src="assets/products/Pistachio Kunafa.png" alt="Franbella pistachio brownie prepared for gifting" loading="lazy" decoding="async" width="1350" height="1800"></figure>
           <button class="gifting-arrow gifting-arrow--prev" type="button" data-carousel-prev aria-label="Previous gifting image">←</button>
           <button class="gifting-arrow gifting-arrow--next" type="button" data-carousel-next aria-label="Next gifting image">→</button>
         </div>

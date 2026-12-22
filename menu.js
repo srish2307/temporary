@@ -18,9 +18,14 @@
   ];
 
   const PRODUCT_PHOTOS = [
-    'assets/products/1.webp', 'assets/products/2.webp', 'assets/products/3.webp',
-    'assets/products/4.webp', 'assets/products/5.webp', 'assets/products/6.webp',
-    'assets/products/7.webp', 'assets/products/8.webp', 'assets/products/9.webp',
+    'assets/products/Classic Chocolate Chip.png',
+    'assets/products/Golden Walnut.png',
+    'assets/products/Double Chocolate Chip.png',
+    'assets/products/Molten Nutella.png',
+    'assets/products/Classic.png',
+    'assets/products/Nutella.png',
+    'assets/products/Biscoff.png',
+    'assets/products/Pistachio Kunafa.png',
   ];
 
   let cart = JSON.parse(localStorage.getItem('bakery_cart')) || [];
