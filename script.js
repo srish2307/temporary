@@ -424,7 +424,7 @@
       summary.innerHTML = `
         <div class="home-box-summary__copy">
           <div class="home-box-summary__row">
-            <strong>Your box · ${typeLabel}</strong>
+            <span class="home-box-summary__badge">${typeLabel}</span>
             <span class="home-box-summary__progress">${totalItems} of ${max} ${typeLabel.toLowerCase()}</span>
           </div>
           <span class="${isOverMax ? 'home-box-summary__over' : ''}">${escapeHtml(itemNames)}${extra}</span>
@@ -472,7 +472,9 @@
         const group = product.category?.startsWith('brownie') ? 'brownies' : 'cookies';
         const existingType = cart.length > 0 ? boxTypeFromCart(cart) : null;
         if (existingType && existingType !== group) {
-          showHomeToast(`Cookies and brownies need separate boxes. Finish this box first.`);
+          const currentLabel = existingType === 'brownies' ? 'Brownies' : 'Cookies';
+          const addLabel = group === 'brownies' ? 'Brownies' : 'Cookies';
+          showHomeToast(`Cannot add ${addLabel} — your current box is ${currentLabel}.`);
           return;
         }
         const max = maxBoxSize(group);

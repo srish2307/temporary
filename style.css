@@ -1332,7 +1332,7 @@ html.skip-loader .site-loader { display: none !important; }
   .button-primary:hover { background: #5A0A2C; transform: translateY(-2px); }
   .button-outline:hover { background: var(--maroon); color: var(--white); }
   .product-photo:hover img,
-  .story-photo:hover img { transform: scale(1.025); }
+  .story-photo:hover img { transform: none; }
   .product-feature:hover { transform: translateY(-2px); }
   .plate-cursor { display: block; }
 }
@@ -2667,6 +2667,7 @@ body.box-drawer-open .featured-products {
 .home-box-size.is-selected { border-color: var(--yellow); background: var(--yellow); color: var(--ink); }
 .home-box-summary__total { color: var(--yellow); font-size: .86rem; white-space: nowrap; }
 .home-box-summary .button { min-height: 46px; padding: 12px 22px; font-size: .72rem; white-space: nowrap; }
+.home-box-summary__badge { display: inline-block; padding: 2px 8px; border-radius: 10px; background: rgba(254,247,232,.2); color: var(--yellow); font-size: .68rem; font-weight: 700; letter-spacing: .04em; text-transform: capitalize; }
 .home-box-summary__row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
 .home-box-summary__progress { color: rgba(254,247,232,.7); font-size: .7rem; white-space: nowrap; }
 .home-box-summary__over { color: var(--maroon); font-size: .7rem; white-space: nowrap; }
