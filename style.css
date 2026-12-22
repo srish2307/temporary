@@ -1614,8 +1614,8 @@ html.skip-loader .site-loader { display: none !important; }
 .cart-box-guide .box-progress { margin: 0; }
 .cart-box-guide .box-progress__bar { height: 6px; }
 .cart-box-guide .box-progress p { margin: 8px 0 0; font-size: 0.82rem; line-height: 1.4; }
-.cart-items { padding-top: 4px; }
-.drawer-box-overview { margin: 16px 0 12px; }
+.cart-items { padding-top: 16px; }
+.drawer-box-overview { margin: 20px 0 16px; }
 .cart-item { min-height: 76px; }
 .cart-item-name { font-size: 0.95rem; }
 .cart-item-variant, .cart-item-price { font-size: 0.8rem; }
